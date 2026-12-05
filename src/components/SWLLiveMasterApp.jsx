@@ -2691,32 +2691,44 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
 
   /**
    * Capture a crisp, center-cropped, mirrored 720x720 selfie with a clean natural lighting filter.
+   * Caps each photo to <= 140KB so 5 stored copies (3 check-in + 2 check-out) stay safely under Firestore's 1MB limit.
    */
   function captureCleanSelfie(videoEl) {
-    const size = 720
-    const canvas = document.createElement('canvas')
-    canvas.width = size
-    canvas.height = size
-    const ctx = canvas.getContext('2d')
+    const drawAtSize = (targetSize) => {
+      const canvas = document.createElement('canvas')
+      canvas.width = targetSize
+      canvas.height = targetSize
+      const ctx = canvas.getContext('2d')
 
-    const vw = videoEl.videoWidth || size
-    const vh = videoEl.videoHeight || size
-    const side = Math.min(vw, vh)
-    const sx = (vw - side) / 2
-    const sy = (vh - side) / 2
+      const vw = videoEl.videoWidth || targetSize
+      const vh = videoEl.videoHeight || targetSize
+      const side = Math.min(vw, vh)
+      const sx = (vw - side) / 2
+      const sy = (vh - side) / 2
 
-    ctx.imageSmoothingEnabled = true
-    ctx.imageSmoothingQuality = 'high'
-    ctx.translate(size, 0)
-    ctx.scale(-1, 1)
-    if ('filter' in ctx) {
-      ctx.filter = 'brightness(1.05) contrast(1.04) saturate(1.08)'
+      ctx.imageSmoothingEnabled = true
+      ctx.imageSmoothingQuality = 'high'
+      ctx.translate(targetSize, 0)
+      ctx.scale(-1, 1)
+      if ('filter' in ctx) {
+        ctx.filter = 'brightness(1.05) contrast(1.04) saturate(1.08)'
+      }
+      ctx.drawImage(videoEl, sx, sy, side, side, 0, 0, targetSize, targetSize)
+      if ('filter' in ctx) {
+        ctx.filter = 'none'
+      }
+      return canvas
     }
-    ctx.drawImage(videoEl, sx, sy, side, side, 0, 0, size, size)
-    if ('filter' in ctx) {
-      ctx.filter = 'none'
+
+    const MAX_BYTES = 140000
+    const canvas720 = drawAtSize(720)
+    for (const q of [0.88, 0.80, 0.72]) {
+      const url = canvas720.toDataURL('image/jpeg', q)
+      if (url.length <= MAX_BYTES) return url
     }
-    return canvas.toDataURL('image/jpeg', 0.90)
+
+    const canvas540 = drawAtSize(540)
+    return canvas540.toDataURL('image/jpeg', 0.78)
   }
 
   // Capture Photo (Mirrored to match natural selfie orientation)
