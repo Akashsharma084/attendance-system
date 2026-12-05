@@ -2444,7 +2444,11 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
 
       if (!isTrackActive) {
         stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 480 } },
+          video: {
+            facingMode: 'user',
+            width: { ideal: 1280 },
+            height: { ideal: 720 }
+          },
           audio: false
         })
         streamRef.current = stream
@@ -2685,17 +2689,40 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
     isOfficeGeofenceConfigured && geofence && !geofence.isAllowed
   )
 
+  /**
+   * Capture a crisp, center-cropped, mirrored 720x720 selfie with a clean natural lighting filter.
+   */
+  function captureCleanSelfie(videoEl) {
+    const size = 720
+    const canvas = document.createElement('canvas')
+    canvas.width = size
+    canvas.height = size
+    const ctx = canvas.getContext('2d')
+
+    const vw = videoEl.videoWidth || size
+    const vh = videoEl.videoHeight || size
+    const side = Math.min(vw, vh)
+    const sx = (vw - side) / 2
+    const sy = (vh - side) / 2
+
+    ctx.imageSmoothingEnabled = true
+    ctx.imageSmoothingQuality = 'high'
+    ctx.translate(size, 0)
+    ctx.scale(-1, 1)
+    if ('filter' in ctx) {
+      ctx.filter = 'brightness(1.05) contrast(1.04) saturate(1.08)'
+    }
+    ctx.drawImage(videoEl, sx, sy, side, side, 0, 0, size, size)
+    if ('filter' in ctx) {
+      ctx.filter = 'none'
+    }
+    return canvas.toDataURL('image/jpeg', 0.90)
+  }
+
   // Capture Photo (Mirrored to match natural selfie orientation)
   function handleSnapPhoto() {
     if (videoRef.current && cameraActive) {
-      const canvas = document.createElement('canvas')
-      canvas.width = 400
-      canvas.height = 400
-      const ctx = canvas.getContext('2d')
-      ctx.translate(400, 0)
-      ctx.scale(-1, 1)
-      ctx.drawImage(videoRef.current, 0, 0, 400, 400)
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.85)
+      const dataUrl = captureCleanSelfie(videoRef.current)
       setPhotoUrl(dataUrl)
     } else {
       if (profile?.photoURL || user?.photoURL) {
@@ -2786,14 +2813,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
     let finalPhoto = photoUrl
     if (!finalPhoto) {
       if (videoRef.current && cameraActive) {
-        const canvas = document.createElement('canvas')
-        canvas.width = 400
-        canvas.height = 400
-        const ctx = canvas.getContext('2d')
-        ctx.translate(400, 0)
-        ctx.scale(-1, 1)
-        ctx.drawImage(videoRef.current, 0, 0, 400, 400)
-        finalPhoto = canvas.toDataURL('image/jpeg', 0.85)
+        finalPhoto = captureCleanSelfie(videoRef.current)
         setPhotoUrl(finalPhoto)
       } else if (profile?.photoURL || user?.photoURL) {
         finalPhoto = profile?.photoURL || user?.photoURL
@@ -3181,6 +3201,8 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                     borderRadius: '50%',
                     transform: 'scaleX(-1)',
                     WebkitTransform: 'scaleX(-1)',
+                    filter: 'brightness(1.05) contrast(1.04) saturate(1.08)',
+                    WebkitFilter: 'brightness(1.05) contrast(1.04) saturate(1.08)',
                     display: photoUrl ? 'none' : 'block'
                   }}
                 />
