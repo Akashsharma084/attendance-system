@@ -186,6 +186,7 @@ function processImageFile(file, maxWidth = 350, maxHeight = 350, quality = 0.82)
  */
 export async function triggerAppUpdateReload() {
   try {
+    let hasWaitingUpdate = false
     if ('caches' in window) {
       const keys = await caches.keys()
       await Promise.all(keys.map((k) => caches.delete(k)))
@@ -195,52 +196,75 @@ export async function triggerAppUpdateReload() {
       for (const r of regs) {
         await r.update().catch(() => {})
         if (r.waiting) {
+          hasWaitingUpdate = true
           r.waiting.postMessage({ type: 'SKIP_WAITING' })
         }
       }
     }
-    setTimeout(() => {
-      window.location.reload(true)
-    }, 200)
+    if (hasWaitingUpdate) {
+      setTimeout(() => {
+        window.location.reload()
+      }, 300)
+      return 'updating'
+    }
+    return 'latest'
   } catch (_) {
-    window.location.reload()
+    return 'latest'
   }
 }
 
 function AppUpdateSyncButton({ label = 'Check for Updates & Reload App', style = {} }) {
-  const [syncing, setSyncing] = useState(false)
+  const [status, setStatus] = useState('idle') // 'idle' | 'checking' | 'latest' | 'updating'
 
   const handleSync = async () => {
-    setSyncing(true)
-    await triggerAppUpdateReload()
+    if (status === 'checking' || status === 'updating') return
+    setStatus('checking')
+    const result = await triggerAppUpdateReload()
+    if (result === 'updating') {
+      setStatus('updating')
+    } else {
+      setStatus('latest')
+      setTimeout(() => setStatus('idle'), 3000)
+    }
   }
 
   return (
-    <button
-      type="button"
-      onClick={handleSync}
-      disabled={syncing}
-      style={{
-        background: '#EEF4FF',
-        color: '#1E5AE6',
-        border: '1px solid #BFDBFE',
-        borderRadius: 8,
-        padding: '7px 14px',
-        fontSize: '0.72rem',
-        fontWeight: 700,
-        cursor: syncing ? 'wait' : 'pointer',
-        display: 'inline-flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 6,
-        transition: 'all 0.15s ease',
-        ...style
-      }}
-      title="Check for newest server updates, clear cache and reload application"
-    >
-      <span>{syncing ? '⏳' : '🔄'}</span>
-      <span>{syncing ? 'Updating App...' : label}</span>
-    </button>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+      <button
+        type="button"
+        onClick={handleSync}
+        disabled={status === 'checking' || status === 'updating'}
+        style={{
+          background: status === 'latest'
+            ? '#ECFDF5'
+            : 'linear-gradient(135deg, #1E5AE6 0%, #2563EB 100%)',
+          color: status === 'latest' ? '#059669' : '#FFFFFF',
+          border: status === 'latest' ? '1px solid #A7F3D0' : '1px solid #1D4ED8',
+          borderRadius: 10,
+          padding: '8px 16px',
+          fontSize: '0.74rem',
+          fontWeight: 700,
+          cursor: status === 'checking' ? 'wait' : 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 6,
+          boxShadow: status === 'latest' ? 'none' : '0 3px 10px rgba(30, 90, 230, 0.2)',
+          transition: 'all 0.2s ease',
+          ...style
+        }}
+        title="Check for newest server updates without losing your bottom navigation"
+      >
+        <span>{status === 'checking' ? '⏳' : (status === 'latest' ? '✓' : '🔄')}</span>
+        <span>
+          {status === 'checking'
+            ? 'Checking for Updates...'
+            : (status === 'updating'
+                ? 'Installing Update...'
+                : (status === 'latest' ? 'App is Up to Date (v2.4)' : label))}
+        </span>
+      </button>
+    </div>
   )
 }
 
@@ -1957,30 +1981,52 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-      <div className="swl-home-viewport no-scrollbar" style={{ flex: 1, overflowY: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-        {/* User Header */}
-        <div className="swl-user-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <UserAvatar
-              name={employeeName}
-              photoURL={profile?.photoURL || user?.photoURL}
-              size={44}
-              fontSize="1.15rem"
-              border="2px solid #1E5AE6"
-              onClick={() => onNavigate('emp_profile')}
-              title="Click to view profile & upload photo"
-            />
-            <div>
-              <p className="swl-user-info-greeting">{greeting}</p>
-              <h3 className="swl-user-info-name">{employeeName} 👋</h3>
-              <p className="swl-user-info-role">{employeeRole}</p>
+      {/* Fixed Native Blue & White Top App Bar */}
+      <div className="swl-screen-top-nav" style={{ padding: '10px 16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{
+            width: 32,
+            height: 32,
+            borderRadius: 10,
+            background: '#FFFFFF',
+            color: '#1E5AE6',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontWeight: 900,
+            fontSize: '0.82rem',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)'
+          }}>
+            SWL
+          </div>
+          <div style={{ lineHeight: 1.15 }}>
+            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
+              Softwind Labs
+            </div>
+            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'rgba(255, 255, 255, 0.85)', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ADE80', display: 'inline-block' }} />
+              Attendance Portal
             </div>
           </div>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div
-            className="swl-bell-btn"
-            style={{ position: 'relative', cursor: 'pointer' }}
             onClick={() => setShowNotifModal(true)}
             title="Team Arrival Alerts & Activity"
+            style={{
+              position: 'relative',
+              cursor: 'pointer',
+              width: 34,
+              height: 34,
+              borderRadius: '50%',
+              background: 'rgba(255, 255, 255, 0.16)',
+              border: '1px solid rgba(255, 255, 255, 0.24)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#FFFFFF'
+            }}
           >
             <Icons.Bell />
             {unreadCount > 0 && (
@@ -2000,13 +2046,60 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                   alignItems: 'center',
                   justifyContent: 'center',
                   padding: '0 3px',
-                  border: '2px solid #FFFFFF'
+                  border: '2px solid #1E5AE6'
                 }}
               >
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
           </div>
+          <div onClick={() => onNavigate('emp_profile')} style={{ cursor: 'pointer' }} title="View Profile">
+            <UserAvatar
+              name={employeeName}
+              photoURL={profile?.photoURL || user?.photoURL}
+              size={34}
+              fontSize="0.88rem"
+              border="2px solid #FFFFFF"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="swl-home-viewport no-scrollbar" style={{ flex: 1, overflowY: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        {/* User Greeting Strip */}
+        <div className="swl-user-header">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <UserAvatar
+              name={employeeName}
+              photoURL={profile?.photoURL || user?.photoURL}
+              size={44}
+              fontSize="1.15rem"
+              border="2px solid #1E5AE6"
+              onClick={() => onNavigate('emp_profile')}
+              title="Click to view profile & upload photo"
+            />
+            <div>
+              <p className="swl-user-info-greeting">{greeting}</p>
+              <h3 className="swl-user-info-name">{employeeName} 👋</h3>
+              <p className="swl-user-info-role">{employeeRole}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('emp_checkin')}
+            style={{
+              background: '#EFF6FF',
+              color: '#1E5AE6',
+              border: '1px solid #BFDBFE',
+              borderRadius: 999,
+              padding: '6px 12px',
+              fontSize: '0.72rem',
+              fontWeight: 800,
+              cursor: 'pointer'
+            }}
+          >
+            {isPresentToday && !isCheckedOutToday ? '➔ Punch Out' : '➔ Quick Punch'}
+          </button>
         </div>
 
         {/* Pop-up Notification Permission Card */}
@@ -5708,67 +5801,99 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-      <div className="no-scrollbar" style={{ flex: 1, overflowY: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-        <div className="swl-screen-top-nav">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-            <div onClick={onOpenGeofence} style={{ cursor: 'pointer', padding: 2 }} title="Office Geofence Setup">
-              <Icons.LocationPin />
-            </div>
-            <div
-              onClick={onOpenTiming}
-              style={{
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: 26,
-                height: 26,
-                borderRadius: '50%',
-                background: '#FEF3C7',
-                color: '#D97706',
-                fontSize: '0.82rem',
-                border: '1px solid #FDE68A'
-              }}
-              title="Office Timings & Shift Setup"
-            >
-              ⏰
-            </div>
-            <div
-              onClick={onOpenWhatsAppReport}
-              style={{
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: 26,
-                height: 26,
-                borderRadius: '50%',
-                background: '#DCFCE7',
-                color: '#16A34A',
-                border: '1px solid #BBF7D0'
-              }}
-              title="Share Attendance Report to WhatsApp"
-            >
-              <Icons.WhatsApp size={16} color="#16A34A" />
-            </div>
+      {/* Fixed Native Blue & White Admin Top App Bar */}
+      <div className="swl-screen-top-nav">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div
+            onClick={onOpenGeofence}
+            style={{
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              borderRadius: '50%',
+              background: 'rgba(255, 255, 255, 0.94)',
+              boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)'
+            }}
+            title="Office Geofence Setup"
+          >
+            <Icons.LocationPin />
           </div>
-          <span>Admin Dashboard</span>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <div className="swl-bell-btn" style={{ width: 28, height: 28 }} onClick={() => onNavigate('adm_approvals')}>
-              <Icons.Bell />
-              {pendingLeavesCount > 0 && <div className="swl-bell-badge" />}
-            </div>
-            <div onClick={() => onNavigate('adm_profile')} style={{ cursor: 'pointer' }} title="Admin Profile">
-              <UserAvatar
-                name={profile?.name || user?.displayName || 'Jai Chaturvedi'}
-                photoURL={profile?.photoURL || user?.photoURL}
-                size={28}
-                fontSize="0.75rem"
-                border="1.5px solid #1E5AE6"
-              />
-            </div>
+          <div
+            onClick={onOpenTiming}
+            style={{
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              borderRadius: '50%',
+              background: '#FEF3C7',
+              color: '#D97706',
+              fontSize: '0.82rem',
+              border: '1px solid #FDE68A'
+            }}
+            title="Office Timings & Shift Setup"
+          >
+            ⏰
+          </div>
+          <div
+            onClick={onOpenWhatsAppReport}
+            style={{
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              borderRadius: '50%',
+              background: '#DCFCE7',
+              color: '#16A34A',
+              border: '1px solid #BBF7D0'
+            }}
+            title="Share Attendance Report to WhatsApp"
+          >
+            <Icons.WhatsApp size={16} color="#16A34A" />
           </div>
         </div>
+        <span>Admin Dashboard</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <div
+            onClick={() => onNavigate('adm_approvals')}
+            title="Pending Leave Approvals"
+            style={{
+              position: 'relative',
+              width: 30,
+              height: 30,
+              borderRadius: '50%',
+              background: 'rgba(255, 255, 255, 0.18)',
+              border: '1px solid rgba(255, 255, 255, 0.25)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#FFFFFF',
+              cursor: 'pointer'
+            }}
+          >
+            <Icons.Bell />
+            {pendingLeavesCount > 0 && <div className="swl-bell-badge" />}
+          </div>
+          <div onClick={() => onNavigate('adm_profile')} style={{ cursor: 'pointer' }} title="Admin Profile">
+            <UserAvatar
+              name={profile?.name || user?.displayName || 'Jai Chaturvedi'}
+              photoURL={profile?.photoURL || user?.photoURL}
+              size={30}
+              fontSize="0.78rem"
+              border="2px solid #FFFFFF"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="no-scrollbar" style={{ flex: 1, overflowY: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
         {/* Pop-up Notification Permission Card */}
         {pushPermission !== 'granted' && pushPermission !== 'unsupported' && typeof window !== 'undefined' && 'Notification' in window && (

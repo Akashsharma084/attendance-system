@@ -507,18 +507,21 @@
   font-weight: 500;
 }
 
-/* Phone Bottom Nav Bar: Permanently pinned, sticky, never disappears */
+/* Phone Bottom Nav Bar: Permanently pinned, fixed-dock Blue & White native app bar */
 .swl-mobile-nav {
   position: sticky !important;
   bottom: 0 !important;
   left: 0 !important;
   right: 0 !important;
   width: 100% !important;
-  min-height: 56px !important;
-  height: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
-  padding-bottom: env(safe-area-inset-bottom, 0px) !important;
-  background: #FFFFFF !important;
-  border-top: 1px solid #E2E8F0 !important;
+  min-height: 62px !important;
+  height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
+  padding-top: 4px !important;
+  padding-bottom: max(6px, env(safe-area-inset-bottom, 6px)) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-top: 1.5px solid #DBEAFE !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-around !important;
@@ -526,10 +529,11 @@
   padding-right: 6px !important;
   flex-shrink: 0 !important;
   z-index: 9999 !important;
-  box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 -6px 24px rgba(30, 90, 230, 0.08) !important;
 }
 
 .swl-nav-item {
+  position: relative !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -537,29 +541,43 @@
   gap: 3px !important;
   font-size: 10px !important;
   font-weight: 700 !important;
-  color: #94A3B8 !important;
+  color: #64748B !important;
   cursor: pointer !important;
-  transition: color 0.15s ease, transform 0.1s ease !important;
+  transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease !important;
   padding: 6px 8px !important;
-  border-radius: 10px !important;
+  border-radius: 12px !important;
   flex: 1 !important;
-  max-width: 80px !important;
+  max-width: 78px !important;
+  min-width: 0 !important;
   text-align: center !important;
   user-select: none !important;
   -webkit-tap-highlight-color: transparent !important;
 }
 
 .swl-nav-item:active {
-  transform: scale(0.94) !important;
+  transform: scale(0.93) !important;
 }
 
 .swl-nav-item.active {
   color: #1E5AE6 !important;
+  background: #EFF6FF !important;
+}
+
+.swl-nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 3px;
+  border-radius: 999px;
+  background: #1E5AE6;
 }
 
 .swl-nav-item svg {
-  width: 22px !important;
-  height: 22px !important;
+  width: 21px !important;
+  height: 21px !important;
   flex-shrink: 0 !important;
   display: block !important;
 }
@@ -570,6 +588,9 @@
   letter-spacing: -0.01em !important;
   line-height: 1.1 !important;
   white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
 }
 
 /* Screen 1: Splash Screen */
@@ -1099,27 +1120,43 @@
   text-decoration: none;
 }
 
-/* Screen 4: Check-In Screen */
+/* Screen 4: Check-In Screen & Global Blue-White App Top Bar */
 .swl-screen-top-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #0F172A;
+  background: linear-gradient(135deg, #1E5AE6 0%, #2563EB 65%, #1D4ED8 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
   flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 4px 16px rgba(30, 90, 230, 0.22);
 }
 
 .swl-nav-back-btn {
-  background: none;
-  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
   cursor: pointer;
-  color: #0F172A;
+  color: #FFFFFF;
   display: flex;
   align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, transform 0.1s ease;
+  backdrop-filter: blur(6px);
+}
+
+.swl-nav-back-btn:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .swl-camera-frame {
@@ -2075,12 +2112,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 16px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #1E5AE6 0%, #2563EB 65%, #1D4ED8 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 40;
+  box-shadow: 0 4px 16px rgba(30, 90, 230, 0.2);
+}
+
+.swl-subview-header .swl-subview-title {
+  color: #FFFFFF;
 }
 
 .swl-subview-title {
