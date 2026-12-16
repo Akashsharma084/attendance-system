@@ -92,82 +92,14 @@ const Icons = {
     </svg>
   )),
   Document: BaseIcons.Document || (() => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
       <polyline points="14 2 14 8 20 8"/>
       <line x1="16" y1="13" x2="8" y2="13"/>
       <line x1="16" y1="17" x2="8" y2="17"/>
       <polyline points="10 9 9 9 8 9"/>
     </svg>
-  )),
-  Clock: ({ size = 16 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10"/>
-      <polyline points="12 6 12 12 16 14"/>
-    </svg>
-  ),
-  Shield: ({ size = 16 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-    </svg>
-  ),
-  Refresh: ({ size = 15 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="23 4 23 10 17 10"/>
-      <polyline points="1 20 1 14 7 14"/>
-      <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
-    </svg>
-  ),
-  Check: ({ size = 15 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="20 6 9 17 4 12"/>
-    </svg>
-  ),
-  X: ({ size = 15 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18"/>
-      <line x1="6" y1="6" x2="18" y2="18"/>
-    </svg>
-  ),
-  AlertTriangle: ({ size = 15 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.85" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-      <line x1="12" y1="9" x2="12" y2="13"/>
-      <line x1="12" y1="17" x2="12.01" y2="17"/>
-    </svg>
-  ),
-  Plus: ({ size = 15 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="12" y1="5" x2="12" y2="19"/>
-      <line x1="5" y1="12" x2="19" y2="12"/>
-    </svg>
-  ),
-  ArrowRight: ({ size = 15 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="5" y1="12" x2="19" y2="12"/>
-      <polyline points="12 5 19 12 12 19"/>
-    </svg>
-  ),
-  Sliders: ({ size = 16 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="4" y1="21" x2="4" y2="14"/>
-      <line x1="4" y1="10" x2="4" y2="3"/>
-      <line x1="12" y1="21" x2="12" y2="12"/>
-      <line x1="12" y1="8" x2="12" y2="3"/>
-      <line x1="20" y1="21" x2="20" y2="16"/>
-      <line x1="20" y1="12" x2="20" y2="3"/>
-      <line x1="1" y1="14" x2="7" y2="14"/>
-      <line x1="9" y1="8" x2="15" y2="8"/>
-      <line x1="17" y1="16" x2="23" y2="16"/>
-    </svg>
-  ),
-  LogOut: ({ size = 16 }) => (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-      <polyline points="16 17 21 12 16 7"/>
-      <line x1="21" y1="12" x2="9" y2="12"/>
-    </svg>
-  )
+  ))
 }
 import { todayDateKey, monthKey, formatTime, buildEmployeeSchedule, getMonthWorkingDays, getDateRangeWorkingDays, formatMonthLabel, getAvailableMonthKeys, getHoliday, getHolidaysInMonth, PORTAL_START_DATE } from '../utils/dateHelpers'
 import {
@@ -302,19 +234,28 @@ function AppUpdateSyncButton({ label = 'Check for Updates & Reload App', style =
         type="button"
         onClick={handleSync}
         disabled={status === 'checking' || status === 'updating'}
-        className={status === 'latest' ? 'saas-btn' : 'saas-btn saas-btn-primary'}
         style={{
-          background: status === 'latest' ? '#ECFDF5' : undefined,
-          color: status === 'latest' ? '#047857' : undefined,
-          borderColor: status === 'latest' ? '#A7F3D0' : undefined,
-          fontSize: '12.5px',
-          padding: '8px 14px',
+          background: status === 'latest'
+            ? '#ECFDF5'
+            : 'linear-gradient(135deg, #1E5AE6 0%, #2563EB 100%)',
+          color: status === 'latest' ? '#059669' : '#FFFFFF',
+          border: status === 'latest' ? '1px solid #A7F3D0' : '1px solid #1D4ED8',
+          borderRadius: 10,
+          padding: '8px 16px',
+          fontSize: '0.74rem',
+          fontWeight: 700,
           cursor: status === 'checking' ? 'wait' : 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 6,
+          boxShadow: status === 'latest' ? 'none' : '0 3px 10px rgba(30, 90, 230, 0.2)',
+          transition: 'all 0.2s ease',
           ...style
         }}
         title="Check for newest server updates without losing your bottom navigation"
       >
-        {status === 'latest' ? <Icons.Check size={14} /> : <Icons.Refresh size={14} />}
+        <span>{status === 'checking' ? '⏳' : (status === 'latest' ? '✓' : '🔄')}</span>
         <span>
           {status === 'checking'
             ? 'Checking for Updates...'
@@ -1209,15 +1150,14 @@ export default function SWLLiveMasterApp() {
               overflow: 'hidden'
             }}
           >
-            <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#F8FAFC', gap: 14 }}>
-              <div style={{ width: 56, height: 56, borderRadius: 14, background: '#FFFFFF', border: '1px solid #E2E8F0', padding: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(15,23,42,0.05)' }}>
+            <div className="swl-splash-screen" style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+              <div className="swl-splash-logo-circle">
                 <Icons.LogoWave />
               </div>
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: 18, fontWeight: 700, color: '#0F172A', letterSpacing: '-0.02em' }}>Softwind Labs</div>
-                <div style={{ fontSize: 12.5, color: '#64748B', marginTop: 2 }}>Loading workspace…</div>
-              </div>
-              <div style={{ width: 22, height: 22, border: '2.5px solid #E2E8F0', borderTopColor: '#1D4ED8', borderRadius: '50%', animation: 'swlSpin 0.85s linear infinite' }} />
+              <div className="swl-splash-title">SWL Attend</div>
+              <div className="swl-splash-tagline">Track · Verify · Stay On Time</div>
+              <div className="swl-splash-spinner" />
+              <div className="swl-splash-loading-text">Connecting to workspace…</div>
             </div>
           </div>
         </div>
@@ -1243,7 +1183,7 @@ export default function SWLLiveMasterApp() {
               overflow: 'hidden'
             }}
           >
-            <InAppArrivalToast />
+          <InAppArrivalToast />
             <LiveLoginScreen
               onSuccess={(role) => {
                 setActiveScreen(role === 'admin' ? 'adm_dashboard' : 'emp_home')
@@ -1273,124 +1213,6 @@ export default function SWLLiveMasterApp() {
           }}
         >
           <InAppArrivalToast />
-          <div className="saas-workspace">
-            {/* Desktop / Tablet Persistent Left Navigation Sidebar */}
-            <aside className="saas-sidebar">
-              <div>
-                <div className="saas-sidebar-brand">
-                  <div className="saas-sidebar-logo">
-                    <img src="/softwind-logo.png" alt="Softwind Labs" />
-                  </div>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 14, fontWeight: 700, color: '#0F172A', letterSpacing: '-0.015em', lineHeight: 1.2 }}>
-                      Softwind Labs
-                    </div>
-                    <div style={{ fontSize: 11.5, color: '#64748B', fontWeight: 500 }}>
-                      {isAdmin ? 'Admin Console' : 'Employee Portal'}
-                    </div>
-                  </div>
-                </div>
-
-                <nav className="saas-sidebar-nav">
-                  <div className="saas-nav-section-label">Workspace</div>
-                  {!isAdmin ? (
-                    <>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'emp_home' ? 'active' : ''}`} onClick={() => handleNavigate('emp_home')}>
-                        <Icons.Home active={effectiveScreen === 'emp_home'} />
-                        <span>Overview</span>
-                      </button>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'emp_checkin' ? 'active' : ''}`} onClick={() => handleNavigate('emp_checkin')}>
-                        <Icons.Camera />
-                        <span>Check In / Out</span>
-                      </button>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'emp_history' ? 'active' : ''}`} onClick={() => handleNavigate('emp_history')}>
-                        <Icons.Attendance active={effectiveScreen === 'emp_history'} />
-                        <span>Attendance</span>
-                      </button>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'emp_leave' ? 'active' : ''}`} onClick={() => handleNavigate('emp_leave')}>
-                        <Icons.Leave active={effectiveScreen === 'emp_leave'} />
-                        <span>Leave Requests</span>
-                      </button>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'emp_profile' ? 'active' : ''}`} onClick={() => handleNavigate('emp_profile')}>
-                        <Icons.Profile active={effectiveScreen === 'emp_profile'} />
-                        <span>Profile</span>
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'adm_dashboard' ? 'active' : ''}`} onClick={() => handleNavigate('adm_dashboard')}>
-                        <Icons.Dashboard active={effectiveScreen === 'adm_dashboard'} />
-                        <span>Dashboard</span>
-                      </button>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'adm_employees' || effectiveScreen === 'adm_details' ? 'active' : ''}`} onClick={() => handleNavigate('adm_employees')}>
-                        <Icons.Employees active={effectiveScreen === 'adm_employees' || effectiveScreen === 'adm_details'} />
-                        <span>Employees</span>
-                      </button>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'adm_approvals' ? 'active' : ''}`} onClick={() => handleNavigate('adm_approvals')}>
-                        <Icons.Leave active={effectiveScreen === 'adm_approvals'} />
-                        <span>Leave Approvals</span>
-                      </button>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'adm_reports' ? 'active' : ''}`} onClick={() => handleNavigate('adm_reports')}>
-                        <Icons.Reports active={effectiveScreen === 'adm_reports'} />
-                        <span>Reports &amp; Logs</span>
-                      </button>
-
-                      <div className="saas-nav-section-label" style={{ marginTop: 8 }}>Configuration</div>
-                      <button type="button" className="saas-nav-btn" onClick={() => setShowTimingModal(true)}>
-                        <Icons.Clock size={18} />
-                        <span>Shift Timings</span>
-                      </button>
-                      <button type="button" className="saas-nav-btn" onClick={() => setShowGeofenceModal(true)}>
-                        <Icons.LocationPin />
-                        <span>Office Geofence</span>
-                      </button>
-                      <button type="button" className="saas-nav-btn" onClick={() => setShowWhatsAppModal(true)}>
-                        <Icons.WhatsApp size={18} color="#047857" />
-                        <span>WhatsApp Report</span>
-                      </button>
-                      <button type="button" className={`saas-nav-btn ${effectiveScreen === 'adm_profile' ? 'active' : ''}`} onClick={() => handleNavigate('adm_profile')}>
-                        <Icons.Profile active={effectiveScreen === 'adm_profile'} />
-                        <span>Settings &amp; Profile</span>
-                      </button>
-                    </>
-                  )}
-                </nav>
-              </div>
-
-              <div className="saas-sidebar-footer">
-                <div
-                  style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 8px', borderRadius: 8, cursor: 'pointer' }}
-                  onClick={() => handleNavigate(isAdmin ? 'adm_profile' : 'emp_profile')}
-                >
-                  <UserAvatar
-                    name={profile?.name || user?.displayName || 'User'}
-                    photoURL={profile?.photoURL || user?.photoURL}
-                    size={32}
-                    fontSize="0.82rem"
-                    border="1px solid #E2E8F0"
-                  />
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ fontSize: 12.5, fontWeight: 600, color: '#0F172A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {profile?.name || user?.displayName || 'Member'}
-                    </div>
-                    <div style={{ fontSize: 11, color: '#64748B', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {isAdmin ? 'Administrator' : (profile?.role || 'Staff Member')}
-                    </div>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={logout}
-                  className="saas-nav-btn"
-                  style={{ color: '#BE123C', padding: '7px 10px', fontSize: 12.5 }}
-                >
-                  <Icons.LogOut size={16} />
-                  <span>Sign Out</span>
-                </button>
-              </div>
-            </aside>
-
-            <div className="saas-main">
           {/* Employee Screens (Only rendered when user is Employee) */}
           {!isAdmin && effectiveScreen === 'emp_home' && (
             <LiveHomeScreen
@@ -1506,8 +1328,6 @@ export default function SWLLiveMasterApp() {
               onOpenWhatsAppReport={() => setShowWhatsAppModal(true)}
             />
           )}
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1657,7 +1477,7 @@ function LiveLoginScreen({ onSuccess }) {
         {/* Welcome Message Greeting (Seamlessly placed at top) */}
         <div style={{ textAlign: 'center', marginBottom: 12, width: '100%' }}>
           <h2 className="swl-login-title" style={{ fontSize: '1.36rem', fontWeight: 800, color: '#0F172A', marginBottom: 4, letterSpacing: '-0.02em' }}>
-            {profileRole === 'admin' ? 'Administrator Portal' : 'Welcome Back'}
+            {profileRole === 'admin' ? 'Administrator Portal 🛡️' : 'Welcome Back! 👋'}
           </h2>
           <p className="swl-login-sub" style={{ fontSize: '0.78rem', color: '#64748B', lineHeight: 1.4, margin: 0 }}>
             {profileRole === 'admin'
@@ -1850,9 +1670,7 @@ function LiveLoginScreen({ onSuccess }) {
                 borderRadius: 999,
                 marginTop: 4
               }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                  <Icons.Shield size={12} /> Admin Console
-                </span>
+                🛡️ Admin Console
               </div>
             </div>
           </div>
@@ -1872,9 +1690,7 @@ function LiveLoginScreen({ onSuccess }) {
           fontWeight: 700,
           marginBottom: 10
         }}>
-          <span style={{ display: 'inline-flex', alignItems: 'center' }}>
-            {profileRole === 'admin' ? <Icons.Shield size={13} /> : <Icons.User />}
-          </span>
+          <span>{profileRole === 'admin' ? '🛡️' : '👤'}</span>
           <span>
             {profileRole === 'admin'
               ? 'Admin Mode: Manage Organization & Radius'
@@ -2009,9 +1825,9 @@ function LiveLoginScreen({ onSuccess }) {
       {/* Bottom Footer Section */}
       <div className="swl-login-bottom-section">
         <div className="swl-login-trust-pill">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icons.Lock /> 256-Bit SSL Encrypted</span>
+          <span>🔒 256-Bit SSL Encrypted</span>
           <span>•</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><Icons.LocationPin /> GPS Geofenced</span>
+          <span>📍 GPS Geofenced</span>
         </div>
         <div style={{ marginTop: 8, display: 'flex', justifyContent: 'center' }}>
           <AppUpdateSyncButton
@@ -2165,43 +1981,100 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-      {/* Minimalist Light SaaS Top Bar */}
-      <header className="saas-topbar">
-        <div style={{ minWidth: 0 }}>
-          <h1 className="saas-topbar-title" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {greeting} {employeeName}
-          </h1>
-          <p className="saas-topbar-sub">
-            {employeeRole} · {dayOfWeek}, {formattedToday}
-          </p>
+      {/* Unified Professional Blue & White Native App Header Bar */}
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #1E5AE6 0%, #2563EB 65%, #1D4ED8 100%)',
+          padding: '14px 16px 16px 16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 12,
+          flexShrink: 0,
+          boxShadow: '0 6px 20px rgba(30, 90, 230, 0.22)',
+          borderBottomLeftRadius: 20,
+          borderBottomRightRadius: 20,
+          zIndex: 40
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 11, minWidth: 0, flex: 1 }}>
+          <div
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 12,
+              background: '#FFFFFF',
+              padding: 5,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+              boxShadow: '0 3px 10px rgba(0, 0, 0, 0.14)'
+            }}
+          >
+            <img
+              src="/softwind-logo.png"
+              alt="Softwind Labs"
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+            />
+          </div>
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div style={{ fontSize: '0.70rem', fontWeight: 600, color: '#DBEAFE', lineHeight: 1.2 }}>
+              {greeting}
+            </div>
+            <div style={{ fontSize: '1.02rem', fontWeight: 800, color: '#FFFFFF', lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {employeeName} 👋
+            </div>
+            <div style={{ fontSize: '0.66rem', fontWeight: 600, color: 'rgba(255, 255, 255, 0.82)', marginTop: 1 }}>
+              {employeeRole} • Softwind Labs
+            </div>
+          </div>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
           <button
             type="button"
-            className="saas-icon-btn"
             onClick={() => setShowNotifModal(true)}
             title="Team Arrival Alerts & Activity"
+            style={{
+              position: 'relative',
+              cursor: 'pointer',
+              width: 38,
+              height: 38,
+              borderRadius: '50%',
+              background: '#FFFFFF',
+              border: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#1E5AE6',
+              padding: 0,
+              boxShadow: '0 3px 10px rgba(0, 0, 0, 0.14)'
+            }}
           >
-            <Icons.Bell />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E5AE6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
             {unreadCount > 0 && (
               <span
                 style={{
                   position: 'absolute',
-                  top: -4,
-                  right: -4,
-                  background: '#BE123C',
+                  top: -3,
+                  right: -3,
+                  background: '#EF4444',
                   color: '#FFFFFF',
-                  fontSize: '10px',
-                  fontWeight: 700,
+                  fontSize: '0.60rem',
+                  fontWeight: 800,
                   borderRadius: 999,
-                  minWidth: 16,
-                  height: 16,
+                  minWidth: 17,
+                  height: 17,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   padding: '0 4px',
-                  border: '2px solid #FFFFFF'
+                  border: '2px solid #FFFFFF',
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
                 }}
               >
                 {unreadCount > 9 ? '9+' : unreadCount}
@@ -2213,86 +2086,165 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
             <UserAvatar
               name={employeeName}
               photoURL={profile?.photoURL || user?.photoURL}
-              size={34}
-              fontSize="0.85rem"
-              border="1px solid #E2E8F0"
+              size={38}
+              fontSize="0.95rem"
+              border="2px solid #FFFFFF"
             />
           </div>
         </div>
-      </header>
+      </div>
 
-      <div className="saas-scroll-body">
-        <div className="saas-container narrow">
+      <div className="swl-home-viewport no-scrollbar" style={{ flex: 1, overflowY: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
-        {/* Notification Permission Banner */}
+        {/* Pop-up Notification Permission Card */}
         {pushPermission !== 'granted' && pushPermission !== 'unsupported' && typeof window !== 'undefined' && 'Notification' in window && (
-          <div className="saas-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div className="saas-kpi-icon" style={{ color: '#1D4ED8', background: '#EFF6FF', borderColor: '#BFDBFE' }}>
-                <Icons.Bell />
-              </div>
+          <div
+            style={{
+              margin: '0 16px 10px 16px',
+              background: 'linear-gradient(135deg, #EEF4FF 0%, #E0E7FF 100%)',
+              border: '1.5px solid #BFDBFE',
+              borderRadius: 14,
+              padding: '10px 12px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 10,
+              boxShadow: '0 2px 8px rgba(30, 90, 230, 0.08)'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+              <img
+                src="/softwind-logo.png"
+                alt="Softwind Labs Logo"
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 6,
+                  objectFit: 'contain',
+                  background: '#FFFFFF',
+                  padding: '2px',
+                  border: '1px solid #BFDBFE'
+                }}
+              />
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>
-                  Enable Real-Time Notifications
+                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#1E293B' }}>
+                  Enable Pop-up Alerts
                 </div>
-                <div style={{ fontSize: 12, color: '#64748B' }}>
-                  Receive instant arrival and shift alerts for your team
+                <div style={{ fontSize: '0.62rem', color: '#64748B' }}>
+                  Get real-time arrival alerts for Softwind Labs staff
                 </div>
               </div>
             </div>
             <button
               type="button"
               onClick={requestPushPermission}
-              className="saas-btn saas-btn-primary"
-              style={{ padding: '6px 12px', fontSize: 12 }}
+              style={{
+                background: '#1E5AE6',
+                color: '#FFFFFF',
+                border: 'none',
+                borderRadius: 999,
+                padding: '6px 12px',
+                fontSize: '0.7rem',
+                fontWeight: 800,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap'
+              }}
             >
-              Enable
+              Allow
             </button>
           </div>
         )}
 
-        {/* Today's Shift Status Card */}
-        <div className="saas-card">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 12, flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>Today's Shift</span>
-              <span style={{ fontSize: 12, color: '#64748B' }}>· {formattedToday}</span>
-            </div>
-            <span className={`saas-badge ${isCheckedOutToday ? 'completed' : (isPresentToday ? (todayLate.isLate ? 'late' : 'present') : 'neutral')}`}>
-              {isCheckedOutToday
-                ? (todayLate.isLate ? `Completed (Late +${todayLate.lateText})` : 'Shift Completed')
-                : (isPresentToday
-                    ? (todayLate.isLate ? `Present (Late +${todayLate.lateText})` : 'Present · Active')
-                    : 'Not Checked In')}
+        {/* Hero Attendance Card */}
+        <div className="swl-status-hero-card">
+          <div className="swl-status-hero-top">
+            <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569' }}>
+              Today, {formattedToday}
             </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.76rem', color: '#64748B', fontWeight: 600 }}>
+              <span>{dayOfWeek}</span>
+              <span style={{ color: '#94A3B8' }}>♡</span>
+            </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div className="tabular-nums" style={{ fontSize: 14, fontWeight: 600, color: '#0F172A', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <Icons.Clock size={16} />
-              <span>
-                {isPresentToday
-                  ? `In ${formatTime(todayRecord.checkInTime)}${isCheckedOutToday ? `  ·  Out ${formatTime(todayRecord?.checkOutTime || new Date(`${todayKey}T18:00:00`))}` : '  ·  Ongoing Shift'}`
-                  : `Scheduled: ${formatTime24to12(officeTiming?.startTime || '09:00')} – ${formatTime24to12(officeTiming?.endTime || '18:00')}`}
-              </span>
+          <div className="swl-status-hero-badge-row" style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '8px 0', flexWrap: 'wrap' }}>
+            {isPresentToday ? (
+              <>
+                <div
+                  className="swl-green-check-circle"
+                  style={{
+                    background: todayLate.isLate ? '#FEF3C7' : '#ECFDF5',
+                    color: todayLate.isLate ? '#D97706' : '#10B981',
+                    border: todayLate.isLate ? '1.5px solid #FDE68A' : '1.5px solid #A7F3D0',
+                    width: 30,
+                    height: 30,
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '13px',
+                    fontWeight: 900,
+                    flexShrink: 0
+                  }}
+                >
+                  {todayLate.isLate ? '⏱️' : '✓'}
+                </div>
+                <span className="swl-hero-status-text" style={{ fontSize: '1.02rem', fontWeight: 800, color: todayLate.isLate ? '#B45309' : '#0F172A', wordBreak: 'break-word' }}>
+                  {isCheckedOutToday
+                    ? (todayLate.isLate ? `Shift Completed (Late${todayLate.lateText ? ' +' + todayLate.lateText : ''})` : 'Shift Completed')
+                    : (todayLate.isLate ? `You are Present (Late${todayLate.lateText ? ' +' + todayLate.lateText : ''})` : 'You are Present')}
+                </span>
+              </>
+            ) : (
+              <>
+                <div
+                  className="swl-green-check-circle"
+                  style={{
+                    background: '#FEF3C7',
+                    color: '#D97706',
+                    border: '1.5px solid #FDE68A',
+                    width: 30,
+                    height: 30,
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '13px',
+                    flexShrink: 0
+                  }}
+                >
+                  ⏱️
+                </div>
+                <span className="swl-hero-status-text" style={{ fontSize: '1.02rem', fontWeight: 800, color: '#0F172A', wordBreak: 'break-word' }}>
+                  Not Checked In Yet
+                </span>
+              </>
+            )}
+          </div>
+
+          <div className="swl-hero-hours" style={{ display: 'flex', flexDirection: 'column', gap: 4, margin: '4px 0 0 0' }}>
+            <div style={{ fontSize: '0.80rem', color: '#334155', fontWeight: 600, wordBreak: 'break-word' }}>
+              {isPresentToday
+                ? `Punch Time: In ${formatTime(todayRecord.checkInTime)}${isCheckedOutToday ? ` • Out ${formatTime(todayRecord?.checkOutTime || new Date(`${todayKey}T18:00:00`))}` : ' (Ongoing)'}`
+                : `Working Hours: ${formatTime24to12(officeTiming?.startTime || '09:00')} - ${formatTime24to12(officeTiming?.endTime || '18:00')}`}
             </div>
-            <div className="tabular-nums" style={{ fontSize: 12, color: '#64748B', paddingLeft: 24 }}>
-              Office Hours: {formatTime24to12(officeTiming?.startTime || '09:00')} – {formatTime24to12(officeTiming?.endTime || '18:00')} · Grace cutoff {officeCutoffStr}
+            <div style={{ fontSize: '0.70rem', color: '#1E5AE6', fontWeight: 700, wordBreak: 'break-word', lineHeight: 1.4 }}>
+              ⏰ Office Shift: {formatTime24to12(officeTiming?.startTime || '09:00')} – {formatTime24to12(officeTiming?.endTime || '18:00')} • Late after {officeCutoffStr}
             </div>
           </div>
 
           {/* Today's In/Out Verified Selfies */}
           {isPresentToday && (
             <div style={{
-              marginTop: 12,
+              marginTop: 10,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               borderTop: '1px solid #F1F5F9',
-              paddingTop: 10
+              paddingTop: 8
             }}>
-              <span style={{ fontSize: 12, color: '#64748B', fontWeight: 500 }}>
-                Verified Punch Selfies
+              <span style={{ fontSize: '0.70rem', color: '#64748B', fontWeight: 700 }}>
+                Verified Punch Selfies:
               </span>
               <SelfiePairThumbs
                 inUrl={todayRecord?.checkInSelfieUrl || todayRecord?.checkInPhotoUrl || todayRecord?.selfieUrl}
@@ -2401,23 +2353,23 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
           </div>
         </div>
 
-        {/* Team Attendance Arrivals Today */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
-          <div style={{ fontSize: 14, fontWeight: 600, color: '#0F172A' }}>
-            Team Attendance ({teamToday.length})
+        {/* 👥 Team Attendance Arrivals Today */}
+        <div style={{ margin: '14px 16px 6px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0F172A' }}>
+            👥 Team Attendance ({teamToday.length})
           </div>
           <span
-            style={{ fontSize: 12, color: '#1D4ED8', fontWeight: 600, cursor: 'pointer' }}
+            style={{ fontSize: '0.68rem', color: '#1E5AE6', fontWeight: 800, cursor: 'pointer' }}
             onClick={() => onNavigate('emp_history')}
             title="View Full Team Attendance History"
           >
-            View All
+            All Team Records &gt;
           </span>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ margin: '0 16px', display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 16 }}>
           {teamToday.length === 0 ? (
-            <div className="saas-card" style={{ textAlign: 'center', fontSize: 12.5, color: '#64748B', padding: 20 }}>
+            <div style={{ background: '#FFFFFF', border: '1px dashed #CBD5E1', borderRadius: 12, padding: '14px', textAlign: 'center', fontSize: '0.72rem', color: '#94A3B8' }}>
               No colleagues have punched in yet today.
             </div>
           ) : (
@@ -2450,12 +2402,12 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                       />
                     )}
                     <div>
-                      <p style={{ margin: '0 0 2px 0', fontSize: 13, fontWeight: 600, color: '#0F172A' }}>
+                      <p style={{ margin: '0 0 2px 0', fontSize: '0.78rem', fontWeight: 800, color: '#0F172A' }}>
                         {member.name || 'Teammate'}
                       </p>
-                      <p className="tabular-nums" style={{ margin: 0, fontSize: 11.5, color: '#64748B' }}>
+                      <p style={{ margin: 0, fontSize: '0.66rem', color: '#64748B' }}>
                         In: {member.checkInTime ? formatTime(member.checkInTime) : '--'}
-                        {member.checkOutTime ? ` · Out: ${formatTime(member.checkOutTime)}` : ''}
+                        {member.checkOutTime ? ` • Out: ${formatTime(member.checkOutTime)}` : ''}
                       </p>
                     </div>
                   </div>
@@ -2463,9 +2415,9 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                     {(() => {
                       const memberLate = getAttendanceLateInfo(member, officeTiming)
                       return (
-                        <span className={`saas-badge ${memberLate.isLate ? 'late' : (member.checkOutTime ? 'completed' : 'present')}`}>
+                        <span className={`swl-badge-pill ${memberLate.isLate ? 'yellow' : 'green'}`}>
                           {memberLate.isLate
-                            ? (member.checkOutTime ? 'Out (Late)' : `Late${memberLate.lateText ? ' +' + memberLate.lateText : ''}`)
+                            ? (member.checkOutTime ? 'Out (Late)' : `Late${memberLate.lateText ? ' (+' + memberLate.lateText + ')' : ''}`)
                             : (member.checkOutTime ? 'Out' : 'Present')}
                         </span>
                       )
@@ -2476,7 +2428,6 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
               )
             })
           )}
-        </div>
         </div>
       </div>
 
@@ -3258,7 +3209,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                 color: '#334155',
                 lineHeight: 1.45
               }}>
-                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}><Icons.Shield size={14} /> Attendance Safely Logged:</strong> Your morning check-in and selfie are verified in the cloud. You do NOT need to take any more photos until you leave for the day.
+                🛡️ <strong>Attendance Safely Logged:</strong> Your morning check-in and selfie are verified in the cloud. You do NOT need to take any more photos until you leave for the day.
               </div>
             </div>
 
@@ -3306,7 +3257,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                   gap: 6
                 }}
               >
-                <Icons.LogOut size={16} /> Check Out Now
+                🚪 Check Out Now
               </button>
             </div>
           </div>
@@ -3436,7 +3387,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                     zIndex: 20
                   }}
                 >
-                  {photoUrl ? <Icons.Refresh size={16} /> : <Icons.Camera />}
+                  {photoUrl ? '🔄' : <Icons.Camera />}
                 </button>
               </div>
 
@@ -5100,7 +5051,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                   }}
                   title="Upload / Change Profile Photo"
                 >
-                  {photoUploading ? <Icons.Refresh size={13} /> : <Icons.Camera />}
+                  {photoUploading ? '⏳' : '📷'}
                   <input
                     id="emp-photo-input"
                     type="file"
@@ -5844,303 +5795,448 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-      {/* Minimalist Light SaaS Admin Top Bar */}
-      <header className="saas-topbar">
-        <div>
-          <h1 className="saas-topbar-title">Workforce Overview</h1>
-          <p className="saas-topbar-sub tabular-nums">
-            {todayKey} · Shift {formatTime24to12(officeTiming?.startTime || '09:00')} – {formatTime24to12(officeTiming?.endTime || '18:00')}
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button type="button" className="saas-icon-btn" onClick={onOpenGeofence} title="Office Geofence Setup">
+      {/* Fixed Native Blue & White Admin Top App Bar */}
+      <div className="swl-screen-top-nav">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <div
+            onClick={onOpenGeofence}
+            style={{
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              borderRadius: '50%',
+              background: 'rgba(255, 255, 255, 0.94)',
+              boxShadow: '0 2px 6px rgba(0, 0, 0, 0.1)'
+            }}
+            title="Office Geofence Setup"
+          >
             <Icons.LocationPin />
-          </button>
-          <button type="button" className="saas-icon-btn" onClick={onOpenTiming} title="Office Timings & Shift Setup">
-            <Icons.Clock size={16} />
-          </button>
-          <button type="button" className="saas-icon-btn" onClick={onOpenWhatsAppReport} title="Share Attendance Report to WhatsApp">
-            <Icons.WhatsApp size={16} color="#047857" />
-          </button>
-          <button type="button" className="saas-icon-btn" onClick={() => onNavigate('adm_approvals')} title="Pending Leave Approvals">
-            <Icons.Bell />
-            {pendingLeavesCount > 0 && (
-              <span style={{ position: 'absolute', top: 5, right: 5, width: 7, height: 7, background: '#BE123C', borderRadius: '50%', border: '1.5px solid #FFFFFF' }} />
-            )}
-          </button>
+          </div>
+          <div
+            onClick={onOpenTiming}
+            style={{
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              borderRadius: '50%',
+              background: '#FEF3C7',
+              color: '#D97706',
+              fontSize: '0.82rem',
+              border: '1px solid #FDE68A'
+            }}
+            title="Office Timings & Shift Setup"
+          >
+            ⏰
+          </div>
+          <div
+            onClick={onOpenWhatsAppReport}
+            style={{
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              borderRadius: '50%',
+              background: '#DCFCE7',
+              color: '#16A34A',
+              border: '1px solid #BBF7D0'
+            }}
+            title="Share Attendance Report to WhatsApp"
+          >
+            <Icons.WhatsApp size={16} color="#16A34A" />
+          </div>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+          <div style={{ width: 24, height: 24, borderRadius: 7, background: '#FFFFFF', padding: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <img src="/softwind-logo.png" alt="SWL" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+          </div>
+          <span>Admin Dashboard</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <button
             type="button"
-            className="saas-btn saas-btn-primary"
-            style={{ padding: '7px 12px', fontSize: 12 }}
-            onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'add' })}
+            onClick={() => onNavigate('adm_approvals')}
+            title="Pending Leave Approvals"
+            style={{
+              position: 'relative',
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              background: '#FFFFFF',
+              border: 'none',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#1E5AE6',
+              cursor: 'pointer',
+              padding: 0,
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.14)'
+            }}
           >
-            <Icons.Plus size={14} />
-            <span>Add Punch</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5AE6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            {pendingLeavesCount > 0 && (
+              <span
+                style={{
+                  position: 'absolute',
+                  top: -2,
+                  right: -2,
+                  width: 9,
+                  height: 9,
+                  background: '#EF4444',
+                  borderRadius: '50%',
+                  border: '2px solid #FFFFFF'
+                }}
+              />
+            )}
           </button>
+          <div onClick={() => onNavigate('adm_profile')} style={{ cursor: 'pointer' }} title="Admin Profile">
+            <UserAvatar
+              name={profile?.name || user?.displayName || 'Jai Chaturvedi'}
+              photoURL={profile?.photoURL || user?.photoURL}
+              size={30}
+              fontSize="0.78rem"
+              border="2px solid #FFFFFF"
+            />
+          </div>
         </div>
-      </header>
+      </div>
 
-      <div className="saas-scroll-body">
-        <div className="saas-container">
+      <div className="no-scrollbar" style={{ flex: 1, overflowY: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
 
-        {/* Notification Permission Banner */}
+        {/* Pop-up Notification Permission Card */}
         {pushPermission !== 'granted' && pushPermission !== 'unsupported' && typeof window !== 'undefined' && 'Notification' in window && (
-          <div className="saas-card" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div className="saas-kpi-icon" style={{ color: '#1D4ED8', background: '#EFF6FF', borderColor: '#BFDBFE' }}>
-                <Icons.Bell />
-              </div>
+          <div
+            style={{
+              margin: '0 16px 10px 16px',
+              background: 'linear-gradient(135deg, #EEF4FF 0%, #E0E7FF 100%)',
+              border: '1.5px solid #BFDBFE',
+              borderRadius: 14,
+              padding: '10px 12px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 10,
+              boxShadow: '0 2px 8px rgba(30, 90, 230, 0.08)'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ fontSize: '1.25rem' }}>🔔</span>
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>
-                  Enable Real-Time Arrival Alerts
+                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#1E293B' }}>
+                  Enable Pop-up Alerts
                 </div>
-                <div style={{ fontSize: 12, color: '#64748B' }}>
-                  Receive instant desktop &amp; mobile alerts when employees punch in
+                <div style={{ fontSize: '0.62rem', color: '#64748B' }}>
+                  Get real-time alerts on your phone when staff punches in
                 </div>
               </div>
             </div>
             <button
               type="button"
               onClick={requestPushPermission}
-              className="saas-btn saas-btn-primary"
-              style={{ padding: '6px 12px', fontSize: 12 }}
+              style={{
+                background: '#1E5AE6',
+                color: '#FFFFFF',
+                border: 'none',
+                borderRadius: 999,
+                padding: '6px 12px',
+                fontSize: '0.7rem',
+                fontWeight: 800,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap'
+              }}
             >
               Allow
             </button>
           </div>
         )}
 
-        {/* 4-Column Executive KPI Strip */}
-        <div className="saas-kpi-grid">
-          <div className="saas-kpi-card" onClick={() => onNavigate('adm_employees')}>
-            <div className="saas-kpi-top">
-              <span className="saas-kpi-label">Total Employees</span>
-              <div className="saas-kpi-icon"><Icons.Employees active={false} /></div>
+        {/* 4 Stats in 2x2 Grid */}
+        <div className="swl-admin-stats-2x2">
+          <div className="swl-admin-stat-card" onClick={() => onNavigate('adm_employees')} style={{ cursor: 'pointer' }}>
+            <div className="swl-admin-stat-icon blue">👥</div>
+            <div>
+              <div style={{ fontSize: '0.65rem', color: '#64748B' }}>Total Employees</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0F172A' }}>{totalEmployees}</div>
             </div>
-            <div className="saas-kpi-value">{totalEmployees}</div>
-            <div className="saas-kpi-meta">Active roster</div>
           </div>
 
-          <div className="saas-kpi-card" onClick={() => onNavigate('adm_reports')}>
-            <div className="saas-kpi-top">
-              <span className="saas-kpi-label">Present Today</span>
-              <div className="saas-kpi-icon" style={{ color: '#047857', background: '#ECFDF5', borderColor: '#A7F3D0' }}>
-                <Icons.Check size={15} />
-              </div>
+          <div className="swl-admin-stat-card">
+            <div className="swl-admin-stat-icon green">✓</div>
+            <div>
+              <div style={{ fontSize: '0.65rem', color: '#64748B' }}>Present</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#10B981' }}>{presentEmployees}</div>
             </div>
-            <div className="saas-kpi-value">{presentEmployees}</div>
-            <div className="saas-kpi-meta">{presentPct}% attendance rate</div>
           </div>
 
-          <div className="saas-kpi-card" onClick={() => onNavigate('adm_reports')}>
-            <div className="saas-kpi-top">
-              <span className="saas-kpi-label">Absent Today</span>
-              <div className="saas-kpi-icon" style={{ color: '#BE123C', background: '#FFF1F2', borderColor: '#FECDD3' }}>
-                <Icons.X size={15} />
-              </div>
+          <div className="swl-admin-stat-card">
+            <div className="swl-admin-stat-icon red">✕</div>
+            <div>
+              <div style={{ fontSize: '0.65rem', color: '#64748B' }}>Absent</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#EF4444' }}>{absentEmployees}</div>
             </div>
-            <div className="saas-kpi-value">{absentEmployees}</div>
-            <div className="saas-kpi-meta">Not punched in yet</div>
           </div>
 
-          <div className="saas-kpi-card" onClick={onOpenTiming} title="Click to configure shift timings">
-            <div className="saas-kpi-top">
-              <span className="saas-kpi-label">Late Arrivals</span>
-              <div className="saas-kpi-icon" style={{ color: '#B45309', background: '#FFFBEB', borderColor: '#FDE68A' }}>
-                <Icons.Clock size={15} />
-              </div>
+          <div className="swl-admin-stat-card" onClick={onOpenTiming} style={{ cursor: 'pointer' }} title="Click to view/change Office Timings">
+            <div className="swl-admin-stat-icon orange">🕒</div>
+            <div>
+              <div style={{ fontSize: '0.65rem', color: '#64748B' }}>Late</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#F59E0B' }}>{lateEmployees}</div>
             </div>
-            <div className="saas-kpi-value">{lateEmployees}</div>
-            <div className="saas-kpi-meta">After {cutoffDisplay}</div>
           </div>
         </div>
 
-        {/* Main Workspace Split: Live Attendance Table + Summary & Actions */}
-        <div className="saas-split-grid">
-          {/* Left: Today's Live Attendance Table */}
-          <div className="saas-table-wrap">
-            <div style={{ padding: '14px 16px', borderBottom: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <h2 className="saas-card-title">Today's Attendance Log ({todayPunches.length})</h2>
-                <p style={{ margin: '2px 0 0', fontSize: 12, color: '#64748B' }}>Chronological check-ins with selfie &amp; GPS verification</p>
-              </div>
-              <button
-                type="button"
-                className="saas-btn saas-btn-secondary"
-                style={{ padding: '6px 10px', fontSize: 12 }}
-                onClick={() => onNavigate('adm_reports')}
-              >
-                All Reports
-              </button>
-            </div>
-
-            {todayPunches.length === 0 ? (
-              <div style={{ padding: '32px 16px', textAlign: 'center', fontSize: 13, color: '#64748B' }}>
-                No punch records recorded yet today.
-              </div>
-            ) : (
-              <table className="saas-table">
-                <thead>
-                  <tr>
-                    <th>Employee</th>
-                    <th>Check In</th>
-                    <th>Check Out</th>
-                    <th>Status</th>
-                    <th>Selfie</th>
-                    <th style={{ textAlign: 'right' }}>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {todayPunches.map((punch) => {
-                    const inUrl = punch.checkInSelfieUrl || punch.checkInPhotoUrl || punch.selfieUrl
-                    const outUrl = punch.checkOutSelfieUrl || punch.checkOutPhotoUrl
-                    const loc = punch.checkInLocation || punch.location
-                    const punchLate = getAttendanceLateInfo(punch, officeTiming)
-                    return (
-                      <tr key={punch.id}>
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                            <UserAvatar
-                              name={punch.name || punch.email}
-                              photoURL={punch.photoURL}
-                              size={30}
-                              fontSize="0.72rem"
-                            />
-                            <div style={{ fontWeight: 600, color: '#0F172A', fontSize: 13 }}>
-                              {punch.name || punch.email?.split('@')[0] || 'Employee'}
-                            </div>
-                          </div>
-                        </td>
-                        <td className="tabular-nums">{punch.checkInTime ? formatTime(punch.checkInTime) : '—'}</td>
-                        <td className="tabular-nums">{punch.checkOutTime ? formatTime(punch.checkOutTime) : '—'}</td>
-                        <td>
-                          <span className={`saas-badge ${punchLate.isLate ? 'late' : (punch.checkOutTime ? 'completed' : 'present')}`}>
-                            {punchLate.isLate
-                              ? (punch.checkOutTime ? 'Out (Late)' : `Late${punchLate.lateText ? ' +' + punchLate.lateText : ''}`)
-                              : (punch.checkOutTime ? 'Completed' : 'Present')}
-                          </span>
-                        </td>
-                        <td>
-                          {inUrl || outUrl ? (
-                            <SelfiePairThumbs
-                              inUrl={inUrl}
-                              outUrl={outUrl}
-                              onViewSelfie={onViewSelfie}
-                              date={punch.date}
-                              name={punch.name}
-                              inLoc={punch.checkInLocation}
-                              outLoc={punch.checkOutLocation}
-                              inTime={punch.checkInTime ? formatTime(punch.checkInTime) : ''}
-                              outTime={punch.checkOutTime ? formatTime(punch.checkOutTime) : ''}
-                              size={28}
-                            />
-                          ) : '—'}
-                        </td>
-                        <td style={{ textAlign: 'right' }}>
-                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                            <LocationBtn location={loc} />
-                            <button
-                              type="button"
-                              onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'edit', record: punch })}
-                              className="saas-btn saas-btn-secondary"
-                              style={{ padding: '4px 9px', fontSize: 11.5 }}
-                            >
-                              Edit
-                            </button>
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                const ok = window.confirm(`Are you sure you want to delete today's attendance record for ${punch.name || 'Employee'}?`)
-                                if (ok && isFirebaseConfigured && db) {
-                                  try {
-                                    await deleteDoc(doc(db, 'attendance', punch.id))
-                                  } catch (e) {
-                                    alert('Delete error: ' + e.message)
-                                  }
-                                }
-                              }}
-                              className="saas-btn saas-btn-danger-outline"
-                              style={{ padding: '4px 9px', fontSize: 11.5 }}
-                            >
-                              Delete
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            )}
-          </div>
-
-          {/* Right: Summary Donut + Workspace Actions */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div className="saas-card">
-              <div className="saas-card-header">
-                <h3 className="saas-card-title">Attendance Rate</h3>
-                <span className="saas-badge neutral tabular-nums">{presentPct}% Today</span>
-              </div>
-              <div className="swl-donut-row">
-                <div className="swl-donut-container">
-                  <svg className="swl-donut-svg" viewBox="0 0 36 36">
-                    <path
-                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                      fill="none"
-                      stroke="#E2E8F0"
-                      strokeWidth="3.8"
-                    />
-                    <path
-                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                      fill="none"
-                      stroke="#1D4ED8"
-                      strokeWidth="3.8"
-                      strokeDasharray={`${presentPct}, 100`}
-                    />
-                  </svg>
-                  <div className="swl-donut-center-text tabular-nums">{presentPct}%</div>
-                </div>
-                <div className="swl-donut-legend">
-                  <div className="swl-legend-row"><span className="swl-dot green"></span> Present: {presentEmployees}</div>
-                  <div className="swl-legend-row"><span className="swl-dot red"></span> Absent: {absentEmployees}</div>
-                  <div className="swl-legend-row"><span className="swl-dot yellow"></span> Late: {lateEmployees}</div>
-                </div>
+        {/* Today's Attendance Donut Card */}
+        <div className="swl-summary-card" style={{ margin: '0 16px' }}>
+          <div className="swl-summary-title">Today's Attendance</div>
+          <div className="swl-donut-row">
+            <div className="swl-donut-container">
+              <svg className="swl-donut-svg" viewBox="0 0 36 36">
+                <path
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  fill="none"
+                  stroke="#E2E8F0"
+                  strokeWidth="3.8"
+                />
+                <path
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                  fill="none"
+                  stroke="#10B981"
+                  strokeWidth="3.8"
+                  strokeDasharray={`${presentPct}, 100`}
+                />
+              </svg>
+              <div className="swl-donut-center-text" style={{ fontSize: '0.72rem' }}>
+                {presentPct}%<br/>
+                <span style={{ fontSize: '0.55rem', color: '#10B981' }}>Present</span>
               </div>
             </div>
-
-            <div className="saas-card">
-              <div className="saas-card-header">
-                <h3 className="saas-card-title">Quick Operations</h3>
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <button type="button" className="saas-btn saas-btn-secondary" style={{ justifyContent: 'space-between', width: '100%' }} onClick={() => onNavigate('adm_employees')}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icons.Employees active={false} /> Manage Employees</span>
-                  <Icons.RightChevron />
-                </button>
-                <button type="button" className="saas-btn saas-btn-secondary" style={{ justifyContent: 'space-between', width: '100%' }} onClick={() => onNavigate('adm_approvals')}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <Icons.Leave active={false} /> Leave Approvals
-                    {pendingLeavesCount > 0 && <span className="saas-badge late">{pendingLeavesCount}</span>}
-                  </span>
-                  <Icons.RightChevron />
-                </button>
-                <button type="button" className="saas-btn saas-btn-secondary" style={{ justifyContent: 'space-between', width: '100%' }} onClick={onOpenWhatsAppReport}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icons.WhatsApp size={16} color="#047857" /> WhatsApp Report</span>
-                  <Icons.RightChevron />
-                </button>
-                <button type="button" className="saas-btn saas-btn-secondary" style={{ justifyContent: 'space-between', width: '100%' }} onClick={onOpenTiming}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icons.Clock size={16} /> Shift Timings</span>
-                  <Icons.RightChevron />
-                </button>
-                <button type="button" className="saas-btn saas-btn-secondary" style={{ justifyContent: 'space-between', width: '100%' }} onClick={onOpenGeofence}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}><Icons.LocationPin /> Geofence Radius</span>
-                  <Icons.RightChevron />
-                </button>
-              </div>
+            <div className="swl-donut-legend">
+              <div className="swl-legend-row"><span className="swl-dot green"></span> Present {presentEmployees}</div>
+              <div className="swl-legend-row"><span className="swl-dot red"></span> Absent {absentEmployees}</div>
+              <div className="swl-legend-row"><span className="swl-dot yellow"></span> Late {lateEmployees}</div>
             </div>
           </div>
         </div>
+
+        {/* Quick Actions */}
+        <div style={{ margin: '14px 16px 8px 16px', fontSize: '0.82rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.01em' }}>Quick Actions</div>
+        <div className="swl-quick-actions-grid">
+          <div className="swl-action-btn-card" onClick={onOpenWhatsAppReport} title="Generate & send attendance report to WhatsApp group">
+            <div className="swl-action-icon-wrap" style={{ background: '#DCFCE7', color: '#16A34A' }}>
+              <Icons.WhatsApp size={22} color="#16A34A" />
+            </div>
+            <span>WhatsApp Report</span>
+          </div>
+
+          <div className="swl-action-btn-card" onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'add' })} title="Manual punch entry if employee forgot">
+            <div className="swl-action-icon-wrap" style={{ background: '#EEF2FF', color: '#1E40AF' }}>⏱️</div>
+            <span>Manual Punch</span>
+          </div>
+
+          <div className="swl-action-btn-card" onClick={() => onNavigate('adm_employees')}>
+            <div className="swl-action-icon-wrap" style={{ background: '#F0FDF4', color: '#16A34A' }}>
+              <Icons.Employees active={true} />
+            </div>
+            <span>Manage Employees</span>
+          </div>
+
+          <div className="swl-action-btn-card" onClick={() => onNavigate('adm_approvals')}>
+            <div className="swl-action-icon-wrap" style={{ background: '#FAF5FF', color: '#9333EA' }}>
+              <Icons.Leave active={true} />
+            </div>
+            <span>Leave Approvals</span>
+            {pendingLeavesCount > 0 && <div className="swl-action-badge">{pendingLeavesCount}</div>}
+          </div>
+
+          <div className="swl-action-btn-card" onClick={() => onNavigate('adm_reports')}>
+            <div className="swl-action-icon-wrap" style={{ background: '#FFF7ED', color: '#EA580C' }}>
+              <Icons.Reports active={true} />
+            </div>
+            <span>Reports</span>
+          </div>
+
+          <div className="swl-action-btn-card" onClick={onOpenGeofence}>
+            <div className="swl-action-icon-wrap" style={{ background: '#EFF6FF', color: '#2563EB' }}>
+              <Icons.LocationPin />
+            </div>
+            <span>Office Geofence</span>
+          </div>
+
+          <div className="swl-action-btn-card" onClick={onOpenTiming} title="Set office shift hours and late grace period">
+            <div className="swl-action-icon-wrap" style={{ background: '#FEF9C3', color: '#CA8A04' }}>⏰</div>
+            <span>Office Timings</span>
+          </div>
+        </div>
+
+        {/* 📍 Today's Punch Feed */}
+        <div style={{ margin: '14px 16px 8px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0F172A', letterSpacing: '-0.01em' }}>
+            📍 Today's Punches ({todayPunches.length})
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button
+              type="button"
+              onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'add' })}
+              style={{
+                border: 'none',
+                background: '#1E40AF',
+                color: '#FFFFFF',
+                fontSize: '0.70rem',
+                fontWeight: 700,
+                padding: '5px 12px',
+                borderRadius: 999,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                boxShadow: '0 2px 6px rgba(30, 64, 175, 0.25)',
+                transition: 'transform 0.1s ease'
+              }}
+            >
+              + Add Punch
+            </button>
+            <span
+              style={{ fontSize: '0.68rem', color: '#1E40AF', fontWeight: 700, cursor: 'pointer' }}
+              onClick={() => onNavigate('adm_reports')}
+            >
+              All Reports &gt;
+            </span>
+          </div>
+        </div>
+
+        <div style={{ margin: '0 16px', display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 16 }}>
+          {todayPunches.length === 0 ? (
+            <div style={{ background: '#FFFFFF', border: '1px dashed #CBD5E1', borderRadius: 12, padding: '14px', textAlign: 'center', fontSize: '0.72rem', color: '#94A3B8' }}>
+              No punch records yet today.
+            </div>
+          ) : (
+            todayPunches.map((punch) => {
+              const inUrl = punch.checkInSelfieUrl || punch.checkInPhotoUrl || punch.selfieUrl
+              const outUrl = punch.checkOutSelfieUrl || punch.checkOutPhotoUrl
+              const loc = punch.checkInLocation || punch.location
+              return (
+                <div key={punch.id} className="swl-punch-feed-card">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    {inUrl || outUrl ? (
+                      <SelfiePairThumbs
+                        inUrl={inUrl}
+                        outUrl={outUrl}
+                        onViewSelfie={onViewSelfie}
+                        date={punch.date}
+                        name={punch.name}
+                        inLoc={punch.checkInLocation}
+                        outLoc={punch.checkOutLocation}
+                        inTime={punch.checkInTime ? formatTime(punch.checkInTime) : ''}
+                        outTime={punch.checkOutTime ? formatTime(punch.checkOutTime) : ''}
+                        size={34}
+                      />
+                    ) : (
+                      <UserAvatar
+                        name={punch.name || punch.email}
+                        photoURL={punch.photoURL}
+                        size={34}
+                        fontSize="0.75rem"
+                      />
+                    )}
+                    <div>
+                      <p style={{ margin: '0 0 2px 0', fontSize: '0.78rem', fontWeight: 800, color: '#0F172A' }}>
+                        {punch.name || punch.email?.split('@')[0] || 'Employee'}
+                      </p>
+                      <p style={{ margin: 0, fontSize: '0.66rem', color: '#64748B' }}>
+                        In: {punch.checkInTime ? formatTime(punch.checkInTime) : '--'}
+                        {punch.checkOutTime ? ` • Out: ${formatTime(punch.checkOutTime)}` : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
+                    {(() => {
+                      const punchLate = getAttendanceLateInfo(punch, officeTiming)
+                      return (
+                        <span className={`swl-badge-pill ${punchLate.isLate ? 'yellow' : 'green'}`}>
+                          {punchLate.isLate
+                            ? (punch.checkOutTime ? 'Out (Late)' : `Late${punchLate.lateText ? ' (+' + punchLate.lateText + ')' : ''}`)
+                            : (punch.checkOutTime ? 'Out' : 'Present')}
+                        </span>
+                      )
+                    })()}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <LocationBtn location={loc} />
+                      <button
+                        type="button"
+                        onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'edit', record: punch })}
+                        title="Edit Attendance"
+                        style={{
+                          border: 'none',
+                          background: '#EEF4FF',
+                          color: '#1E40AF',
+                          borderRadius: 999,
+                          padding: '4px 10px',
+                          fontSize: '0.68rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
+                          boxShadow: '0 1px 3px rgba(30, 64, 175, 0.1)',
+                          transition: 'transform 0.1s ease'
+                        }}
+                      >
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                        </svg>
+                        Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const ok = window.confirm(`Are you sure you want to delete today's attendance record for ${punch.name || 'Employee'}?`)
+                          if (ok && isFirebaseConfigured && db) {
+                            try {
+                              await deleteDoc(doc(db, 'attendance', punch.id))
+                            } catch (e) {
+                              alert('Delete error: ' + e.message)
+                            }
+                          }
+                        }}
+                        title="Delete Attendance Record"
+                        style={{
+                          border: 'none',
+                          background: '#FEE2E2',
+                          color: '#DC2626',
+                          borderRadius: 999,
+                          padding: '4px 10px',
+                          fontSize: '0.68rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
+                          boxShadow: '0 1px 3px rgba(220, 38, 38, 0.1)',
+                          transition: 'transform 0.1s ease'
+                        }}
+                      >
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <polyline points="3 6 5 6 21 6"/>
+                          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )
+            })
+          )}
         </div>
       </div>
 
@@ -9095,7 +9191,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                   }}
                   title="Upload / Change Admin Photo"
                 >
-                  {photoUploading ? <Icons.Refresh size={13} /> : <Icons.Camera />}
+                  {photoUploading ? '⏳' : '📷'}
                   <input
                     id="admin-photo-input-main"
                     type="file"
@@ -9138,18 +9234,16 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                 {name}
               </h3>
               <span style={{
-                background: '#EFF6FF',
-                color: '#1D4ED8',
+                background: '#EEF4FF',
+                color: '#1E5AE6',
                 padding: '3px 12px',
                 borderRadius: 999,
                 fontSize: '0.7rem',
-                fontWeight: 700,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
+                fontWeight: 800,
+                display: 'inline-block',
                 marginTop: 4
               }}>
-                <Icons.Shield size={12} /> Workspace Administrator
+                🛡️ Workspace Administrator
               </span>
               <p style={{ margin: '4px 0 0 0', fontSize: '0.74rem', color: '#64748B' }}>{email}</p>
             </div>

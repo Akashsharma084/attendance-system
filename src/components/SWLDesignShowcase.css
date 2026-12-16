@@ -1,15 +1,14 @@
 /* SWL Attend Design Showcase & Mobile Simulator Styles */
 :root {
-  --swl-primary: #1D4ED8;
-  --swl-primary-dark: #1E40AF;
-  --swl-primary-light: #EFF6FF;
-  --swl-primary-border: #BFDBFE;
-  --swl-success: #047857;
+  --swl-primary: #1E5AE6;
+  --swl-primary-dark: #1647B8;
+  --swl-primary-light: #EEF4FF;
+  --swl-success: #10B981;
   --swl-success-light: #ECFDF5;
-  --swl-warning: #B45309;
-  --swl-warning-light: #FFFBEB;
-  --swl-danger: #BE123C;
-  --swl-danger-light: #FFF1F2;
+  --swl-warning: #F59E0B;
+  --swl-warning-light: #FEF3C7;
+  --swl-danger: #EF4444;
+  --swl-danger-light: #FEE2E2;
   --swl-gray-50: #F8FAFC;
   --swl-gray-100: #F1F5F9;
   --swl-gray-200: #E2E8F0;
@@ -19,8 +18,7 @@
   --swl-gray-700: #334155;
   --swl-gray-800: #1E293B;
   --swl-gray-900: #0F172A;
-  --swl-board-bg: #F8FAFC;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --swl-board-bg: #F4F6FC;
 }
 
 .swl-showcase-container {
@@ -336,38 +334,40 @@
   background: transparent !important;
 }
 
-/* Desktop & Tablet Screens: Full-bleed Enterprise SaaS Workspace (NEVER a phone simulator) */
-@media (min-width: 821px) {
+/* Desktop Screens with mouse pointer: Clean, modern card container (NEVER a phone simulator bezel) */
+@media (min-width: 821px) and (hover: hover) {
   .swl-live-chassis-wrap {
-    width: 100%;
     height: 100vh;
     max-height: 100vh;
     overflow: hidden;
-    background-color: #F8FAFC;
+    background-color: #F1F5F9;
+    background-image: radial-gradient(circle at 50% 0%, rgba(30, 90, 230, 0.04) 0%, transparent 60%);
     display: flex;
-    padding: 0;
-    margin: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
     box-sizing: border-box;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
-  .swl-live-chassis-wrap .swl-phone-chassis,
-  .swl-live-chassis-wrap.admin-mode .swl-phone-chassis {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 100vh !important;
-    min-height: 100vh !important;
-    max-height: 100vh !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+  .swl-live-chassis-wrap .swl-phone-chassis {
+    width: 100%;
+    max-width: 480px;
+    height: min(880px, calc(100vh - 48px));
+    min-height: min(880px, calc(100vh - 48px));
+    max-height: calc(100vh - 48px);
+    border-radius: 20px !important;
+    box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(226, 232, 240, 0.8) !important;
     border: none !important;
     outline: none !important;
-    background: #F8FAFC;
+    background: #FFFFFF;
     overflow: hidden;
   }
 
-  .swl-live-chassis-wrap .swl-mobile-nav {
-    display: none !important;
+  .swl-live-chassis-wrap.admin-mode .swl-phone-chassis {
+    max-width: 1100px;
+    height: min(920px, calc(100vh - 48px));
+    min-height: min(920px, calc(100vh - 48px));
+    max-height: calc(100vh - 48px);
   }
 }
 
@@ -507,19 +507,21 @@
   font-weight: 500;
 }
 
-/* Phone Bottom Nav Bar: Clean Minimalist Light SaaS Fixed Dock */
+/* Phone Bottom Nav Bar: Permanently pinned, fixed-dock Blue & White native app bar */
 .swl-mobile-nav {
   position: sticky !important;
   bottom: 0 !important;
   left: 0 !important;
   right: 0 !important;
   width: 100% !important;
-  min-height: 60px !important;
-  height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+  min-height: 62px !important;
+  height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
   padding-top: 4px !important;
   padding-bottom: max(6px, env(safe-area-inset-bottom, 6px)) !important;
-  background: #FFFFFF !important;
-  border-top: 1px solid #E2E8F0 !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-top: 1.5px solid #DBEAFE !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-around !important;
@@ -527,7 +529,7 @@
   padding-right: 6px !important;
   flex-shrink: 0 !important;
   z-index: 9999 !important;
-  box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 -6px 24px rgba(30, 90, 230, 0.08) !important;
 }
 
 .swl-nav-item {
@@ -537,15 +539,15 @@
   align-items: center !important;
   justify-content: center !important;
   gap: 3px !important;
-  font-size: 10.5px !important;
-  font-weight: 600 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
   color: #64748B !important;
   cursor: pointer !important;
-  transition: color 0.15s ease, background 0.15s ease, transform 0.1s ease !important;
-  padding: 5px 8px !important;
-  border-radius: 8px !important;
+  transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease !important;
+  padding: 6px 8px !important;
+  border-radius: 12px !important;
   flex: 1 !important;
-  max-width: 76px !important;
+  max-width: 78px !important;
   min-width: 0 !important;
   text-align: center !important;
   user-select: none !important;
@@ -553,11 +555,11 @@
 }
 
 .swl-nav-item:active {
-  transform: scale(0.95) !important;
+  transform: scale(0.93) !important;
 }
 
 .swl-nav-item.active {
-  color: #1D4ED8 !important;
+  color: #1E5AE6 !important;
   background: #EFF6FF !important;
 }
 
@@ -567,10 +569,10 @@
   top: -4px;
   left: 50%;
   transform: translateX(-50%);
-  width: 20px;
-  height: 2.5px;
+  width: 24px;
+  height: 3px;
   border-radius: 999px;
-  background: #1D4ED8;
+  background: #1E5AE6;
 }
 
 .swl-nav-item svg {
@@ -1118,41 +1120,43 @@
   text-decoration: none;
 }
 
-/* Screen Top Bar: Clean Minimalist Light SaaS Header */
+/* Screen 4: Check-In Screen & Global Blue-White App Top Bar */
 .swl-screen-top-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: -0.015em;
-  color: #0F172A;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #1E5AE6 0%, #2563EB 65%, #1D4ED8 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
   flex-shrink: 0;
   position: sticky;
   top: 0;
   z-index: 40;
+  box-shadow: 0 4px 16px rgba(30, 90, 230, 0.22);
 }
 
 .swl-nav-back-btn {
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 8px;
-  width: 32px;
-  height: 32px;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
   cursor: pointer;
-  color: #334155;
+  color: #1E5AE6;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
 }
 
-.swl-nav-back-btn:hover {
-  background: #F8FAFC;
-  border-color: #CBD5E1;
+.swl-nav-back-btn:active {
+  transform: scale(0.92);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
 }
 
 .swl-camera-frame {
@@ -2108,18 +2112,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 18px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
-  color: #0F172A;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #1E5AE6 0%, #2563EB 65%, #1D4ED8 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
   position: sticky;
   top: 0;
   z-index: 40;
+  box-shadow: 0 4px 16px rgba(30, 90, 230, 0.2);
 }
 
 .swl-subview-header .swl-subview-title {
-  color: #0F172A;
-  font-weight: 700;
+  color: #FFFFFF;
 }
 
 .swl-subview-title {
@@ -2234,492 +2238,4 @@
 .swl-team-member-row:hover {
   border-color: #CBD5E1;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-
-/* =========================================================================
-   ENTERPRISE SAAS WORKSPACE & COMPONENT SYSTEM (v3.0)
-   Minimalist Light Theme • Zero Gradients • Zero Glows • Consistent Grid
-   ========================================================================= */
-
-.saas-workspace {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  background: #F8FAFC;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #0F172A;
-}
-
-.saas-sidebar {
-  width: 244px;
-  flex-shrink: 0;
-  background: #FFFFFF;
-  border-right: 1px solid #E2E8F0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px 12px;
-  box-sizing: border-box;
-  z-index: 30;
-}
-
-.saas-sidebar-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 4px 8px 16px 8px;
-  border-bottom: 1px solid #F1F5F9;
-  margin-bottom: 12px;
-}
-
-.saas-sidebar-logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  padding: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.saas-sidebar-logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.saas-sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-  overflow-y: auto;
-}
-
-.saas-nav-section-label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #94A3B8;
-  padding: 8px 10px 4px;
-}
-
-.saas-nav-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 9px 10px;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #475569;
-  font-size: 13.5px;
-  font-weight: 500;
-  font-family: inherit;
-  cursor: pointer;
-  text-align: left;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.saas-nav-btn:hover {
-  background: #F8FAFC;
-  color: #0F172A;
-}
-
-.saas-nav-btn.active {
-  background: #EFF6FF;
-  color: #1D4ED8;
-  font-weight: 600;
-  border-color: #DBEAFE;
-}
-
-.saas-sidebar-footer {
-  border-top: 1px solid #F1F5F9;
-  padding-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.saas-main {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: #F8FAFC;
-}
-
-.saas-scroll-body {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.saas-scroll-body::-webkit-scrollbar {
-  display: none;
-}
-
-.saas-container {
-  width: 100%;
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 20px 24px 28px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.saas-container.narrow {
-  max-width: 920px;
-}
-
-@media (max-width: 820px) {
-  .saas-workspace {
-    flex-direction: column;
-  }
-  .saas-sidebar {
-    display: none !important;
-  }
-  .saas-container {
-    padding: 14px 14px 20px;
-    gap: 12px;
-  }
-}
-
-/* Unified Minimalist Light Header */
-.saas-topbar {
-  background: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-shrink: 0;
-  z-index: 30;
-}
-
-@media (max-width: 820px) {
-  .saas-topbar {
-    padding: 10px 14px;
-  }
-}
-
-.saas-topbar-title {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #0F172A;
-  margin: 0;
-}
-
-.saas-topbar-sub {
-  font-size: 12px;
-  font-weight: 500;
-  color: #64748B;
-  margin: 1px 0 0 0;
-}
-
-.saas-icon-btn {
-  position: relative;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  color: #475569;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  padding: 0;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.saas-icon-btn:hover {
-  background: #F8FAFC;
-  border-color: #CBD5E1;
-  color: #0F172A;
-}
-
-/* Clean Surface Card */
-.saas-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.saas-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.saas-card-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: #0F172A;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-/* KPI Metric Strip */
-.saas-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 820px) {
-  .saas-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-}
-
-.saas-kpi-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
-  padding: 14px 16px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.saas-kpi-card:hover {
-  border-color: #CBD5E1;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-}
-
-.saas-kpi-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.saas-kpi-label {
-  font-size: 12px;
-  font-weight: 500;
-  color: #64748B;
-}
-
-.saas-kpi-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  color: #475569;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.saas-kpi-value {
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #0F172A;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-}
-
-.saas-kpi-meta {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: #64748B;
-}
-
-/* Two-Column Dashboard Split on Desktop */
-.saas-split-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-@media (max-width: 960px) {
-  .saas-split-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-}
-
-/* Clean SaaS Data Table */
-.saas-table-wrap {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 12px;
-  overflow-x: auto;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.saas-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-  font-size: 13px;
-}
-
-.saas-table th {
-  background: #F8FAFC;
-  border-bottom: 1px solid #E2E8F0;
-  padding: 10px 14px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #64748B;
-  white-space: nowrap;
-}
-
-.saas-table td {
-  padding: 11px 14px;
-  border-bottom: 1px solid #F1F5F9;
-  color: #0F172A;
-  vertical-align: middle;
-  font-variant-numeric: tabular-nums;
-}
-
-.saas-table tr:last-child td {
-  border-bottom: none;
-}
-
-.saas-table tbody tr {
-  transition: background 0.12s ease;
-}
-
-.saas-table tbody tr:hover {
-  background: #F8FAFC;
-}
-
-/* Semantic Status Badges */
-.saas-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 11.5px;
-  font-weight: 600;
-  border: 1px solid transparent;
-  white-space: nowrap;
-}
-
-.saas-badge.present {
-  background: #ECFDF5;
-  color: #047857;
-  border-color: #A7F3D0;
-}
-
-.saas-badge.late {
-  background: #FFFBEB;
-  color: #B45309;
-  border-color: #FDE68A;
-}
-
-.saas-badge.absent {
-  background: #FFF1F2;
-  color: #BE123C;
-  border-color: #FECDD3;
-}
-
-.saas-badge.completed {
-  background: #EFF6FF;
-  color: #1D4ED8;
-  border-color: #BFDBFE;
-}
-
-.saas-badge.neutral {
-  background: #F1F5F9;
-  color: #475569;
-  border-color: #E2E8F0;
-}
-
-/* SaaS Buttons */
-.saas-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-  white-space: nowrap;
-}
-
-.saas-btn:active {
-  transform: scale(0.98);
-}
-
-.saas-btn-primary {
-  background: #1D4ED8;
-  color: #FFFFFF;
-  border-color: #1D4ED8;
-}
-
-.saas-btn-primary:hover {
-  background: #1E40AF;
-  border-color: #1E40AF;
-}
-
-.saas-btn-secondary {
-  background: #FFFFFF;
-  color: #334155;
-  border-color: #E2E8F0;
-}
-
-.saas-btn-secondary:hover {
-  background: #F8FAFC;
-  border-color: #CBD5E1;
-}
-
-.saas-btn-success {
-  background: #047857;
-  color: #FFFFFF;
-  border-color: #047857;
-}
-
-.saas-btn-danger-outline {
-  background: #FFFFFF;
-  color: #BE123C;
-  border-color: #FECDD3;
-}
-
-.saas-btn-danger-outline:hover {
-  background: #FFF1F2;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
 }
