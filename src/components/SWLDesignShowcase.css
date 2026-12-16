@@ -1140,23 +1140,23 @@
 }
 
 .swl-nav-back-btn {
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: #FFFFFF;
+  border: none;
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   cursor: pointer;
-  color: #FFFFFF;
+  color: #1E5AE6;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s ease, transform 0.1s ease;
-  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
 }
 
 .swl-nav-back-btn:active {
   transform: scale(0.92);
-  background: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
 }
 
 .swl-camera-frame {

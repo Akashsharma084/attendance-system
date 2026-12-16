@@ -1981,54 +1981,81 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-      {/* Fixed Native Blue & White Top App Bar */}
-      <div className="swl-screen-top-nav" style={{ padding: '10px 16px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{
-            width: 32,
-            height: 32,
-            borderRadius: 10,
-            background: '#FFFFFF',
-            color: '#1E5AE6',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontWeight: 900,
-            fontSize: '0.82rem',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)'
-          }}>
-            SWL
+      {/* Unified Professional Blue & White Native App Header Bar */}
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #1E5AE6 0%, #2563EB 65%, #1D4ED8 100%)',
+          padding: '14px 16px 16px 16px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 12,
+          flexShrink: 0,
+          boxShadow: '0 6px 20px rgba(30, 90, 230, 0.22)',
+          borderBottomLeftRadius: 20,
+          borderBottomRightRadius: 20,
+          zIndex: 40
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 11, minWidth: 0, flex: 1 }}>
+          <div
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: 12,
+              background: '#FFFFFF',
+              padding: 5,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+              boxShadow: '0 3px 10px rgba(0, 0, 0, 0.14)'
+            }}
+          >
+            <img
+              src="/softwind-logo.png"
+              alt="Softwind Labs"
+              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+            />
           </div>
-          <div style={{ lineHeight: 1.15 }}>
-            <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
-              Softwind Labs
+          <div style={{ minWidth: 0, flex: 1 }}>
+            <div style={{ fontSize: '0.70rem', fontWeight: 600, color: '#DBEAFE', lineHeight: 1.2 }}>
+              {greeting}
             </div>
-            <div style={{ fontSize: '0.62rem', fontWeight: 600, color: 'rgba(255, 255, 255, 0.85)', display: 'flex', alignItems: 'center', gap: 4 }}>
-              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#4ADE80', display: 'inline-block' }} />
-              Attendance Portal
+            <div style={{ fontSize: '1.02rem', fontWeight: 800, color: '#FFFFFF', lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {employeeName} 👋
+            </div>
+            <div style={{ fontSize: '0.66rem', fontWeight: 600, color: 'rgba(255, 255, 255, 0.82)', marginTop: 1 }}>
+              {employeeRole} • Softwind Labs
             </div>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+          <button
+            type="button"
             onClick={() => setShowNotifModal(true)}
             title="Team Arrival Alerts & Activity"
             style={{
               position: 'relative',
               cursor: 'pointer',
-              width: 34,
-              height: 34,
+              width: 38,
+              height: 38,
               borderRadius: '50%',
-              background: 'rgba(255, 255, 255, 0.16)',
-              border: '1px solid rgba(255, 255, 255, 0.24)',
+              background: '#FFFFFF',
+              border: 'none',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#FFFFFF'
+              color: '#1E5AE6',
+              padding: 0,
+              boxShadow: '0 3px 10px rgba(0, 0, 0, 0.14)'
             }}
           >
-            <Icons.Bell />
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E5AE6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
             {unreadCount > 0 && (
               <span
                 style={{
@@ -2037,28 +2064,30 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                   right: -3,
                   background: '#EF4444',
                   color: '#FFFFFF',
-                  fontSize: '0.58rem',
+                  fontSize: '0.60rem',
                   fontWeight: 800,
                   borderRadius: 999,
-                  minWidth: 16,
-                  height: 16,
+                  minWidth: 17,
+                  height: 17,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  padding: '0 3px',
-                  border: '2px solid #1E5AE6'
+                  padding: '0 4px',
+                  border: '2px solid #FFFFFF',
+                  boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
                 }}
               >
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
-          </div>
+          </button>
+
           <div onClick={() => onNavigate('emp_profile')} style={{ cursor: 'pointer' }} title="View Profile">
             <UserAvatar
               name={employeeName}
               photoURL={profile?.photoURL || user?.photoURL}
-              size={34}
-              fontSize="0.88rem"
+              size={38}
+              fontSize="0.95rem"
               border="2px solid #FFFFFF"
             />
           </div>
@@ -2066,41 +2095,6 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
       </div>
 
       <div className="swl-home-viewport no-scrollbar" style={{ flex: 1, overflowY: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-        {/* User Greeting Strip */}
-        <div className="swl-user-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <UserAvatar
-              name={employeeName}
-              photoURL={profile?.photoURL || user?.photoURL}
-              size={44}
-              fontSize="1.15rem"
-              border="2px solid #1E5AE6"
-              onClick={() => onNavigate('emp_profile')}
-              title="Click to view profile & upload photo"
-            />
-            <div>
-              <p className="swl-user-info-greeting">{greeting}</p>
-              <h3 className="swl-user-info-name">{employeeName} 👋</h3>
-              <p className="swl-user-info-role">{employeeRole}</p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('emp_checkin')}
-            style={{
-              background: '#EFF6FF',
-              color: '#1E5AE6',
-              border: '1px solid #BFDBFE',
-              borderRadius: 999,
-              padding: '6px 12px',
-              fontSize: '0.72rem',
-              fontWeight: 800,
-              cursor: 'pointer'
-            }}
-          >
-            {isPresentToday && !isCheckedOutToday ? '➔ Punch Out' : '➔ Quick Punch'}
-          </button>
-        </div>
 
         {/* Pop-up Notification Permission Card */}
         {pushPermission !== 'granted' && pushPermission !== 'unsupported' && typeof window !== 'undefined' && 'Notification' in window && (
@@ -5859,28 +5853,52 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
             <Icons.WhatsApp size={16} color="#16A34A" />
           </div>
         </div>
-        <span>Admin Dashboard</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+          <div style={{ width: 24, height: 24, borderRadius: 7, background: '#FFFFFF', padding: 3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <img src="/softwind-logo.png" alt="SWL" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+          </div>
+          <span>Admin Dashboard</span>
+        </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div
+          <button
+            type="button"
             onClick={() => onNavigate('adm_approvals')}
             title="Pending Leave Approvals"
             style={{
               position: 'relative',
-              width: 30,
-              height: 30,
+              width: 32,
+              height: 32,
               borderRadius: '50%',
-              background: 'rgba(255, 255, 255, 0.18)',
-              border: '1px solid rgba(255, 255, 255, 0.25)',
+              background: '#FFFFFF',
+              border: 'none',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#FFFFFF',
-              cursor: 'pointer'
+              color: '#1E5AE6',
+              cursor: 'pointer',
+              padding: 0,
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.14)'
             }}
           >
-            <Icons.Bell />
-            {pendingLeavesCount > 0 && <div className="swl-bell-badge" />}
-          </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E5AE6" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            {pendingLeavesCount > 0 && (
+              <span
+                style={{
+                  position: 'absolute',
+                  top: -2,
+                  right: -2,
+                  width: 9,
+                  height: 9,
+                  background: '#EF4444',
+                  borderRadius: '50%',
+                  border: '2px solid #FFFFFF'
+                }}
+              />
+            )}
+          </button>
           <div onClick={() => onNavigate('adm_profile')} style={{ cursor: 'pointer' }} title="Admin Profile">
             <UserAvatar
               name={profile?.name || user?.displayName || 'Jai Chaturvedi'}
