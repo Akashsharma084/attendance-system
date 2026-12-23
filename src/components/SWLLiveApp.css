@@ -3,41 +3,41 @@
    ========================================================================= */
 
 :root {
-  --swl-primary: #059669;
-  --swl-primary-hover: #047857;
-  --swl-primary-dark: #065F46;
-  --swl-primary-light: #D1FAE5;
-  --swl-primary-subtle: #ECFDF5;
-  --swl-primary-gradient: linear-gradient(135deg, #059669 0%, #0D9488 100%);
-  --swl-theme-primary: #059669;
-  --swl-theme-gradient: linear-gradient(135deg, #059669 0%, #0D9488 100%);
-  --swl-theme-bg: #F0FDF4;
+  --swl-primary: #23683D;
+  --swl-primary-hover: #1C5532;
+  --swl-primary-dark: #164428;
+  --swl-primary-light: #DCEBE0;
+  --swl-primary-subtle: #EDF5EF;
+  --swl-primary-gradient: #23683D;
+  --swl-theme-primary: #23683D;
+  --swl-theme-gradient: #23683D;
+  --swl-theme-bg: #EDF5EF;
   --swl-theme-card: #FFFFFF;
-  --swl-theme-text-primary: #064E3B;
-  --swl-theme-text-secondary: #475569;
-  --swl-theme-border: rgba(5, 150, 105, 0.12);
-  --swl-theme-pill-bg: #D1FAE5;
-  --swl-theme-pill-color: #065F46;
-  --swl-success: #10B981;
-  --swl-success-light: #ECFDF5;
-  --swl-warning: #F59E0B;
-  --swl-warning-light: #FEF3C7;
-  --swl-danger: #EF4444;
-  --swl-danger-light: #FEE2E2;
-  --swl-bg: #F0FDF4;
+  --swl-theme-text-primary: #11351F;
+  --swl-theme-text-secondary: #544D41;
+  --swl-theme-border: rgba(35, 104, 61, 0.12);
+  --swl-theme-pill-bg: #DCEBE0;
+  --swl-theme-pill-color: #164428;
+  --swl-success: #2F7D4B;
+  --swl-success-light: #EDF5EF;
+  --swl-warning: #6E4BAE;
+  --swl-warning-light: #E9E1F5;
+  --swl-danger: #BC3B2C;
+  --swl-danger-light: #F6DCD8;
+  --swl-bg: #EDF5EF;
   --swl-card-bg: #FFFFFF;
-  --swl-text-primary: #064E3B;
-  --swl-text-secondary: #475569;
-  --swl-text-muted: #94A3B8;
-  --swl-border: rgba(5, 150, 105, 0.15);
-  --swl-font: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  --swl-text-primary: #11351F;
+  --swl-text-secondary: #544D41;
+  --swl-text-muted: #9B9282;
+  --swl-border: rgba(35, 104, 61, 0.15);
+  --swl-font: 'Public Sans', -apple-system, sans-serif;
 }
 
 /* Page Frame: Mobile-First Responsive Shell */
 .swl-app-shell {
   min-height: 100vh;
   background-color: var(--swl-bg);
-  background-image: radial-gradient(circle at 50% 0%, rgba(30, 90, 230, 0.03) 0%, transparent 60%);
+  background-image: radial-gradient(circle at 50% 0%, rgba(35, 64, 154, 0.03) 0%, transparent 60%);
   font-family: var(--swl-font);
   color: var(--swl-text-primary);
   display: flex;
@@ -53,7 +53,7 @@
   max-width: 500px;
   min-height: 100vh;
   background: #FFFFFF;
-  box-shadow: 0 0 35px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 24px rgba(30, 26, 20, 0.12);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -102,7 +102,7 @@
 
 .swl-live-header-title {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -159,7 +159,7 @@
   justify-content: space-around;
   padding: 0 8px;
   z-index: 60;
-  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
 }
 
 @media (min-width: 900px) {
@@ -194,7 +194,7 @@
   background: var(--swl-danger);
   color: #FFFFFF;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 600;
   border-radius: 9999px;
   padding: 1px 5px;
 }
@@ -222,7 +222,7 @@
 
 .swl-greeting-name {
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--swl-text-primary);
   margin: 2px 0 0 0;
 }
@@ -237,9 +237,9 @@
 .swl-hero-status-card {
   background: #FFFFFF;
   border: 1px solid var(--swl-border);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 16px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
 }
 
 .swl-hero-status-top {
@@ -268,12 +268,12 @@
   align-items: center;
   justify-content: center;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .swl-hero-status-label {
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--swl-success);
 }
 
@@ -293,7 +293,7 @@
 .swl-action-punch-card {
   background: #FFFFFF;
   border: 1px solid var(--swl-border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px 12px;
   display: flex;
   flex-direction: column;
@@ -308,7 +308,7 @@
 .swl-action-punch-card:hover {
   border-color: var(--swl-primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(30, 90, 230, 0.08);
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
 }
 
 .swl-punch-icon-box {
@@ -333,7 +333,7 @@
 
 .swl-action-punch-title {
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--swl-text-primary);
 }
 
@@ -354,7 +354,7 @@
 .swl-card-box {
   background: #FFFFFF;
   border: 1px solid var(--swl-border);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 16px;
 }
 
@@ -367,7 +367,7 @@
 
 .swl-card-box-title {
   font-size: 0.92rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--swl-text-primary);
 }
 
@@ -396,7 +396,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   font-size: 0.88rem;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--swl-text-primary);
 }
 
@@ -435,7 +435,7 @@
 }
 
 .swl-legend-dot.blue {
-  background: #06B6D4;
+  background: #2F7D4B;
 }
 
 .swl-link-action {
@@ -443,7 +443,7 @@
   text-align: right;
   font-size: 0.78rem;
   color: var(--swl-primary);
-  font-weight: 700;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   margin-top: 8px;
@@ -452,11 +452,11 @@
 /* ================= CHECK-IN CAMERA VIEW ================= */
 .swl-camera-view-box {
   height: 240px;
-  border-radius: 18px;
-  background: #0F172A;
+  border-radius: 12px;
+  background: #1E1A14;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
   margin-bottom: 12px;
 }
 
@@ -480,13 +480,13 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
 }
 
 .swl-location-card-live {
   background: #FFFFFF;
   border: 1px solid var(--swl-border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 12px 14px;
   display: flex;
   align-items: center;
@@ -527,12 +527,12 @@
   background: var(--swl-primary);
   color: #FFFFFF;
   border: none;
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px;
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(30, 90, 230, 0.3);
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
   transition: all 0.2s ease;
 }
 
@@ -546,7 +546,7 @@
   align-items: center;
   justify-content: center;
   gap: 20px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 0.95rem;
   color: var(--swl-text-primary);
   margin-bottom: 12px;
@@ -566,7 +566,7 @@
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--swl-text-muted);
   margin-bottom: 8px;
 }
@@ -585,10 +585,10 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  font-weight: 700;
+  font-weight: 500;
   border: none;
   cursor: pointer;
-  background: #F1F5F9;
+  background: #F3EDDF;
   color: var(--swl-text-primary);
 }
 
@@ -608,7 +608,7 @@
 }
 
 .swl-cal-cell-btn.leave {
-  background: #06B6D4;
+  background: #2F7D4B;
   color: white;
 }
 
@@ -618,14 +618,14 @@
   text-align: center;
   background: #FFFFFF;
   border: 1px solid var(--swl-border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 12px 6px;
 }
 
 /* ================= LEAVES & APPROVALS ================= */
 .swl-pill-tabs-header {
   display: flex;
-  background: #EEF2F6;
+  background: #F3EDDF;
   border-radius: 12px;
   padding: 4px;
   margin-bottom: 14px;
@@ -638,7 +638,7 @@
   padding: 8px;
   border-radius: 9px;
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--swl-text-secondary);
   cursor: pointer;
   transition: all 0.2s;
@@ -656,14 +656,14 @@
   text-align: center;
   background: #FFFFFF;
   border: 1px solid var(--swl-border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px;
   margin-bottom: 14px;
 }
 
 .swl-balance-big-num {
   font-size: 1.15rem;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* ================= ADMIN DASHBOARD ================= */
@@ -677,7 +677,7 @@
 .swl-admin-stat-box {
   background: #FFFFFF;
   border: 1px solid var(--swl-border);
-  border-radius: 14px;
+  border-radius: 12px;
   padding: 14px;
   display: flex;
   align-items: center;
@@ -710,7 +710,7 @@
   gap: 10px;
   text-decoration: none;
   font-size: 0.82rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--swl-text-primary);
   position: relative;
   transition: all 0.15s ease;
@@ -768,20 +768,20 @@
 .swl-punch-card {
   padding: 16px 14px !important;
   min-height: 98px !important;
-  border-radius: 16px !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
 }
 
 .swl-status-hero-card {
   padding: 18px 16px !important;
-  border-radius: 18px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
 }
 
 .swl-summary-card {
   padding: 18px 16px !important;
-  border-radius: 18px !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
 }
 
 .swl-donut-container {
@@ -792,14 +792,14 @@
 /* Real Native Android Material 3 Design System */
 .swl-live-chassis-wrap,
 .swl-phone-viewport {
-  background: #F0F4F8 !important;
+  background: #F3EDDF !important;
 }
 
 /* Screen Top App Bar */
 .swl-screen-top-nav {
   background: #FFFFFF !important;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.7) !important;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03) !important;
+  border-bottom: 1px solid rgba(230, 220, 200, 0.7) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   height: 56px !important;
   padding: 0 16px !important;
   display: flex !important;
@@ -809,8 +809,8 @@
 
 .swl-screen-top-nav span {
   font-size: 1.08rem !important;
-  font-weight: 800 !important;
-  color: #0F172A !important;
+  font-weight: 600 !important;
+  color: #1E1A14 !important;
   letter-spacing: -0.02em !important;
 }
 
@@ -818,11 +818,11 @@
   width: 38px !important;
   height: 38px !important;
   border-radius: 50% !important;
-  background: #F1F5F9 !important;
+  background: #F3EDDF !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  color: #0F172A !important;
+  color: #1E1A14 !important;
   border: none !important;
   cursor: pointer !important;
   transition: transform 0.1s ease, background 0.15s ease !important;
@@ -830,15 +830,15 @@
 
 .swl-nav-back-btn:active {
   transform: scale(0.92) !important;
-  background: #E2E8F0 !important;
+  background: #E6DCC8 !important;
 }
 
 .swl-user-header {
   background: #FFFFFF !important;
-  border-radius: 20px !important;
+  border-radius: 12px !important;
   padding: 16px !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
-  border: 1px solid rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  border: 1px solid rgba(30, 26, 20, 0.04) !important;
 }
 
 /* Home Screen Breathing Spacing */
@@ -855,11 +855,11 @@
 
 .swl-punch-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.04) !important;
-  border-radius: 20px !important;
+  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border-radius: 12px !important;
   padding: 16px 14px !important;
   min-height: 104px !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -875,7 +875,7 @@
 .swl-punch-icon {
   width: 44px !important;
   height: 44px !important;
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -884,11 +884,11 @@
 
 .swl-status-hero-card {
   background: #FFFFFF !important;
-  color: #0F172A !important;
-  border: 1px solid rgba(15, 23, 42, 0.06) !important;
-  border-radius: 20px !important;
+  color: #1E1A14 !important;
+  border: 1px solid rgba(30, 26, 20, 0.06) !important;
+  border-radius: 12px !important;
   padding: 16px 16px !important;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   position: relative !important;
   overflow: visible !important;
   box-sizing: border-box !important;
@@ -897,33 +897,33 @@
 }
 
 .swl-status-hero-card .swl-status-hero-top {
-  color: #64748B !important;
+  color: #6E6658 !important;
   font-weight: 600 !important;
 }
 
 .swl-status-hero-card .swl-hero-status-text {
-  color: #0F172A !important;
-  font-weight: 800 !important;
+  color: #1E1A14 !important;
+  font-weight: 600 !important;
 }
 
 .swl-status-hero-card .swl-hero-hours {
-  color: #475569 !important;
+  color: #544D41 !important;
   margin-left: 0 !important;
   word-break: break-word !important;
 }
 
 .swl-summary-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.04) !important;
-  border-radius: 22px !important;
+  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border-radius: 12px !important;
   padding: 18px 20px !important;
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
 }
 
 .swl-summary-title {
   font-size: 0.92rem !important;
-  font-weight: 800 !important;
-  color: #0F172A !important;
+  font-weight: 600 !important;
+  color: #1E1A14 !important;
   letter-spacing: -0.01em !important;
   margin-bottom: 12px !important;
 }
@@ -943,11 +943,11 @@
 
 .swl-admin-stat-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.04) !important;
-  border-radius: 20px !important;
+  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border-radius: 12px !important;
   padding: 14px 16px !important;
   min-height: 84px !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
@@ -961,7 +961,7 @@
 .swl-admin-stat-icon {
   width: 44px !important;
   height: 44px !important;
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -970,23 +970,23 @@
 }
 
 .swl-admin-stat-icon.blue {
-  background: #EEF4FF !important;
-  color: #1E5AE6 !important;
+  background: #EEF2FA !important;
+  color: #23409A !important;
 }
 
 .swl-admin-stat-icon.green {
-  background: #ECFDF5 !important;
-  color: #059669 !important;
+  background: #EDF5EF !important;
+  color: #23683D !important;
 }
 
 .swl-admin-stat-icon.red {
-  background: #FEF2F2 !important;
-  color: #DC2626 !important;
+  background: #FBEEEC !important;
+  color: #A82F22 !important;
 }
 
 .swl-admin-stat-icon.orange {
-  background: #FFFBEB !important;
-  color: #D97706 !important;
+  background: #F4F0FA !important;
+  color: #5B3E9E !important;
 }
 
 /* Quick Actions Grid (Android Native Action Tiles) */
@@ -1000,11 +1000,11 @@
 
 .swl-action-btn-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.04) !important;
-  border-radius: 18px !important;
+  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border-radius: 12px !important;
   padding: 14px 6px !important;
   min-height: 86px !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -1020,13 +1020,13 @@
 
 .swl-action-btn-card:active {
   transform: scale(0.93) !important;
-  background: #F8FAFC !important;
+  background: #FAF6EC !important;
 }
 
 .swl-action-icon-wrap {
   width: 44px !important;
   height: 44px !important;
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -1036,8 +1036,8 @@
 
 .swl-action-btn-card span {
   font-size: 0.72rem !important;
-  font-weight: 700 !important;
-  color: #1E293B !important;
+  font-weight: 500 !important;
+  color: #29241D !important;
   text-align: center !important;
   line-height: 1.2 !important;
 }
@@ -1045,10 +1045,10 @@
 /* Punches Feed List Cards */
 .swl-punch-feed-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.04) !important;
-  border-radius: 18px !important;
+  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border-radius: 12px !important;
   padding: 12px 14px !important;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -1062,7 +1062,7 @@
 
 .swl-badge-pill {
   border-radius: 9999px !important;
-  font-weight: 700 !important;
+  font-weight: 500 !important;
   font-size: 0.68rem !important;
   padding: 4px 10px !important;
   letter-spacing: 0.2px !important;
@@ -1079,8 +1079,8 @@
   height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
   padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   background: #FFFFFF !important;
-  border-top: 1px solid rgba(226, 232, 240, 0.8) !important;
-  box-shadow: 0 -2px 16px rgba(15, 23, 42, 0.06) !important;
+  border-top: 1px solid rgba(230, 220, 200, 0.8) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-around !important;
@@ -1098,7 +1098,7 @@
   gap: 2px !important;
   cursor: pointer !important;
   padding: 4px 6px !important;
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   flex: 1 !important;
   min-width: 0 !important;
   max-width: 82px !important;
@@ -1117,20 +1117,20 @@
   height: 22px !important;
   padding: 4px 12px !important;
   box-sizing: content-box !important;
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, transform 0.15s ease !important;
-  color: #64748B !important;
+  color: #6E6658 !important;
 }
 
 .swl-nav-item.active svg {
-  background-color: var(--swl-theme-pill-bg, #D1FAE5) !important;
-  color: var(--swl-theme-pill-color, #065F46) !important;
+  background-color: var(--swl-theme-pill-bg, #DCEBE0) !important;
+  color: var(--swl-theme-pill-color, #164428) !important;
 }
 
 .swl-nav-item span {
   font-size: 11px !important;
   font-weight: 600 !important;
-  color: #64748B !important;
+  color: #6E6658 !important;
   line-height: 1.15 !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
@@ -1140,8 +1140,8 @@
 }
 
 .swl-nav-item.active span {
-  color: var(--swl-theme-pill-color, #065F46) !important;
-  font-weight: 800 !important;
+  color: var(--swl-theme-pill-color, #164428) !important;
+  font-weight: 600 !important;
 }
 
 /* Floating Real-Time Arrival Toast Styles & Animation */
@@ -1181,13 +1181,13 @@
   opacity: 1 !important;
   flex-shrink: 0 !important;
   border-radius: 9999px !important;
-  background: linear-gradient(135deg, #1E40AF 0%, #2563EB 100%) !important;
+  background: #172A66 !important;
   color: #FFFFFF !important;
   border: none !important;
   font-size: 0.9rem !important;
-  font-weight: 700 !important;
+  font-weight: 500 !important;
   letter-spacing: 0.25px !important;
-  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.28) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   gap: 8px !important;
   cursor: pointer !important;
   transition: transform 0.1s ease, filter 0.1s ease !important;
@@ -1204,15 +1204,15 @@
   border-radius: 9999px !important;
   min-height: 48px !important;
   background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.1) !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  font-weight: 700 !important;
+  border: 1px solid rgba(30, 26, 20, 0.1) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  font-weight: 500 !important;
   transition: transform 0.1s ease !important;
 }
 
 .swl-btn-google:active {
   transform: scale(0.97) !important;
-  background: #F8FAFC !important;
+  background: #FAF6EC !important;
 }
 
 .swl-checkin-btn-wrap {
@@ -1229,31 +1229,31 @@
 /* Android Form Inputs (Material You Outlined Style) */
 .swl-input-box {
   background: #FFFFFF !important;
-  border: 1.5px solid #CBD5E1 !important;
-  border-radius: 16px !important;
+  border: 1.5px solid #D3C6AC !important;
+  border-radius: 12px !important;
   padding: 12px 16px !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .swl-input-box:focus-within {
-  border-color: #1E40AF !important;
-  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15) !important;
+  border-color: #172A66 !important;
+  box-shadow: 0 0 0 3px rgba(23, 42, 102, 0.15) !important;
 }
 
 /* Location and Checklist Cards (Native Android Elevated Style) */
 .swl-location-card,
 .swl-checklist {
   background: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.04) !important;
-  border-radius: 20px !important;
+  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border-radius: 12px !important;
   padding: 14px 16px !important;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
 }
 
 /* Camera Shutter & Punch Viewfinder (Real Native Camera Controls) */
 .swl-camera-frame {
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
 }
 
 .swl-cam-shutter-btn:active {
@@ -1264,7 +1264,7 @@
 .swl-badge-pill {
   border-radius: 9999px !important;
   padding: 4px 12px !important;
-  font-weight: 700 !important;
+  font-weight: 500 !important;
 }
 
 /* Tactile Active Feedback Across Interactive Elements */
@@ -1279,21 +1279,21 @@ button:active {
 .swl-live-chassis-wrap,
 .swl-live-chassis-wrap.theme-emerald,
 [data-theme="theme-emerald"] {
-  --swl-theme-primary: #059669;
-  --swl-theme-gradient: linear-gradient(135deg, #059669 0%, #0D9488 100%);
-  --swl-theme-bg: #F0FDF4;
+  --swl-theme-primary: #23683D;
+  --swl-theme-gradient: #23683D;
+  --swl-theme-bg: #EDF5EF;
   --swl-theme-card: #FFFFFF;
-  --swl-theme-text-primary: #064E3B;
-  --swl-theme-text-secondary: #475569;
-  --swl-theme-border: rgba(5, 150, 105, 0.12);
-  --swl-theme-pill-bg: #D1FAE5;
-  --swl-theme-pill-color: #065F46;
+  --swl-theme-text-primary: #11351F;
+  --swl-theme-text-secondary: #544D41;
+  --swl-theme-border: rgba(35, 104, 61, 0.12);
+  --swl-theme-pill-bg: #DCEBE0;
+  --swl-theme-pill-color: #164428;
 }
 
 /* Apply CSS Variables Across Chassis & Components */
 .swl-live-chassis-wrap,
 .swl-phone-viewport {
-  background: var(--swl-theme-bg, #F0F4F8) !important;
+  background: var(--swl-theme-bg, #F3EDDF) !important;
   transition: background 0.25s ease;
 }
 
@@ -1306,30 +1306,30 @@ button:active {
 .swl-punch-feed-card,
 .swl-quick-action-tile {
   background: var(--swl-theme-card, #FFFFFF) !important;
-  border-color: var(--swl-theme-border, rgba(15, 23, 42, 0.06)) !important;
+  border-color: var(--swl-theme-border, rgba(30, 26, 20, 0.06)) !important;
   transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 .swl-screen-top-nav,
 .swl-mobile-nav {
   background: var(--swl-theme-card, #FFFFFF) !important;
-  border-color: var(--swl-theme-border, rgba(15, 23, 42, 0.06)) !important;
+  border-color: var(--swl-theme-border, rgba(30, 26, 20, 0.06)) !important;
   transition: background 0.25s ease;
 }
 
 .swl-nav-item.active svg {
-  background-color: var(--swl-theme-pill-bg, #DBEAFE) !important;
-  color: var(--swl-theme-pill-color, #1E40AF) !important;
+  background-color: var(--swl-theme-pill-bg, #DFE6F4) !important;
+  color: var(--swl-theme-pill-color, #172A66) !important;
 }
 
 .swl-nav-item.active span {
-  color: var(--swl-theme-pill-color, #1E40AF) !important;
+  color: var(--swl-theme-pill-color, #172A66) !important;
 }
 
 .swl-btn-login,
 .sw-submit-btn,
 .btn-primary {
-  background: var(--swl-theme-gradient, linear-gradient(135deg, #1E5AE6 0%, #1D4ED8 100%)) !important;
+  background: var(--swl-theme-gradient, #23409A) !important;
 }
 
 /* Dark Mode Typography Adjustments */
@@ -1344,7 +1344,7 @@ button:active {
 .swl-live-chassis-wrap.theme-midnight h2,
 .swl-live-chassis-wrap.theme-midnight h3,
 .swl-live-chassis-wrap.theme-midnight strong {
-  color: #F8FAFC !important;
+  color: #FAF6EC !important;
 }
 
 .swl-live-chassis-wrap.theme-midnight .swl-user-info-greeting,
@@ -1354,20 +1354,20 @@ button:active {
 .swl-live-chassis-wrap.theme-midnight .swl-stat-label,
 .swl-live-chassis-wrap.theme-midnight p,
 .swl-live-chassis-wrap.theme-midnight span:not(.swl-badge-pill):not([style*="color"]) {
-  color: #94A3B8;
+  color: #9B9282;
 }
 
 .swl-live-chassis-wrap.theme-midnight .swl-input-box {
-  background: #182234 !important;
+  background: #1E1A14 !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
 .swl-live-chassis-wrap.theme-midnight .swl-input-box input {
-  color: #F8FAFC !important;
+  color: #FAF6EC !important;
 }
 
 /* Splash Screen Theme Support */
 .swl-live-chassis-wrap.theme-emerald .swl-splash-screen,
 [data-theme="theme-emerald"] .swl-splash-screen {
-  background: linear-gradient(180deg, #065F46 0%, #047857 50%, #064E3B 100%) !important;
+  background: #164428 !important;
 }

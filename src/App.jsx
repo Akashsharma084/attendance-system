@@ -61,6 +61,7 @@ import InAppArrivalToast from './components/InAppArrivalToast'
 import SWLDesignShowcase from './components/SWLDesignShowcase'
 import SWLLiveMasterApp from './components/SWLLiveMasterApp'
 import './components/SWLLiveApp.css'
+import './components/SWLRedesign.css'
 
 export default function App() {
   return (

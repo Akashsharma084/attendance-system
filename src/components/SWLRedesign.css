@@ -1,0 +1,641 @@
+/* =====================================================================
+   Softwind Attendance: "Hazri Register" theme
+   ---------------------------------------------------------------------
+   Real-world reference: the hard-bound office attendance register.
+   Maroon cloth cover, cream ruled pages with a red margin line,
+   blue ballpoint ink, and rubber-stamp marks (green PRESENT,
+   violet LATE, red ABSENT, blue HOLIDAY / LEAVE).
+
+   Visual-only. Loaded after SWLDesignShowcase.css and SWLLiveApp.css
+   (see App.jsx). Every rule is scoped to .swl-live-chassis-wrap and
+   changes paint only: color, border, radius, shadow, type, spacing.
+   !important is needed because the layers beneath (and inline styles
+   in SWLLiveMasterApp.jsx) already use it.
+   ===================================================================== */
+
+.swl-live-chassis-wrap {
+  /* paper & ink */
+  --rg-desk: #EFE7D6;
+  --rg-page: #F8F3E6;
+  --rg-sheet: #FFFDF6;
+  --rg-sunken: #F3EDDF;
+  --rg-edge: #E3D8C3;
+  --rg-edge-strong: #D3C6AC;
+  --rg-rule: rgba(72, 104, 168, 0.16);
+  --rg-rule-solid: #D9E0EC;
+  --rg-margin: rgba(196, 82, 70, 0.42);
+  --rg-ink: #1E1A14;
+  --rg-ink-2: #3A342B;
+  --rg-ink-3: #6E6658;
+  --rg-ink-4: #9B9282;
+  /* cover cloth */
+  --rg-cover: #5E1F24;
+  --rg-cover-deep: #4A171B;
+  --rg-cover-ink: #FBF3E4;
+  --rg-gilt: #C9A55A;
+  /* inks & stamps */
+  --rg-ballpoint: #23409A;
+  --rg-present: #23683D;
+  --rg-late: #5B3E9E;
+  --rg-absent: #A82F22;
+  --rg-leave: #23409A;
+  --rg-present-wash: #EDF5EF;
+  --rg-late-wash: #F4F0FA;
+  --rg-absent-wash: #FBEEEC;
+  --rg-leave-wash: #EEF2FA;
+  /* type */
+  --rg-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --rg-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+  /* older tokens follow the new palette */
+  --swl-theme-pill-bg: transparent;
+  --swl-theme-pill-color: var(--rg-cover);
+  --swl-primary: var(--rg-cover);
+  --swl-bg: var(--rg-page);
+  --swl-border: var(--rg-edge);
+
+  font-family: var(--rg-sans) !important;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--rg-ink);
+  -webkit-font-smoothing: antialiased;
+}
+.swl-live-chassis-wrap button,
+.swl-live-chassis-wrap input,
+.swl-live-chassis-wrap select,
+.swl-live-chassis-wrap textarea { font-family: inherit !important; }
+
+/* ---------- The page: cream ruled paper with a red margin ---------- */
+.swl-live-chassis-wrap .swl-phone-viewport,
+.swl-live-chassis-wrap .swl-phone-chassis { background: var(--rg-desk) !important; }
+.swl-live-chassis-wrap .swl-home-viewport,
+.swl-live-chassis-wrap .swl-subview-wrap,
+.swl-live-chassis-wrap .swl-login-viewport {
+  background-color: var(--rg-page) !important;
+  background-image:
+    linear-gradient(90deg, transparent 9px, var(--rg-margin) 9px, var(--rg-margin) 10px, transparent 10px, transparent 12px, var(--rg-margin) 12px, var(--rg-margin) 13px, transparent 13px),
+    repeating-linear-gradient(180deg, transparent 0, transparent 31px, var(--rg-rule) 31px, var(--rg-rule) 32px) !important;
+  background-attachment: local !important;
+}
+
+/* ---------- Sheets: cards are loose pages, square-cornered, slightly stacked ---------- */
+.swl-live-chassis-wrap .swl-card-white,
+.swl-live-chassis-wrap .swl-status-hero-card,
+.swl-live-chassis-wrap .swl-summary-card,
+.swl-live-chassis-wrap .swl-punch-card,
+.swl-live-chassis-wrap .swl-admin-stat-card,
+.swl-live-chassis-wrap .swl-action-btn-card,
+.swl-live-chassis-wrap .swl-punch-feed-card,
+.swl-live-chassis-wrap .swl-approval-card,
+.swl-live-chassis-wrap .swl-contact-card,
+.swl-live-chassis-wrap .swl-calendar-card,
+.swl-live-chassis-wrap .swl-emp-summary-card,
+.swl-live-chassis-wrap .swl-location-card,
+.swl-live-chassis-wrap .swl-report-stat,
+.swl-live-chassis-wrap .swl-today-box,
+.swl-live-chassis-wrap .swl-checklist,
+.swl-live-chassis-wrap .swl-leave-balances,
+.swl-live-chassis-wrap .swl-emp-item {
+  background: var(--rg-sheet) !important;
+  border: 1px solid var(--rg-edge) !important;
+  border-radius: 3px !important;
+  box-shadow: 0 1px 0 var(--rg-edge), 0 3px 0 -1px var(--rg-sheet), 0 3px 0 0 var(--rg-edge) !important;
+}
+.swl-live-chassis-wrap .swl-punch-card:active,
+.swl-live-chassis-wrap .swl-admin-stat-card:active,
+.swl-live-chassis-wrap .swl-action-btn-card:active,
+.swl-live-chassis-wrap .swl-emp-item:active {
+  transform: translateY(1px) !important;
+  box-shadow: 0 1px 0 var(--rg-edge) !important;
+  background: var(--rg-sunken) !important;
+}
+
+/* The two "entry" sheets carry the red margin line of a register page */
+.swl-live-chassis-wrap .swl-status-hero-card,
+.swl-live-chassis-wrap .swl-summary-card {
+  background-image: linear-gradient(90deg, transparent 13px, var(--rg-margin) 13px, var(--rg-margin) 14px, transparent 14px) !important;
+  padding-left: 26px !important;
+}
+
+/* ---------- Icon tiles -> plain inked icons ---------- */
+.swl-live-chassis-wrap .swl-punch-icon,
+.swl-live-chassis-wrap .swl-admin-stat-icon,
+.swl-live-chassis-wrap .swl-action-icon-wrap,
+.swl-live-chassis-wrap .swl-punch-icon-box,
+.swl-live-chassis-wrap .swl-contact-icon-bubble {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 20px !important;
+  color: var(--rg-ink-2) !important;
+}
+.swl-live-chassis-wrap .swl-action-icon-wrap svg,
+.swl-live-chassis-wrap .swl-action-icon-wrap svg * { stroke: currentColor !important; }
+.swl-live-chassis-wrap .swl-action-icon-wrap svg[fill]:not([fill="none"]) { fill: currentColor !important; }
+.swl-live-chassis-wrap .swl-admin-stat-icon.green { color: var(--rg-present) !important; }
+.swl-live-chassis-wrap .swl-admin-stat-icon.red { color: var(--rg-absent) !important; }
+.swl-live-chassis-wrap .swl-admin-stat-icon.orange { color: var(--rg-late) !important; }
+.swl-live-chassis-wrap .swl-admin-stat-icon.blue { color: var(--rg-ink-2) !important; }
+
+/* ---------- Home: today's entry ---------- */
+.swl-live-chassis-wrap .swl-status-hero-top span {
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--rg-ink-3) !important;
+}
+.swl-live-chassis-wrap .swl-hero-status-text {
+  font-family: var(--rg-serif) !important;
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+}
+.swl-live-chassis-wrap .swl-green-check-circle {
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  border: 1.5px solid currentColor !important;
+  background: transparent !important;
+  font-size: 13px !important;
+}
+
+/* IN / OUT slots: like the two columns of a register row */
+.swl-live-chassis-wrap .swl-punch-cards-row { gap: 10px !important; }
+.swl-live-chassis-wrap .swl-punch-card {
+  align-items: flex-start !important;
+  text-align: left !important;
+  padding: 12px 14px 14px !important;
+  min-height: 0 !important;
+  gap: 6px !important;
+  border-top: 3px solid var(--rg-ink) !important;
+}
+.swl-live-chassis-wrap .swl-punch-title {
+  font-family: var(--rg-serif) !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: var(--rg-ink) !important;
+}
+.swl-live-chassis-wrap .swl-punch-sub { font-size: 0.75rem !important; font-weight: 400 !important; color: var(--rg-ink-3) !important; }
+.swl-live-chassis-wrap .swl-punch-sub.done { color: var(--rg-present) !important; font-weight: 600 !important; }
+.swl-live-chassis-wrap .swl-punch-sub.late { color: var(--rg-late) !important; font-weight: 600 !important; }
+
+/* ---------- Admin: tally columns ---------- */
+.swl-live-chassis-wrap .swl-admin-stats-2x2 { gap: 10px !important; }
+.swl-live-chassis-wrap .swl-admin-stat-card {
+  flex-direction: row-reverse !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+  padding: 12px 14px !important;
+  min-height: 0 !important;
+}
+.swl-live-chassis-wrap .swl-admin-stat-card > div:last-child > div:last-child {
+  font-family: var(--rg-serif) !important;
+  font-size: 1.75rem !important;
+  font-weight: 600 !important;
+  line-height: 1.1 !important;
+  margin-top: 2px !important;
+}
+.swl-live-chassis-wrap .swl-admin-stat-card > div:last-child > div:first-child {
+  font-size: 0.66rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--rg-ink-3) !important;
+}
+
+/* ---------- Quick actions: an index page ---------- */
+.swl-live-chassis-wrap .swl-quick-actions-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+.swl-live-chassis-wrap .swl-action-btn-card {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  text-align: left !important;
+  gap: 10px !important;
+  padding: 12px !important;
+  min-height: 50px !important;
+  height: auto !important;
+  box-shadow: 0 1px 0 var(--rg-edge) !important;
+}
+.swl-live-chassis-wrap .swl-action-btn-card span {
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: var(--rg-ink) !important;
+  line-height: 1.25 !important;
+  margin: 0 !important;
+}
+.swl-live-chassis-wrap .swl-action-badge {
+  background: var(--rg-absent) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- Donut & legend ---------- */
+.swl-live-chassis-wrap .swl-summary-title {
+  font-family: var(--rg-serif) !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  color: var(--rg-ink) !important;
+}
+.swl-live-chassis-wrap .swl-donut-center-text { font-family: var(--rg-serif) !important; font-weight: 600 !important; color: var(--rg-ink) !important; }
+.swl-live-chassis-wrap .swl-legend-row { font-size: 0.8rem !important; font-weight: 400 !important; color: var(--rg-ink-2) !important; }
+.swl-live-chassis-wrap .swl-dot { width: 9px !important; height: 9px !important; border-radius: 50% !important; box-shadow: none !important; }
+.swl-live-chassis-wrap .swl-dot.green { background: var(--rg-present) !important; }
+.swl-live-chassis-wrap .swl-dot.red { background: var(--rg-absent) !important; }
+.swl-live-chassis-wrap .swl-dot.yellow,
+.swl-live-chassis-wrap .swl-dot.orange { background: var(--rg-late) !important; }
+.swl-live-chassis-wrap .swl-dot.blue { background: var(--rg-leave) !important; }
+
+/* ---------- Sub-screen top bar: the page heading with a double rule ---------- */
+.swl-live-chassis-wrap .swl-screen-top-nav,
+.swl-live-chassis-wrap .swl-subview-header {
+  background: var(--rg-sheet) !important;
+  border-bottom: 3px double var(--rg-edge-strong) !important;
+  box-shadow: none !important;
+  height: 54px !important;
+}
+.swl-live-chassis-wrap .swl-screen-top-nav span,
+.swl-live-chassis-wrap .swl-subview-title {
+  font-family: var(--rg-serif) !important;
+  font-size: 1.12rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  color: var(--rg-ink) !important;
+}
+.swl-live-chassis-wrap .swl-nav-back-btn {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  border: 1px solid var(--rg-edge-strong) !important;
+  color: var(--rg-ink) !important;
+  box-shadow: none !important;
+}
+.swl-live-chassis-wrap .swl-nav-back-btn:active { transform: none !important; background: var(--rg-sunken) !important; }
+
+/* ---------- Bottom navigation with a ribbon bookmark on the open page ---------- */
+.swl-live-chassis-wrap .swl-mobile-nav {
+  background: var(--rg-sheet) !important;
+  border-top: 3px double var(--rg-edge-strong) !important;
+  box-shadow: none !important;
+  min-height: 60px !important;
+  height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.swl-live-chassis-wrap .swl-nav-item,
+.swl-live-chassis-wrap .swl-nav-item.active {
+  border-radius: 0 !important;
+  gap: 3px !important;
+  position: relative !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-top: 10px !important;
+}
+.swl-live-chassis-wrap .swl-nav-item:active { transform: none !important; }
+.swl-live-chassis-wrap .swl-nav-item::before { display: none !important; }
+.swl-live-chassis-wrap .swl-nav-item svg {
+  width: 21px !important;
+  height: 21px !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--rg-ink-4) !important;
+}
+.swl-live-chassis-wrap .swl-nav-item.active svg { background: transparent !important; color: var(--rg-cover) !important; }
+.swl-live-chassis-wrap .swl-nav-item span { font-size: 10.5px !important; font-weight: 500 !important; color: var(--rg-ink-4) !important; }
+.swl-live-chassis-wrap .swl-nav-item.active span { color: var(--rg-cover) !important; font-weight: 700 !important; }
+.swl-live-chassis-wrap .swl-nav-item.active::after {
+  content: '' !important;
+  position: absolute !important;
+  top: -3px !important;
+  left: 50% !important;
+  width: 14px !important;
+  height: 11px !important;
+  margin-left: -7px !important;
+  background: var(--rg-cover) !important;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%) !important;
+  border-radius: 0 !important;
+}
+
+/* ---------- Buttons: cloth-bound primary, paper secondary ---------- */
+.swl-live-chassis-wrap .swl-btn-login,
+.swl-live-chassis-wrap .swl-btn-approve,
+.swl-live-chassis-wrap .swl-btn-email-action {
+  background: var(--rg-cover) !important;
+  background-image: none !important;
+  color: var(--rg-cover-ink) !important;
+  border: 1px solid var(--rg-cover-deep) !important;
+  border-radius: 4px !important;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+  min-height: 46px !important;
+}
+.swl-live-chassis-wrap .swl-btn-login:active,
+.swl-live-chassis-wrap .swl-btn-approve:active { transform: translateY(1px) !important; box-shadow: none !important; background: var(--rg-cover-deep) !important; }
+.swl-live-chassis-wrap .swl-btn-login:disabled { opacity: 0.6 !important; }
+.swl-live-chassis-wrap .swl-btn-approve { background: var(--rg-present) !important; border-color: #164428 !important; }
+.swl-live-chassis-wrap .swl-btn-reject {
+  background: var(--rg-sheet) !important;
+  color: var(--rg-absent) !important;
+  border: 1px solid var(--rg-edge-strong) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+}
+.swl-live-chassis-wrap .swl-btn-google {
+  background: var(--rg-sheet) !important;
+  border: 1px solid var(--rg-edge-strong) !important;
+  border-radius: 4px !important;
+  box-shadow: none !important;
+  font-weight: 500 !important;
+  color: var(--rg-ink) !important;
+}
+
+/* ---------- Form fields: a line to write on ---------- */
+.swl-live-chassis-wrap .swl-input-box {
+  background: var(--rg-sheet) !important;
+  border: 1px solid var(--rg-edge) !important;
+  border-bottom: 2px solid #9DB0DC !important;
+  border-radius: 3px 3px 0 0 !important;
+  box-shadow: none !important;
+}
+.swl-live-chassis-wrap .swl-input-box:focus-within {
+  border-bottom-color: var(--rg-ballpoint) !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+.swl-live-chassis-wrap .swl-input-field { font-size: 16px !important; color: var(--rg-ballpoint) !important; }
+.swl-live-chassis-wrap .swl-input-field::placeholder { color: var(--rg-ink-4) !important; }
+.swl-live-chassis-wrap .swl-input-box select {
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  color: var(--rg-ballpoint) !important;
+}
+.swl-live-chassis-wrap .swl-input-label,
+.swl-live-chassis-wrap .swl-form-label {
+  font-size: 0.66rem !important;
+  font-weight: 700 !important;
+  color: var(--rg-ink-3) !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+}
+.swl-live-chassis-wrap .swl-forgot-link { color: var(--rg-ballpoint) !important; font-weight: 500 !important; text-decoration: underline !important; text-underline-offset: 2px !important; }
+
+/* ---------- Rubber stamps ---------- */
+.swl-live-chassis-wrap .swl-badge-pill,
+.swl-live-chassis-wrap .swl-gps-badge {
+  display: inline-block !important;
+  background: transparent !important;
+  border: 1.5px solid currentColor !important;
+  border-radius: 3px !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  padding: 1px 6px !important;
+  box-shadow: none !important;
+  transform: rotate(-2deg) !important;
+  opacity: 0.92 !important;
+}
+.swl-live-chassis-wrap .swl-badge-pill.green,
+.swl-live-chassis-wrap .swl-gps-badge { color: var(--rg-present) !important; }
+.swl-live-chassis-wrap .swl-badge-pill.yellow,
+.swl-live-chassis-wrap .swl-badge-pill.orange { color: var(--rg-late) !important; }
+.swl-live-chassis-wrap .swl-badge-pill.red { color: var(--rg-absent) !important; }
+.swl-live-chassis-wrap .swl-badge-pill.blue { color: var(--rg-leave) !important; }
+
+/* ---------- Segmented tabs -> folder tabs ---------- */
+.swl-live-chassis-wrap .swl-tab-pill-row,
+.swl-live-chassis-wrap .swl-filter-chips {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--rg-edge-strong) !important;
+  border-radius: 0 !important;
+  padding: 0 4px !important;
+  box-shadow: none !important;
+  gap: 2px !important;
+}
+.swl-live-chassis-wrap .swl-tab-pill {
+  border-radius: 4px 4px 0 0 !important;
+  background: var(--rg-sunken) !important;
+  color: var(--rg-ink-3) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+  border-bottom: none !important;
+  margin-bottom: -1px !important;
+}
+.swl-live-chassis-wrap .swl-tab-pill.active {
+  background: var(--rg-sheet) !important;
+  color: var(--rg-cover) !important;
+  border-color: var(--rg-edge-strong) !important;
+  box-shadow: inset 0 2px 0 var(--rg-cover) !important;
+}
+
+/* ---------- Calendar: stamped days ---------- */
+.swl-live-chassis-wrap .swl-cal-day {
+  border-radius: 3px !important;
+  font-family: var(--rg-serif) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--rg-ink-2) !important;
+}
+.swl-live-chassis-wrap .swl-cal-day.p { background: var(--rg-present-wash) !important; color: var(--rg-present) !important; border-color: rgba(35, 104, 61, 0.35) !important; }
+.swl-live-chassis-wrap .swl-cal-day.a { background: var(--rg-absent-wash) !important; color: var(--rg-absent) !important; border-color: rgba(168, 47, 34, 0.3) !important; }
+.swl-live-chassis-wrap .swl-cal-day.l { background: var(--rg-late-wash) !important; color: var(--rg-late) !important; border-color: rgba(91, 62, 158, 0.35) !important; }
+.swl-live-chassis-wrap .swl-cal-day.h,
+.swl-live-chassis-wrap .swl-cal-day.lv { background: var(--rg-leave-wash) !important; color: var(--rg-leave) !important; border-color: rgba(35, 64, 154, 0.3) !important; }
+.swl-live-chassis-wrap .swl-cal-day.sun { color: var(--rg-absent) !important; opacity: 0.55 !important; }
+.swl-live-chassis-wrap .swl-cal-day.pre { color: var(--rg-ink-4) !important; border: 1px dashed var(--rg-edge-strong) !important; }
+.swl-live-chassis-wrap .swl-cal-day.empty { border: none !important; background: transparent !important; }
+.swl-live-chassis-wrap .swl-cal-weekdays { font-size: 0.64rem !important; font-weight: 700 !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; color: var(--rg-ink-3) !important; }
+.swl-live-chassis-wrap .swl-cal-legend { font-size: 0.72rem !important; color: var(--rg-ink-3) !important; font-weight: 400 !important; }
+.swl-live-chassis-wrap .swl-cal-legend span { display: inline-flex !important; align-items: center !important; gap: 5px !important; }
+.swl-live-chassis-wrap .swl-cal-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid transparent; }
+.swl-live-chassis-wrap .swl-cal-key.p { background: var(--rg-present-wash); border-color: var(--rg-present); }
+.swl-live-chassis-wrap .swl-cal-key.a { background: var(--rg-absent-wash); border-color: var(--rg-absent); }
+.swl-live-chassis-wrap .swl-cal-key.l { background: var(--rg-late-wash); border-color: var(--rg-late); }
+.swl-live-chassis-wrap .swl-cal-key.h { background: var(--rg-leave-wash); border-color: var(--rg-leave); }
+.swl-live-chassis-wrap .swl-cal-key.sun { background: transparent; border-color: var(--rg-absent); opacity: 0.55; }
+.swl-live-chassis-wrap .swl-cal-key.pre { background: transparent; border: 1px dashed var(--rg-ink-4); }
+.swl-live-chassis-wrap .swl-month-header { font-family: var(--rg-serif) !important; font-weight: 600 !important; }
+
+/* ---------- Check-in ---------- */
+.swl-live-chassis-wrap .swl-camera-frame { box-shadow: 0 0 0 6px var(--rg-sheet), 0 0 0 7px var(--rg-edge-strong) !important; border-color: var(--rg-edge-strong) !important; }
+.swl-live-chassis-wrap .swl-camera-frame.face-detected { border-color: var(--rg-present) !important; }
+.swl-live-chassis-wrap .swl-camera-frame.photo-captured { border-color: var(--rg-ballpoint) !important; }
+.swl-live-chassis-wrap .swl-cam-shutter-btn { background: var(--rg-cover) !important; box-shadow: 0 0 0 3px var(--rg-sheet) !important; border: none !important; }
+.swl-live-chassis-wrap .swl-check-item { font-size: 0.84rem !important; font-weight: 400 !important; color: var(--rg-ink-2) !important; }
+.swl-live-chassis-wrap .swl-loc-title { font-weight: 700 !important; }
+.swl-live-chassis-wrap .swl-loc-coords { font-family: var(--rg-serif) !important; font-size: 0.74rem !important; color: var(--rg-ink-3) !important; }
+
+/* ---------- Lists read as register rows on blue rules ---------- */
+.swl-live-chassis-wrap .swl-emp-name { font-weight: 600 !important; color: var(--rg-ink) !important; }
+.swl-live-chassis-wrap .swl-emp-sub { color: var(--rg-ink-3) !important; font-weight: 400 !important; }
+.swl-live-chassis-wrap .swl-emp-bar-bg { background: var(--rg-sunken) !important; border-radius: 0 !important; height: 4px !important; }
+.swl-live-chassis-wrap .swl-emp-bar-fill { border-radius: 0 !important; background: var(--rg-ballpoint) !important; }
+.swl-live-chassis-wrap .swl-team-member-row,
+.swl-live-chassis-wrap .swl-today-row { border-bottom: 1px solid var(--rg-rule-solid) !important; }
+.swl-live-chassis-wrap .swl-menu-item {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--rg-rule-solid) !important;
+  background: var(--rg-sheet) !important;
+}
+.swl-live-chassis-wrap .swl-menu-item:active { transform: none !important; background: var(--rg-sunken) !important; }
+.swl-live-chassis-wrap .swl-menu-left { font-weight: 500 !important; color: var(--rg-ink) !important; }
+.swl-live-chassis-wrap .swl-menu-item.logout .swl-menu-left { color: var(--rg-absent) !important; }
+.swl-live-chassis-wrap .swl-profile-hero {
+  background: var(--rg-sheet) !important;
+  background-image: none !important;
+  border: 1px solid var(--rg-edge) !important;
+  border-radius: 3px !important;
+  box-shadow: 0 1px 0 var(--rg-edge) !important;
+  color: var(--rg-ink) !important;
+}
+.swl-live-chassis-wrap .swl-subview-title,
+.swl-live-chassis-wrap .swl-approval-top strong { font-family: var(--rg-serif) !important; }
+.swl-live-chassis-wrap .swl-balances-grid > div > div:first-child {
+  color: var(--rg-ink) !important;
+  font-family: var(--rg-serif) !important;
+  font-weight: 600 !important;
+  font-size: 1.35rem !important;
+}
+.swl-live-chassis-wrap .swl-report-stat > div:last-child,
+.swl-live-chassis-wrap .swl-stat-col-num { font-family: var(--rg-serif) !important; font-weight: 600 !important; }
+.swl-live-chassis-wrap .swl-stat-col-label,
+.swl-live-chassis-wrap .swl-report-stat > div:first-child {
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+/* ---------- Login: the register's first page ---------- */
+.swl-login-viewport .swl-logo-badge { border-radius: 3px !important; box-shadow: none !important; border: 1px solid #E3D8C3 !important; background: #FFFDF6 !important; }
+.swl-login-viewport .swl-login-brand-name { font-family: 'Source Serif 4', Georgia, serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: #5E1F24 !important; }
+.swl-login-viewport .swl-login-title { font-family: 'Source Serif 4', Georgia, serif !important; }
+.swl-login-viewport .swl-divider { color: #9B9282 !important; font-size: 0.72rem !important; font-weight: 400 !important; }
+.swl-login-viewport .swl-login-trust-pill { background: transparent !important; border: none !important; box-shadow: none !important; color: #9B9282 !important; font-size: 0.68rem !important; font-weight: 400 !important; padding: 0 !important; }
+.swl-login-viewport .swl-login-footer { color: #9B9282 !important; font-weight: 400 !important; }
+.swl-login-viewport .swl-login-footer span { color: #6E6658 !important; font-weight: 600 !important; }
+.swl-login-viewport .swl-login-top-section { border-bottom: 3px double #D3C6AC !important; padding-bottom: 10px !important; }
+
+/* ---------- Splash: the closed register ---------- */
+.swl-splash-screen {
+  background-color: #5E1F24 !important;
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 5px) !important;
+}
+.swl-splash-logo-circle { box-shadow: none !important; border: 2px solid #C9A55A !important; border-radius: 4px !important; background: #FFFDF6 !important; }
+.swl-splash-title { font-family: 'Source Serif 4', Georgia, serif !important; font-weight: 700 !important; color: #FBF3E4 !important; letter-spacing: 0.02em !important; }
+.swl-splash-tagline,
+.swl-splash-loading-text { color: #E4C98F !important; font-weight: 400 !important; letter-spacing: 0.06em !important; }
+.swl-splash-spinner { border-color: rgba(251, 243, 228, 0.2) !important; border-top-color: #C9A55A !important; }
+
+/* ---------- Motion: brief ---------- */
+.swl-live-chassis-wrap *,
+.swl-live-chassis-wrap *::before,
+.swl-live-chassis-wrap *::after { transition-duration: 0.12s !important; }
+@media (prefers-reduced-motion: reduce) {
+  .swl-live-chassis-wrap *,
+  .swl-live-chassis-wrap *::before,
+  .swl-live-chassis-wrap *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Admin dashboard header: the register cover ---------- */
+.swl-live-chassis-wrap .swl-screen-top-nav.swl-cover-bar {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 5px), var(--rg-cover) !important;
+  border-bottom: 3px solid var(--rg-gilt) !important;
+  height: 58px !important;
+}
+.swl-live-chassis-wrap .swl-cover-bar span { color: var(--rg-cover-ink) !important; font-size: 1.08rem !important; }
+.swl-live-chassis-wrap .swl-cover-bar > div:first-child > div,
+.swl-live-chassis-wrap .swl-cover-bar button {
+  background: transparent !important;
+  border: 1px solid rgba(251, 243, 228, 0.4) !important;
+  border-radius: 4px !important;
+  color: var(--rg-cover-ink) !important;
+}
+.swl-live-chassis-wrap .swl-cover-bar svg [stroke]:not([stroke="none"]),
+.swl-live-chassis-wrap .swl-cover-bar svg[stroke]:not([stroke="none"]) { stroke: var(--rg-cover-ink) !important; }
+.swl-live-chassis-wrap .swl-cover-bar > div:first-child svg [fill]:not([fill="none"]),
+.swl-live-chassis-wrap .swl-cover-bar > div:first-child svg[fill]:not([fill="none"]) { fill: var(--rg-cover-ink) !important; }
+.swl-live-chassis-wrap .swl-cover-bar img { background: var(--rg-sheet) !important; border-radius: 3px !important; }
+.swl-live-chassis-wrap .swl-cover-bar > div:nth-child(2) > div { border: 1px solid var(--rg-gilt) !important; border-radius: 3px !important; }
+
+/* ---------- Data must never be cut off ---------- */
+/* Names wrap instead of truncating with "…" */
+.swl-live-chassis-wrap .swl-emp-name,
+.swl-live-chassis-wrap .swl-emp-item-left p {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere !important;
+  line-height: 1.25 !important;
+}
+.swl-live-chassis-wrap .swl-emp-item { flex-wrap: wrap !important; row-gap: 6px !important; }
+/* Stamps inside list rows are tighter so names keep their room */
+.swl-live-chassis-wrap .swl-emp-item .swl-badge-pill,
+.swl-live-chassis-wrap .swl-punch-feed-card .swl-badge-pill,
+.swl-live-chassis-wrap .swl-team-member-row .swl-badge-pill {
+  letter-spacing: 0.04em !important;
+  font-size: 0.58rem !important;
+  padding: 1px 4px !important;
+  white-space: nowrap !important;
+}
+.swl-live-chassis-wrap .swl-action-btn-card span { text-align: left !important; }
+
+/* ---------- Admin screens get the same ruled page ---------- */
+.swl-live-chassis-wrap .no-scrollbar[style*="flex: 1"][style*="overflow-y: auto"] {
+  background-color: var(--rg-page) !important;
+  background-image:
+    linear-gradient(90deg, transparent 9px, var(--rg-margin) 9px, var(--rg-margin) 10px, transparent 10px, transparent 12px, var(--rg-margin) 12px, var(--rg-margin) 13px, transparent 13px),
+    repeating-linear-gradient(180deg, transparent 0, transparent 31px, var(--rg-rule) 31px, var(--rg-rule) 32px) !important;
+  background-attachment: local !important;
+}
+
+/* Plain chips (emails, names, IDs) are labels, not stamps: show text exactly as written */
+.swl-live-chassis-wrap .swl-badge-pill:not(.green):not(.yellow):not(.orange):not(.red):not(.blue) {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  transform: none !important;
+  font-weight: 500 !important;
+  font-size: 0.7rem !important;
+  border: 1px solid currentColor !important;
+  overflow-wrap: anywhere !important;
+  max-width: 100% !important;
+}
+
+/* ---------- Calendar: show upcoming / today's working days ----------
+   The calendar logic gives a working day with no punch yet the type "empty",
+   and the base stylesheet hid every .empty cell. Leading blank cells have no
+   text, so only :empty cells stay hidden. Numbered working days show as a red
+   outline, and the existing logic turns them green once the employee punches in. */
+.swl-live-chassis-wrap .swl-cal-day.empty:not(:empty) {
+  visibility: visible !important;
+  background: transparent !important;
+  color: var(--rg-absent) !important;
+  border: 1px dashed rgba(168, 47, 34, 0.45) !important;
+}
+.swl-live-chassis-wrap .swl-cal-day.empty:empty { visibility: hidden !important; }
+.swl-live-chassis-wrap .swl-cal-legend::after {
+  content: "Upcoming working day";
+  display: inline-flex;
+  align-items: center;
+  padding-left: 15px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect x='.5' y='.5' width='9' height='9' rx='2' fill='none' stroke='%23A82F22' stroke-dasharray='2 1.5'/%3E%3C/svg%3E") no-repeat left center / 10px 10px;
+}

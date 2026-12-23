@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap');
 
 :root {
   --navy-950: #090D18;
@@ -21,8 +21,8 @@
   --radius: 12px;
   --radius-lg: 18px;
   --radius-sm: 8px;
-  --font-ui: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-ui: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Source Serif 4', Georgia, ui-monospace, monospace;
 }
 
 * {
@@ -2444,7 +2444,7 @@ tbody tr:hover {
     linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
   color: #f8fafc;
-  font-family: 'Plus Jakarta Sans', var(--font-ui);
+  font-family: var(--font-ui);
   position: relative;
   display: flex;
   flex-direction: column;
