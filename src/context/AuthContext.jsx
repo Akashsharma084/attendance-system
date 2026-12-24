@@ -24,6 +24,7 @@ import {
 } from '../mockService'
 import {
   validateAndBindEmployeeDevice,
+  releaseStaleLocalBinding,
   getDeviceDetails,
   clearLocalDeviceBinding
 } from '../services/deviceService'
@@ -302,6 +303,10 @@ export function AuthProvider({ children }) {
         let deviceResult = null
         if (!isActualAdmin) {
           try {
+            await releaseStaleLocalBinding(user.uid, async (uid) => {
+              const ownerSnap = await getDoc(doc(db, 'users', uid))
+              return ownerSnap.exists() ? ownerSnap.data() : null
+            })
             deviceResult = validateAndBindEmployeeDevice(user, snap?.data(), false)
           } catch (deviceErr) {
             await firebaseSignOut(auth)
@@ -461,6 +466,10 @@ export function AuthProvider({ children }) {
         let deviceResult = null
         if (!isActualAdmin) {
           try {
+            await releaseStaleLocalBinding(user.uid, async (uid) => {
+              const ownerSnap = await getDoc(doc(db, 'users', uid))
+              return ownerSnap.exists() ? ownerSnap.data() : null
+            })
             deviceResult = validateAndBindEmployeeDevice(user, snap?.data(), false)
           } catch (deviceErr) {
             await firebaseSignOut(auth)

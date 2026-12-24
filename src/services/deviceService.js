@@ -179,6 +179,41 @@ export function getDeviceDetails() {
 }
 
 /**
+ * Removes this phone's local lock when the employee it names no longer owns this phone.
+ * An admin reset only clears Firestore, so the lock left in the phone's localStorage must be
+ * re-checked here. It is stale if the owner's profile is deleted, unbound, or bound to another device.
+ * If the owner cannot be read, the lock is kept.
+ *
+ * @param {string} currentUid - uid of the employee logging in
+ * @param {(uid: string) => Promise<object|null>} loadProfile - resolves to null if the profile does not exist
+ */
+export async function releaseStaleLocalBinding(currentUid, loadProfile) {
+  const ownerUid = localStorage.getItem(STORAGE_BOUND_UID)
+  if (!ownerUid || ownerUid === currentUid) return false
+
+  let owner
+  try {
+    owner = await loadProfile(ownerUid)
+  } catch (e) {
+    console.warn('Could not verify local device lock:', e)
+    return false
+  }
+
+  const ownerHardwareId = owner?.boundHardwareModelId || owner?.boundDeviceFingerprint
+  const device = getDeviceDetails()
+  const ownerStillOnThisPhone = Boolean(
+    (owner?.boundDeviceId && owner.boundDeviceId === device.deviceId) ||
+    (ownerHardwareId && ownerHardwareId === device.hardwareModelId) ||
+    // Old record without a hardware ID: compare phone model, as validateAndBindEmployeeDevice does
+    (owner?.boundDeviceId && !ownerHardwareId && owner.boundDeviceName === device.deviceName)
+  )
+  if (ownerStillOnThisPhone) return false
+
+  clearLocalDeviceBinding()
+  return true
+}
+
+/**
  * Validates device binding against user profile & local phone records.
  * 
  * Auto-recovery on Chrome Data Clear:
@@ -204,7 +239,7 @@ export function validateAndBindEmployeeDevice(user, profileDoc, isAdmin = false)
   if (localBoundUid && localBoundUid !== currentUid) {
     const owner = localBoundName || localBoundEmail || 'dusre employee'
     throw new Error(
-      `❌ Shared Device Blocked: Yeh phone pehle se "${owner}" ke account se linked hai. Ek hi phone se 2 ya 3 logo ka login allow nahi hai.`
+      `❌ Shared Device Blocked: Yeh phone pehle se "${owner}" ke account se linked hai. Ek hi phone se 2 ya 3 logo ka login allow nahi hai. Agar yeh phone ab aapka hai toh Admin se "${owner}" ka device reset karwayein.`
     )
   }
 
