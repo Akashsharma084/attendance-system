@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
 :root {
   --navy-950: #090D18;
@@ -21,8 +21,8 @@
   --radius: 12px;
   --radius-lg: 18px;
   --radius-sm: 8px;
-  --font-ui: 'Public Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Source Serif 4', Georgia, ui-monospace, monospace;
+  --font-ui: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 }
 
 * {

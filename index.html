@@ -52,6 +52,20 @@
         }, false);
       })();
     </script>
+    <script>
+      // Android app only: white status-bar icons on the dark header strip.
+      // Only the status bar is changed, so the bottom navigation buttons keep their default colour.
+      (function () {
+        var C = window.Capacitor
+        if (!C || !C.isNativePlatform || !C.isNativePlatform()) return
+        try {
+          var args = { style: 'DARK', bar: 'StatusBar' }
+          var p = C.Plugins && C.Plugins.SystemBars
+          if (p && p.setStyle) p.setStyle(args)
+          else if (C.nativePromise) C.nativePromise('SystemBars', 'setStyle', args)
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

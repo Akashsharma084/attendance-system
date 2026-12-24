@@ -1,6 +1,6 @@
 {
   "appId": "com.softwindlabs.attendance",
-  "appName": "Softwind Attendance",
+  "appName": "Office Attendance App",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

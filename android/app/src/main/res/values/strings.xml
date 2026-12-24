@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Softwind Attendance</string>
-    <string name="title_activity_main">Softwind Attendance</string>
+    <string name="app_name">Office Attendance App</string>
+    <string name="title_activity_main">Office Attendance App</string>
     <string name="package_name">com.softwindlabs.attendance</string>
     <string name="custom_url_scheme">com.softwindlabs.attendance</string>
 </resources>

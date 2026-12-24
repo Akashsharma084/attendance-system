@@ -1,62 +1,75 @@
 /* =====================================================================
-   Softwind Attendance: "Hazri Register" theme
+   Softwind Attendance: "Office ID Card" theme
    ---------------------------------------------------------------------
-   Real-world reference: the hard-bound office attendance register.
-   Maroon cloth cover, cream ruled pages with a red margin line,
-   blue ballpoint ink, and rubber-stamp marks (green PRESENT,
-   violet LATE, red ABSENT, blue HOLIDAY / LEAVE).
+   Real-world reference: the employee ID card on a lanyard.
+   White card stock on a light office-grey desk, the Softwind logo blue
+   (#0B4DA2) as the company band, logo cyan as the lanyard and accent,
+   a printed ID number and barcode, and clear status chips
+   (green PRESENT, amber LATE, red ABSENT, blue LEAVE / HOLIDAY).
 
    Visual-only. Loaded after SWLDesignShowcase.css and SWLLiveApp.css
-   (see App.jsx). Every rule is scoped to .swl-live-chassis-wrap and
-   changes paint only: color, border, radius, shadow, type, spacing.
+   (see App.jsx). Rules are scoped to .swl-live-chassis-wrap and change
+   paint only: colour, border, radius, shadow, type, spacing.
    !important is needed because the layers beneath (and inline styles
    in SWLLiveMasterApp.jsx) already use it.
    ===================================================================== */
 
-.swl-live-chassis-wrap {
-  /* paper & ink */
-  --rg-desk: #EFE7D6;
-  --rg-page: #F8F3E6;
-  --rg-sheet: #FFFDF6;
-  --rg-sunken: #F3EDDF;
-  --rg-edge: #E3D8C3;
-  --rg-edge-strong: #D3C6AC;
-  --rg-rule: rgba(72, 104, 168, 0.16);
-  --rg-rule-solid: #D9E0EC;
-  --rg-margin: rgba(196, 82, 70, 0.42);
-  --rg-ink: #1E1A14;
-  --rg-ink-2: #3A342B;
-  --rg-ink-3: #6E6658;
-  --rg-ink-4: #9B9282;
-  /* cover cloth */
-  --rg-cover: #5E1F24;
-  --rg-cover-deep: #4A171B;
-  --rg-cover-ink: #FBF3E4;
-  --rg-gilt: #C9A55A;
-  /* inks & stamps */
-  --rg-ballpoint: #23409A;
-  --rg-present: #23683D;
-  --rg-late: #5B3E9E;
-  --rg-absent: #A82F22;
-  --rg-leave: #23409A;
-  --rg-present-wash: #EDF5EF;
-  --rg-late-wash: #F4F0FA;
-  --rg-absent-wash: #FBEEEC;
-  --rg-leave-wash: #EEF2FA;
-  /* type */
-  --rg-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
-  --rg-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+.swl-live-chassis-wrap,
+.swl-live-chassis-wrap.theme-emerald {
+  /* desk & card stock */
+  --id-desk: #F1F4F8;
+  --id-card: #FFFFFF;
+  --id-sunken: #F7F9FC;
+  --id-edge: #E3E8EF;
+  --id-edge-strong: #CBD3DE;
+  --id-ink: #141C28;
+  --id-ink-2: #334155;
+  --id-ink-3: #647386;
+  --id-ink-4: #8A97A8;
+  /* company */
+  --id-blue: #0B4DA2;
+  --id-blue-deep: #083A7A;
+  --id-blue-wash: #EEF4FC;
+  --id-blue-line: #B9D0F0;
+  --id-cyan: #1FB6D9;
+  --id-cyan-soft: #BFE9F7;
+  /* status */
+  --id-present: #17744B;
+  --id-present-wash: #ECF7F1;
+  --id-present-line: #AFDDC4;
+  --id-late: #B0650C;
+  --id-late-wash: #FFF6E8;
+  --id-late-line: #F9D499;
+  --id-absent: #B32F2F;
+  --id-absent-wash: #FDEFEF;
+  --id-absent-line: #F3B7B7;
+  --id-leave: #0B4DA2;
+  --id-leave-wash: #EEF4FC;
+  --id-leave-line: #B9D0F0;
+  /* shape & type */
+  --id-radius: 12px;
+  --id-radius-sm: 8px;
+  --id-shadow: 0 1px 2px rgba(20, 28, 40, 0.05), 0 2px 8px -4px rgba(20, 28, 40, 0.08);
+  --id-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --id-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* older tokens follow the new palette */
-  --swl-theme-pill-bg: transparent;
-  --swl-theme-pill-color: var(--rg-cover);
-  --swl-primary: var(--rg-cover);
-  --swl-bg: var(--rg-page);
-  --swl-border: var(--rg-edge);
+  --swl-theme-primary: var(--id-blue);
+  --swl-theme-gradient: var(--id-blue);
+  --swl-theme-bg: var(--id-desk);
+  --swl-theme-card: var(--id-card);
+  --swl-theme-text-primary: var(--id-ink);
+  --swl-theme-text-secondary: var(--id-ink-3);
+  --swl-theme-border: var(--id-edge);
+  --swl-theme-pill-bg: var(--id-blue-wash);
+  --swl-theme-pill-color: var(--id-blue);
+  --swl-primary: var(--id-blue);
+  --swl-bg: var(--id-desk);
+  --swl-border: var(--id-edge);
 
-  font-family: var(--rg-sans) !important;
+  font-family: var(--id-sans) !important;
   font-variant-numeric: tabular-nums lining-nums;
-  color: var(--rg-ink);
+  color: var(--id-ink);
   -webkit-font-smoothing: antialiased;
 }
 .swl-live-chassis-wrap button,
@@ -64,20 +77,18 @@
 .swl-live-chassis-wrap select,
 .swl-live-chassis-wrap textarea { font-family: inherit !important; }
 
-/* ---------- The page: cream ruled paper with a red margin ---------- */
+/* ---------- The desk ---------- */
 .swl-live-chassis-wrap .swl-phone-viewport,
-.swl-live-chassis-wrap .swl-phone-chassis { background: var(--rg-desk) !important; }
+.swl-live-chassis-wrap .swl-phone-chassis,
 .swl-live-chassis-wrap .swl-home-viewport,
 .swl-live-chassis-wrap .swl-subview-wrap,
-.swl-live-chassis-wrap .swl-login-viewport {
-  background-color: var(--rg-page) !important;
-  background-image:
-    linear-gradient(90deg, transparent 9px, var(--rg-margin) 9px, var(--rg-margin) 10px, transparent 10px, transparent 12px, var(--rg-margin) 12px, var(--rg-margin) 13px, transparent 13px),
-    repeating-linear-gradient(180deg, transparent 0, transparent 31px, var(--rg-rule) 31px, var(--rg-rule) 32px) !important;
-  background-attachment: local !important;
+.swl-live-chassis-wrap .swl-login-viewport,
+.swl-live-chassis-wrap .no-scrollbar[style*="flex: 1"][style*="overflow-y: auto"] {
+  background: var(--id-desk) !important;
+  background-image: none !important;
 }
 
-/* ---------- Sheets: cards are loose pages, square-cornered, slightly stacked ---------- */
+/* ---------- Cards: white card stock ---------- */
 .swl-live-chassis-wrap .swl-card-white,
 .swl-live-chassis-wrap .swl-status-hero-card,
 .swl-live-chassis-wrap .swl-summary-card,
@@ -95,64 +106,257 @@
 .swl-live-chassis-wrap .swl-checklist,
 .swl-live-chassis-wrap .swl-leave-balances,
 .swl-live-chassis-wrap .swl-emp-item {
-  background: var(--rg-sheet) !important;
-  border: 1px solid var(--rg-edge) !important;
-  border-radius: 3px !important;
-  box-shadow: 0 1px 0 var(--rg-edge), 0 3px 0 -1px var(--rg-sheet), 0 3px 0 0 var(--rg-edge) !important;
+  background: var(--id-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--id-edge) !important;
+  border-radius: var(--id-radius) !important;
+  box-shadow: var(--id-shadow) !important;
 }
 .swl-live-chassis-wrap .swl-punch-card:active,
 .swl-live-chassis-wrap .swl-admin-stat-card:active,
 .swl-live-chassis-wrap .swl-action-btn-card:active,
 .swl-live-chassis-wrap .swl-emp-item:active {
-  transform: translateY(1px) !important;
-  box-shadow: 0 1px 0 var(--rg-edge) !important;
-  background: var(--rg-sunken) !important;
+  transform: scale(0.985) !important;
+  background: var(--id-sunken) !important;
 }
 
-/* The two "entry" sheets carry the red margin line of a register page */
-.swl-live-chassis-wrap .swl-status-hero-card,
-.swl-live-chassis-wrap .swl-summary-card {
-  background-image: linear-gradient(90deg, transparent 13px, var(--rg-margin) 13px, var(--rg-margin) 14px, transparent 14px) !important;
-  padding-left: 26px !important;
+/* ---------- Home header: lanyard band + employee ID card ---------- */
+.swl-live-chassis-wrap .swl-idc-header {
+  position: relative;
+  flex-shrink: 0;
+  z-index: 40;
+  padding: 0 14px 10px;
+  background: linear-gradient(180deg, var(--id-blue) 0, var(--id-blue) 70px, transparent 70px);
+}
+/* the lanyard strap, hanging from the top into the card's slot */
+.swl-live-chassis-wrap .swl-idc-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14px;
+  height: 66px;
+  margin-left: -7px;
+  z-index: 2;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0 2px, transparent 2px 7px),
+    var(--id-cyan);
+  border-radius: 0 0 3px 3px;
+}
+/* the metal clip that holds the card */
+.swl-live-chassis-wrap .swl-idc-header::after {
+  content: '';
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  width: 24px;
+  height: 15px;
+  margin-left: -12px;
+  z-index: 3;
+  border-radius: 4px;
+  border: 1px solid #97A3B3;
+  background: linear-gradient(180deg, #F4F6F9 0%, #C5CDD8 55%, #AEB8C5 100%);
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.25);
+}
+.swl-live-chassis-wrap .swl-idc-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 2px 22px;
+  color: #FFFFFF;
+}
+.swl-live-chassis-wrap .swl-idc-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.swl-live-chassis-wrap .swl-idc-logo {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.swl-live-chassis-wrap .swl-idc-logo img { width: 100%; height: 100%; object-fit: contain; }
+.swl-live-chassis-wrap .swl-idc-company {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+.swl-live-chassis-wrap .swl-idc-company small {
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+.swl-live-chassis-wrap .swl-idc-bell {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.swl-live-chassis-wrap .swl-idc-bell:active { background: rgba(255, 255, 255, 0.24); }
+.swl-live-chassis-wrap .swl-idc-card {
+  position: relative;
+  z-index: 1;
+  margin-top: -8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 14px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--id-edge);
+  background: var(--id-card);
+  box-shadow: 0 10px 22px -12px rgba(11, 77, 162, 0.45), 0 1px 2px rgba(20, 28, 40, 0.06);
+  overflow: hidden;
+}
+/* printed colour stripe along the top of the card */
+.swl-live-chassis-wrap .swl-idc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--id-blue) 0%, var(--id-blue) 55%, var(--id-cyan) 100%);
+}
+/* punched slot the lanyard clip goes through */
+.swl-live-chassis-wrap .swl-idc-clip {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 36px;
+  height: 6px;
+  margin-left: -18px;
+  border-radius: 3px;
+  background: var(--id-desk);
+  box-shadow: inset 0 1px 2px rgba(20, 28, 40, 0.18);
+}
+.swl-live-chassis-wrap .swl-idc-photo {
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--id-blue), var(--id-cyan));
+  cursor: pointer;
+  line-height: 0;
+}
+.swl-live-chassis-wrap .swl-idc-info { flex: 1; min-width: 0; }
+.swl-live-chassis-wrap .swl-idc-greet {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--id-ink-3);
+}
+.swl-live-chassis-wrap .swl-idc-name {
+  margin-top: 1px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--id-ink);
+  overflow-wrap: anywhere;
+}
+.swl-live-chassis-wrap .swl-idc-role {
+  margin-top: 1px;
+  font-size: 0.74rem;
+  color: var(--id-ink-3);
+  text-transform: capitalize;
+}
+.swl-live-chassis-wrap .swl-idc-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.swl-live-chassis-wrap .swl-idc-id,
+.swl-live-chassis-wrap .swl-idc-dept {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  padding: 1px 7px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.swl-live-chassis-wrap .swl-idc-id {
+  font-family: var(--id-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--id-blue);
+  background: var(--id-blue-wash);
+  border: 1px solid var(--id-blue-line);
+}
+.swl-live-chassis-wrap .swl-idc-dept {
+  color: var(--id-ink-2);
+  background: var(--id-sunken);
+  border: 1px solid var(--id-edge);
+}
+/* printed barcode on the card's right edge */
+.swl-live-chassis-wrap .swl-idc-barcode {
+  align-self: stretch;
+  flex-shrink: 0;
+  width: 20px;
+  margin: 2px 0;
+  border-radius: 2px;
+  opacity: 0.6;
+  background: repeating-linear-gradient(180deg,
+    var(--id-ink) 0 2px, transparent 2px 4px,
+    var(--id-ink) 4px 5px, transparent 5px 7px,
+    var(--id-ink) 7px 10px, transparent 10px 12px,
+    var(--id-ink) 12px 13px, transparent 13px 16px);
 }
 
-/* ---------- Icon tiles -> plain inked icons ---------- */
+/* ---------- Icon tiles: tinted badges ---------- */
 .swl-live-chassis-wrap .swl-punch-icon,
 .swl-live-chassis-wrap .swl-admin-stat-icon,
 .swl-live-chassis-wrap .swl-action-icon-wrap,
 .swl-live-chassis-wrap .swl-punch-icon-box,
 .swl-live-chassis-wrap .swl-contact-icon-bubble {
-  background: transparent !important;
+  background: var(--id-blue-wash) !important;
   border: none !important;
   box-shadow: none !important;
-  width: auto !important;
-  height: auto !important;
-  min-width: 0 !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  font-size: 20px !important;
-  color: var(--rg-ink-2) !important;
+  border-radius: 10px !important;
+  color: var(--id-blue) !important;
 }
 .swl-live-chassis-wrap .swl-action-icon-wrap svg,
 .swl-live-chassis-wrap .swl-action-icon-wrap svg * { stroke: currentColor !important; }
 .swl-live-chassis-wrap .swl-action-icon-wrap svg[fill]:not([fill="none"]) { fill: currentColor !important; }
-.swl-live-chassis-wrap .swl-admin-stat-icon.green { color: var(--rg-present) !important; }
-.swl-live-chassis-wrap .swl-admin-stat-icon.red { color: var(--rg-absent) !important; }
-.swl-live-chassis-wrap .swl-admin-stat-icon.orange { color: var(--rg-late) !important; }
-.swl-live-chassis-wrap .swl-admin-stat-icon.blue { color: var(--rg-ink-2) !important; }
+.swl-live-chassis-wrap .swl-admin-stat-icon.green { background: var(--id-present-wash) !important; color: var(--id-present) !important; }
+.swl-live-chassis-wrap .swl-admin-stat-icon.red { background: var(--id-absent-wash) !important; color: var(--id-absent) !important; }
+.swl-live-chassis-wrap .swl-admin-stat-icon.orange { background: var(--id-late-wash) !important; color: var(--id-late) !important; }
+.swl-live-chassis-wrap .swl-admin-stat-icon.blue { background: var(--id-blue-wash) !important; color: var(--id-blue) !important; }
 
-/* ---------- Home: today's entry ---------- */
+/* ---------- Home: today's card, held by a badge clip ---------- */
+.swl-live-chassis-wrap .swl-status-hero-card { position: relative !important; padding-top: 24px !important; }
+.swl-live-chassis-wrap .swl-status-hero-card::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 9px !important;
+  left: 50% !important;
+  width: 30px !important;
+  height: 6px !important;
+  margin-left: -15px !important;
+  border-radius: 3px !important;
+  background: var(--id-desk) !important;
+  box-shadow: inset 0 1px 2px rgba(20, 28, 40, 0.16) !important;
+}
 .swl-live-chassis-wrap .swl-status-hero-top span {
-  font-size: 0.7rem !important;
+  font-size: 0.68rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: var(--rg-ink-3) !important;
+  color: var(--id-ink-3) !important;
 }
 .swl-live-chassis-wrap .swl-hero-status-text {
-  font-family: var(--rg-serif) !important;
-  font-size: 1.3rem !important;
-  font-weight: 600 !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
   letter-spacing: -0.01em !important;
   line-height: 1.2 !important;
 }
@@ -160,56 +364,52 @@
   width: 26px !important;
   height: 26px !important;
   border-radius: 50% !important;
-  border: 1.5px solid currentColor !important;
-  background: transparent !important;
+  border: none !important;
+  background: var(--id-blue-wash) !important;
+  color: var(--id-blue) !important;
   font-size: 13px !important;
 }
 
-/* IN / OUT slots: like the two columns of a register row */
+/* IN / OUT cards */
 .swl-live-chassis-wrap .swl-punch-cards-row { gap: 10px !important; }
 .swl-live-chassis-wrap .swl-punch-card {
   align-items: flex-start !important;
   text-align: left !important;
-  padding: 12px 14px 14px !important;
+  padding: 14px !important;
   min-height: 0 !important;
   gap: 6px !important;
-  border-top: 3px solid var(--rg-ink) !important;
+  border-top: 3px solid var(--id-blue) !important;
 }
-.swl-live-chassis-wrap .swl-punch-title {
-  font-family: var(--rg-serif) !important;
-  font-size: 1.1rem !important;
-  font-weight: 600 !important;
-  color: var(--rg-ink) !important;
-}
-.swl-live-chassis-wrap .swl-punch-sub { font-size: 0.75rem !important; font-weight: 400 !important; color: var(--rg-ink-3) !important; }
-.swl-live-chassis-wrap .swl-punch-sub.done { color: var(--rg-present) !important; font-weight: 600 !important; }
-.swl-live-chassis-wrap .swl-punch-sub.late { color: var(--rg-late) !important; font-weight: 600 !important; }
+.swl-live-chassis-wrap .swl-punch-cards-row > .swl-punch-card:nth-child(2) { border-top-color: var(--id-cyan) !important; }
+.swl-live-chassis-wrap .swl-punch-title { font-size: 1.05rem !important; font-weight: 700 !important; color: var(--id-ink) !important; }
+.swl-live-chassis-wrap .swl-punch-sub { font-size: 0.75rem !important; font-weight: 400 !important; color: var(--id-ink-3) !important; }
+.swl-live-chassis-wrap .swl-punch-sub.done { color: var(--id-present) !important; font-weight: 600 !important; }
+.swl-live-chassis-wrap .swl-punch-sub.late { color: var(--id-late) !important; font-weight: 600 !important; }
 
-/* ---------- Admin: tally columns ---------- */
+/* ---------- Admin stats ---------- */
 .swl-live-chassis-wrap .swl-admin-stats-2x2 { gap: 10px !important; }
 .swl-live-chassis-wrap .swl-admin-stat-card {
   flex-direction: row-reverse !important;
   justify-content: space-between !important;
   align-items: flex-start !important;
-  padding: 12px 14px !important;
+  padding: 14px !important;
   min-height: 0 !important;
 }
 .swl-live-chassis-wrap .swl-admin-stat-card > div:last-child > div:last-child {
-  font-family: var(--rg-serif) !important;
-  font-size: 1.75rem !important;
-  font-weight: 600 !important;
+  font-size: 1.7rem !important;
+  font-weight: 700 !important;
   line-height: 1.1 !important;
   margin-top: 2px !important;
 }
 .swl-live-chassis-wrap .swl-admin-stat-card > div:last-child > div:first-child {
-  font-size: 0.66rem !important;
+  font-size: 0.64rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.08em !important;
+  letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: var(--rg-ink-3) !important;
+  color: var(--id-ink-3) !important;
 }
 
-/* ---------- Quick actions: an index page ---------- */
+/* ---------- Quick actions ---------- */
 .swl-live-chassis-wrap .swl-quick-actions-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
 .swl-live-chassis-wrap .swl-action-btn-card {
   flex-direction: row !important;
@@ -217,75 +417,70 @@
   align-items: center !important;
   text-align: left !important;
   gap: 10px !important;
-  padding: 12px !important;
-  min-height: 50px !important;
+  padding: 10px 12px !important;
+  min-height: 52px !important;
   height: auto !important;
-  box-shadow: 0 1px 0 var(--rg-edge) !important;
 }
+.swl-live-chassis-wrap .swl-action-icon-wrap { width: 32px !important; height: 32px !important; min-width: 32px !important; padding: 0 !important; font-size: 17px !important; }
 .swl-live-chassis-wrap .swl-action-btn-card span {
   font-size: 0.84rem !important;
   font-weight: 500 !important;
-  color: var(--rg-ink) !important;
+  color: var(--id-ink) !important;
   line-height: 1.25 !important;
   margin: 0 !important;
+  text-align: left !important;
 }
 .swl-live-chassis-wrap .swl-action-badge {
-  background: var(--rg-absent) !important;
+  background: var(--id-absent) !important;
   color: #FFFFFF !important;
-  box-shadow: none !important;
+  box-shadow: 0 0 0 2px var(--id-card) !important;
   border: none !important;
   border-radius: 999px !important;
   font-weight: 700 !important;
 }
 
 /* ---------- Donut & legend ---------- */
-.swl-live-chassis-wrap .swl-summary-title {
-  font-family: var(--rg-serif) !important;
-  font-size: 1.05rem !important;
-  font-weight: 600 !important;
-  color: var(--rg-ink) !important;
-}
-.swl-live-chassis-wrap .swl-donut-center-text { font-family: var(--rg-serif) !important; font-weight: 600 !important; color: var(--rg-ink) !important; }
-.swl-live-chassis-wrap .swl-legend-row { font-size: 0.8rem !important; font-weight: 400 !important; color: var(--rg-ink-2) !important; }
+.swl-live-chassis-wrap .swl-summary-title { font-size: 1rem !important; font-weight: 700 !important; color: var(--id-ink) !important; }
+.swl-live-chassis-wrap .swl-donut-center-text { font-family: var(--id-mono) !important; font-weight: 600 !important; color: var(--id-ink) !important; }
+.swl-live-chassis-wrap .swl-legend-row { font-size: 0.8rem !important; font-weight: 400 !important; color: var(--id-ink-2) !important; }
 .swl-live-chassis-wrap .swl-dot { width: 9px !important; height: 9px !important; border-radius: 50% !important; box-shadow: none !important; }
-.swl-live-chassis-wrap .swl-dot.green { background: var(--rg-present) !important; }
-.swl-live-chassis-wrap .swl-dot.red { background: var(--rg-absent) !important; }
+.swl-live-chassis-wrap .swl-dot.green { background: var(--id-present) !important; }
+.swl-live-chassis-wrap .swl-dot.red { background: var(--id-absent) !important; }
 .swl-live-chassis-wrap .swl-dot.yellow,
-.swl-live-chassis-wrap .swl-dot.orange { background: var(--rg-late) !important; }
-.swl-live-chassis-wrap .swl-dot.blue { background: var(--rg-leave) !important; }
+.swl-live-chassis-wrap .swl-dot.orange { background: var(--id-late) !important; }
+.swl-live-chassis-wrap .swl-dot.blue { background: var(--id-leave) !important; }
 
-/* ---------- Sub-screen top bar: the page heading with a double rule ---------- */
+/* ---------- Sub-screen top bar ---------- */
 .swl-live-chassis-wrap .swl-screen-top-nav,
 .swl-live-chassis-wrap .swl-subview-header {
-  background: var(--rg-sheet) !important;
-  border-bottom: 3px double var(--rg-edge-strong) !important;
-  box-shadow: none !important;
+  background: var(--id-card) !important;
+  border-bottom: 1px solid var(--id-edge) !important;
+  box-shadow: 0 1px 0 rgba(20, 28, 40, 0.03) !important;
   height: 54px !important;
 }
 .swl-live-chassis-wrap .swl-screen-top-nav span,
 .swl-live-chassis-wrap .swl-subview-title {
-  font-family: var(--rg-serif) !important;
-  font-size: 1.12rem !important;
+  font-size: 1.05rem !important;
   font-weight: 600 !important;
   letter-spacing: -0.005em !important;
-  color: var(--rg-ink) !important;
+  color: var(--id-ink) !important;
 }
 .swl-live-chassis-wrap .swl-nav-back-btn {
   width: 34px !important;
   height: 34px !important;
-  border-radius: 4px !important;
-  background: transparent !important;
-  border: 1px solid var(--rg-edge-strong) !important;
-  color: var(--rg-ink) !important;
+  border-radius: 10px !important;
+  background: var(--id-sunken) !important;
+  border: 1px solid var(--id-edge) !important;
+  color: var(--id-ink) !important;
   box-shadow: none !important;
 }
-.swl-live-chassis-wrap .swl-nav-back-btn:active { transform: none !important; background: var(--rg-sunken) !important; }
+.swl-live-chassis-wrap .swl-nav-back-btn:active { transform: none !important; background: var(--id-edge) !important; }
 
-/* ---------- Bottom navigation with a ribbon bookmark on the open page ---------- */
+/* ---------- Bottom navigation ---------- */
 .swl-live-chassis-wrap .swl-mobile-nav {
-  background: var(--rg-sheet) !important;
-  border-top: 3px double var(--rg-edge-strong) !important;
-  box-shadow: none !important;
+  background: var(--id-card) !important;
+  border-top: 1px solid var(--id-edge) !important;
+  box-shadow: 0 -2px 10px -6px rgba(20, 28, 40, 0.12) !important;
   min-height: 60px !important;
   height: calc(60px + env(safe-area-inset-bottom, 0px)) !important;
 }
@@ -306,74 +501,71 @@
   padding: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  color: var(--rg-ink-4) !important;
+  color: var(--id-ink-4) !important;
 }
-.swl-live-chassis-wrap .swl-nav-item.active svg { background: transparent !important; color: var(--rg-cover) !important; }
-.swl-live-chassis-wrap .swl-nav-item span { font-size: 10.5px !important; font-weight: 500 !important; color: var(--rg-ink-4) !important; }
-.swl-live-chassis-wrap .swl-nav-item.active span { color: var(--rg-cover) !important; font-weight: 700 !important; }
+.swl-live-chassis-wrap .swl-nav-item.active svg { background: transparent !important; color: var(--id-blue) !important; }
+.swl-live-chassis-wrap .swl-nav-item span { font-size: 10.5px !important; font-weight: 500 !important; color: var(--id-ink-4) !important; }
+.swl-live-chassis-wrap .swl-nav-item.active span { color: var(--id-blue) !important; font-weight: 700 !important; }
 .swl-live-chassis-wrap .swl-nav-item.active::after {
   content: '' !important;
   position: absolute !important;
-  top: -3px !important;
+  top: 0 !important;
   left: 50% !important;
-  width: 14px !important;
-  height: 11px !important;
-  margin-left: -7px !important;
-  background: var(--rg-cover) !important;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 70%, 0 100%) !important;
-  border-radius: 0 !important;
+  width: 26px !important;
+  height: 3px !important;
+  margin-left: -13px !important;
+  border-radius: 0 0 3px 3px !important;
+  background: var(--id-blue) !important;
 }
 
-/* ---------- Buttons: cloth-bound primary, paper secondary ---------- */
+/* ---------- Buttons ---------- */
 .swl-live-chassis-wrap .swl-btn-login,
 .swl-live-chassis-wrap .swl-btn-approve,
 .swl-live-chassis-wrap .swl-btn-email-action {
-  background: var(--rg-cover) !important;
+  background: var(--id-blue) !important;
   background-image: none !important;
-  color: var(--rg-cover-ink) !important;
-  border: 1px solid var(--rg-cover-deep) !important;
-  border-radius: 4px !important;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--id-blue-deep) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px -2px rgba(11, 77, 162, 0.5) !important;
   font-weight: 600 !important;
   letter-spacing: 0.01em !important;
   min-height: 46px !important;
 }
 .swl-live-chassis-wrap .swl-btn-login:active,
-.swl-live-chassis-wrap .swl-btn-approve:active { transform: translateY(1px) !important; box-shadow: none !important; background: var(--rg-cover-deep) !important; }
+.swl-live-chassis-wrap .swl-btn-email-action:active { transform: translateY(1px) !important; box-shadow: none !important; background: var(--id-blue-deep) !important; }
 .swl-live-chassis-wrap .swl-btn-login:disabled { opacity: 0.6 !important; }
-.swl-live-chassis-wrap .swl-btn-approve { background: var(--rg-present) !important; border-color: #164428 !important; }
+.swl-live-chassis-wrap .swl-btn-approve { background: var(--id-present) !important; border-color: #125E3D !important; box-shadow: none !important; }
 .swl-live-chassis-wrap .swl-btn-reject {
-  background: var(--rg-sheet) !important;
-  color: var(--rg-absent) !important;
-  border: 1px solid var(--rg-edge-strong) !important;
-  border-radius: 4px !important;
+  background: var(--id-card) !important;
+  color: var(--id-absent) !important;
+  border: 1px solid var(--id-absent-line) !important;
+  border-radius: 10px !important;
   box-shadow: none !important;
   font-weight: 600 !important;
 }
 .swl-live-chassis-wrap .swl-btn-google {
-  background: var(--rg-sheet) !important;
-  border: 1px solid var(--rg-edge-strong) !important;
-  border-radius: 4px !important;
+  background: var(--id-card) !important;
+  border: 1px solid var(--id-edge-strong) !important;
+  border-radius: 10px !important;
   box-shadow: none !important;
   font-weight: 500 !important;
-  color: var(--rg-ink) !important;
+  color: var(--id-ink) !important;
 }
 
-/* ---------- Form fields: a line to write on ---------- */
+/* ---------- Form fields ---------- */
 .swl-live-chassis-wrap .swl-input-box {
-  background: var(--rg-sheet) !important;
-  border: 1px solid var(--rg-edge) !important;
-  border-bottom: 2px solid #9DB0DC !important;
-  border-radius: 3px 3px 0 0 !important;
+  background: var(--id-card) !important;
+  border: 1px solid var(--id-edge-strong) !important;
+  border-radius: 10px !important;
   box-shadow: none !important;
 }
 .swl-live-chassis-wrap .swl-input-box:focus-within {
-  border-bottom-color: var(--rg-ballpoint) !important;
-  background: #FFFFFF !important;
-  box-shadow: none !important;
+  border-color: var(--id-blue) !important;
+  box-shadow: 0 0 0 3px rgba(11, 77, 162, 0.14) !important;
 }
-.swl-live-chassis-wrap .swl-input-field { font-size: 16px !important; color: var(--rg-ballpoint) !important; }
-.swl-live-chassis-wrap .swl-input-field::placeholder { color: var(--rg-ink-4) !important; }
+.swl-live-chassis-wrap .swl-input-field { font-size: 16px !important; color: var(--id-ink) !important; }
+.swl-live-chassis-wrap .swl-input-field::placeholder { color: var(--id-ink-4) !important; }
 .swl-live-chassis-wrap .swl-input-box select {
   box-shadow: none !important;
   background: transparent !important;
@@ -381,170 +573,166 @@
   padding: 0 !important;
   font-size: 0.92rem !important;
   font-weight: 500 !important;
-  color: var(--rg-ballpoint) !important;
+  color: var(--id-ink) !important;
 }
 .swl-live-chassis-wrap .swl-input-label,
 .swl-live-chassis-wrap .swl-form-label {
-  font-size: 0.66rem !important;
-  font-weight: 700 !important;
-  color: var(--rg-ink-3) !important;
-  letter-spacing: 0.09em !important;
-  text-transform: uppercase !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  color: var(--id-ink-2) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
 }
-.swl-live-chassis-wrap .swl-forgot-link { color: var(--rg-ballpoint) !important; font-weight: 500 !important; text-decoration: underline !important; text-underline-offset: 2px !important; }
+.swl-live-chassis-wrap .swl-forgot-link { color: var(--id-blue) !important; font-weight: 500 !important; text-decoration: none !important; }
 
-/* ---------- Rubber stamps ---------- */
+/* ---------- Status chips ---------- */
 .swl-live-chassis-wrap .swl-badge-pill,
 .swl-live-chassis-wrap .swl-gps-badge {
   display: inline-block !important;
-  background: transparent !important;
-  border: 1.5px solid currentColor !important;
-  border-radius: 3px !important;
+  border-radius: 6px !important;
   font-size: 0.62rem !important;
   font-weight: 700 !important;
-  letter-spacing: 0.09em !important;
+  letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
-  padding: 1px 6px !important;
+  padding: 2px 7px !important;
   box-shadow: none !important;
-  transform: rotate(-2deg) !important;
-  opacity: 0.92 !important;
+  transform: none !important;
+  background: var(--id-sunken) !important;
+  color: var(--id-ink-2) !important;
+  border: 1px solid var(--id-edge) !important;
 }
 .swl-live-chassis-wrap .swl-badge-pill.green,
-.swl-live-chassis-wrap .swl-gps-badge { color: var(--rg-present) !important; }
+.swl-live-chassis-wrap .swl-gps-badge { background: var(--id-present-wash) !important; color: var(--id-present) !important; border-color: var(--id-present-line) !important; }
 .swl-live-chassis-wrap .swl-badge-pill.yellow,
-.swl-live-chassis-wrap .swl-badge-pill.orange { color: var(--rg-late) !important; }
-.swl-live-chassis-wrap .swl-badge-pill.red { color: var(--rg-absent) !important; }
-.swl-live-chassis-wrap .swl-badge-pill.blue { color: var(--rg-leave) !important; }
+.swl-live-chassis-wrap .swl-badge-pill.orange { background: var(--id-late-wash) !important; color: var(--id-late) !important; border-color: var(--id-late-line) !important; }
+.swl-live-chassis-wrap .swl-badge-pill.red { background: var(--id-absent-wash) !important; color: var(--id-absent) !important; border-color: var(--id-absent-line) !important; }
+.swl-live-chassis-wrap .swl-badge-pill.blue { background: var(--id-leave-wash) !important; color: var(--id-leave) !important; border-color: var(--id-leave-line) !important; }
 
-/* ---------- Segmented tabs -> folder tabs ---------- */
+/* ---------- Segmented tabs ---------- */
 .swl-live-chassis-wrap .swl-tab-pill-row,
 .swl-live-chassis-wrap .swl-filter-chips {
-  background: transparent !important;
+  background: var(--id-edge) !important;
   border: none !important;
-  border-bottom: 1px solid var(--rg-edge-strong) !important;
-  border-radius: 0 !important;
-  padding: 0 4px !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
   box-shadow: none !important;
   gap: 2px !important;
 }
 .swl-live-chassis-wrap .swl-tab-pill {
-  border-radius: 4px 4px 0 0 !important;
-  background: var(--rg-sunken) !important;
-  color: var(--rg-ink-3) !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: var(--id-ink-3) !important;
   font-weight: 600 !important;
   box-shadow: none !important;
-  border: 1px solid transparent !important;
-  border-bottom: none !important;
-  margin-bottom: -1px !important;
+  border: none !important;
 }
 .swl-live-chassis-wrap .swl-tab-pill.active {
-  background: var(--rg-sheet) !important;
-  color: var(--rg-cover) !important;
-  border-color: var(--rg-edge-strong) !important;
-  box-shadow: inset 0 2px 0 var(--rg-cover) !important;
+  background: var(--id-card) !important;
+  color: var(--id-blue) !important;
+  box-shadow: 0 1px 3px rgba(20, 28, 40, 0.12) !important;
 }
 
-/* ---------- Calendar: stamped days ---------- */
+/* ---------- Calendar ---------- */
 .swl-live-chassis-wrap .swl-cal-day {
-  border-radius: 3px !important;
-  font-family: var(--rg-serif) !important;
+  border-radius: 7px !important;
   font-weight: 600 !important;
   box-shadow: none !important;
   border: 1px solid transparent !important;
   background: transparent !important;
-  color: var(--rg-ink-2) !important;
+  color: var(--id-ink-2) !important;
 }
-.swl-live-chassis-wrap .swl-cal-day.p { background: var(--rg-present-wash) !important; color: var(--rg-present) !important; border-color: rgba(35, 104, 61, 0.35) !important; }
-.swl-live-chassis-wrap .swl-cal-day.a { background: var(--rg-absent-wash) !important; color: var(--rg-absent) !important; border-color: rgba(168, 47, 34, 0.3) !important; }
-.swl-live-chassis-wrap .swl-cal-day.l { background: var(--rg-late-wash) !important; color: var(--rg-late) !important; border-color: rgba(91, 62, 158, 0.35) !important; }
+.swl-live-chassis-wrap .swl-cal-day.p { background: var(--id-present-wash) !important; color: var(--id-present) !important; border-color: var(--id-present-line) !important; }
+.swl-live-chassis-wrap .swl-cal-day.a { background: var(--id-absent-wash) !important; color: var(--id-absent) !important; border-color: var(--id-absent-line) !important; }
+.swl-live-chassis-wrap .swl-cal-day.l { background: var(--id-late-wash) !important; color: var(--id-late) !important; border-color: var(--id-late-line) !important; }
 .swl-live-chassis-wrap .swl-cal-day.h,
-.swl-live-chassis-wrap .swl-cal-day.lv { background: var(--rg-leave-wash) !important; color: var(--rg-leave) !important; border-color: rgba(35, 64, 154, 0.3) !important; }
-.swl-live-chassis-wrap .swl-cal-day.sun { color: var(--rg-absent) !important; opacity: 0.55 !important; }
-.swl-live-chassis-wrap .swl-cal-day.pre { color: var(--rg-ink-4) !important; border: 1px dashed var(--rg-edge-strong) !important; }
+.swl-live-chassis-wrap .swl-cal-day.lv { background: var(--id-leave-wash) !important; color: var(--id-leave) !important; border-color: var(--id-leave-line) !important; }
+.swl-live-chassis-wrap .swl-cal-day.sun { color: var(--id-ink-4) !important; background: var(--id-sunken) !important; }
+.swl-live-chassis-wrap .swl-cal-day.pre { color: var(--id-ink-4) !important; border: 1px dashed var(--id-edge-strong) !important; }
 .swl-live-chassis-wrap .swl-cal-day.empty { border: none !important; background: transparent !important; }
-.swl-live-chassis-wrap .swl-cal-weekdays { font-size: 0.64rem !important; font-weight: 700 !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; color: var(--rg-ink-3) !important; }
-.swl-live-chassis-wrap .swl-cal-legend { font-size: 0.72rem !important; color: var(--rg-ink-3) !important; font-weight: 400 !important; }
+.swl-live-chassis-wrap .swl-cal-weekdays { font-size: 0.64rem !important; font-weight: 600 !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; color: var(--id-ink-3) !important; }
+.swl-live-chassis-wrap .swl-cal-legend { font-size: 0.72rem !important; color: var(--id-ink-3) !important; font-weight: 400 !important; }
 .swl-live-chassis-wrap .swl-cal-legend span { display: inline-flex !important; align-items: center !important; gap: 5px !important; }
-.swl-live-chassis-wrap .swl-cal-key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid transparent; }
-.swl-live-chassis-wrap .swl-cal-key.p { background: var(--rg-present-wash); border-color: var(--rg-present); }
-.swl-live-chassis-wrap .swl-cal-key.a { background: var(--rg-absent-wash); border-color: var(--rg-absent); }
-.swl-live-chassis-wrap .swl-cal-key.l { background: var(--rg-late-wash); border-color: var(--rg-late); }
-.swl-live-chassis-wrap .swl-cal-key.h { background: var(--rg-leave-wash); border-color: var(--rg-leave); }
-.swl-live-chassis-wrap .swl-cal-key.sun { background: transparent; border-color: var(--rg-absent); opacity: 0.55; }
-.swl-live-chassis-wrap .swl-cal-key.pre { background: transparent; border: 1px dashed var(--rg-ink-4); }
-.swl-live-chassis-wrap .swl-month-header { font-family: var(--rg-serif) !important; font-weight: 600 !important; }
+.swl-live-chassis-wrap .swl-cal-key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; border: 1px solid transparent; }
+.swl-live-chassis-wrap .swl-cal-key.p { background: var(--id-present-wash); border-color: var(--id-present); }
+.swl-live-chassis-wrap .swl-cal-key.a { background: var(--id-absent-wash); border-color: var(--id-absent); }
+.swl-live-chassis-wrap .swl-cal-key.l { background: var(--id-late-wash); border-color: var(--id-late); }
+.swl-live-chassis-wrap .swl-cal-key.h { background: var(--id-leave-wash); border-color: var(--id-leave); }
+.swl-live-chassis-wrap .swl-cal-key.sun { background: var(--id-sunken); border-color: var(--id-edge-strong); }
+.swl-live-chassis-wrap .swl-cal-key.pre { background: transparent; border: 1px dashed var(--id-ink-4); }
+.swl-live-chassis-wrap .swl-month-header { font-weight: 700 !important; }
 
 /* ---------- Check-in ---------- */
-.swl-live-chassis-wrap .swl-camera-frame { box-shadow: 0 0 0 6px var(--rg-sheet), 0 0 0 7px var(--rg-edge-strong) !important; border-color: var(--rg-edge-strong) !important; }
-.swl-live-chassis-wrap .swl-camera-frame.face-detected { border-color: var(--rg-present) !important; }
-.swl-live-chassis-wrap .swl-camera-frame.photo-captured { border-color: var(--rg-ballpoint) !important; }
-.swl-live-chassis-wrap .swl-cam-shutter-btn { background: var(--rg-cover) !important; box-shadow: 0 0 0 3px var(--rg-sheet) !important; border: none !important; }
-.swl-live-chassis-wrap .swl-check-item { font-size: 0.84rem !important; font-weight: 400 !important; color: var(--rg-ink-2) !important; }
+.swl-live-chassis-wrap .swl-camera-frame { box-shadow: 0 0 0 6px var(--id-card), 0 0 0 7px var(--id-edge-strong) !important; border-color: var(--id-edge-strong) !important; }
+.swl-live-chassis-wrap .swl-camera-frame.face-detected { border-color: var(--id-present) !important; }
+.swl-live-chassis-wrap .swl-camera-frame.photo-captured { border-color: var(--id-blue) !important; }
+.swl-live-chassis-wrap .swl-cam-shutter-btn { background: var(--id-blue) !important; box-shadow: 0 0 0 3px var(--id-card), 0 0 0 5px var(--id-cyan-soft) !important; border: none !important; }
+.swl-live-chassis-wrap .swl-check-item { font-size: 0.84rem !important; font-weight: 400 !important; color: var(--id-ink-2) !important; }
 .swl-live-chassis-wrap .swl-loc-title { font-weight: 700 !important; }
-.swl-live-chassis-wrap .swl-loc-coords { font-family: var(--rg-serif) !important; font-size: 0.74rem !important; color: var(--rg-ink-3) !important; }
+.swl-live-chassis-wrap .swl-loc-coords { font-family: var(--id-mono) !important; font-size: 0.72rem !important; color: var(--id-ink-3) !important; }
 
-/* ---------- Lists read as register rows on blue rules ---------- */
-.swl-live-chassis-wrap .swl-emp-name { font-weight: 600 !important; color: var(--rg-ink) !important; }
-.swl-live-chassis-wrap .swl-emp-sub { color: var(--rg-ink-3) !important; font-weight: 400 !important; }
-.swl-live-chassis-wrap .swl-emp-bar-bg { background: var(--rg-sunken) !important; border-radius: 0 !important; height: 4px !important; }
-.swl-live-chassis-wrap .swl-emp-bar-fill { border-radius: 0 !important; background: var(--rg-ballpoint) !important; }
+/* ---------- Lists ---------- */
+.swl-live-chassis-wrap .swl-emp-name { font-weight: 600 !important; color: var(--id-ink) !important; }
+.swl-live-chassis-wrap .swl-emp-sub { color: var(--id-ink-3) !important; font-weight: 400 !important; }
+.swl-live-chassis-wrap .swl-emp-bar-bg { background: var(--id-edge) !important; border-radius: 999px !important; height: 5px !important; }
+.swl-live-chassis-wrap .swl-emp-bar-fill { border-radius: 999px !important; background: linear-gradient(90deg, var(--id-blue), var(--id-cyan)) !important; }
 .swl-live-chassis-wrap .swl-team-member-row,
-.swl-live-chassis-wrap .swl-today-row { border-bottom: 1px solid var(--rg-rule-solid) !important; }
+.swl-live-chassis-wrap .swl-today-row { border-bottom: 1px solid var(--id-edge) !important; }
 .swl-live-chassis-wrap .swl-menu-item {
   border-radius: 0 !important;
   box-shadow: none !important;
-  border-bottom: 1px solid var(--rg-rule-solid) !important;
-  background: var(--rg-sheet) !important;
+  border-bottom: 1px solid var(--id-edge) !important;
+  background: var(--id-card) !important;
 }
-.swl-live-chassis-wrap .swl-menu-item:active { transform: none !important; background: var(--rg-sunken) !important; }
-.swl-live-chassis-wrap .swl-menu-left { font-weight: 500 !important; color: var(--rg-ink) !important; }
-.swl-live-chassis-wrap .swl-menu-item.logout .swl-menu-left { color: var(--rg-absent) !important; }
+.swl-live-chassis-wrap .swl-menu-item:active { transform: none !important; background: var(--id-sunken) !important; }
+.swl-live-chassis-wrap .swl-menu-left { font-weight: 500 !important; color: var(--id-ink) !important; }
+.swl-live-chassis-wrap .swl-menu-item.logout .swl-menu-left { color: var(--id-absent) !important; }
 .swl-live-chassis-wrap .swl-profile-hero {
-  background: var(--rg-sheet) !important;
+  background: var(--id-card) !important;
   background-image: none !important;
-  border: 1px solid var(--rg-edge) !important;
-  border-radius: 3px !important;
-  box-shadow: 0 1px 0 var(--rg-edge) !important;
-  color: var(--rg-ink) !important;
+  border: 1px solid var(--id-edge) !important;
+  border-top: 4px solid var(--id-blue) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--id-shadow) !important;
+  color: var(--id-ink) !important;
 }
-.swl-live-chassis-wrap .swl-subview-title,
-.swl-live-chassis-wrap .swl-approval-top strong { font-family: var(--rg-serif) !important; }
 .swl-live-chassis-wrap .swl-balances-grid > div > div:first-child {
-  color: var(--rg-ink) !important;
-  font-family: var(--rg-serif) !important;
+  color: var(--id-ink) !important;
+  font-family: var(--id-mono) !important;
   font-weight: 600 !important;
-  font-size: 1.35rem !important;
+  font-size: 1.3rem !important;
 }
 .swl-live-chassis-wrap .swl-report-stat > div:last-child,
-.swl-live-chassis-wrap .swl-stat-col-num { font-family: var(--rg-serif) !important; font-weight: 600 !important; }
+.swl-live-chassis-wrap .swl-stat-col-num { font-weight: 700 !important; }
 .swl-live-chassis-wrap .swl-stat-col-label,
 .swl-live-chassis-wrap .swl-report-stat > div:first-child {
   font-size: 0.62rem !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
   letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
 }
 
-/* ---------- Login: the register's first page ---------- */
-.swl-login-viewport .swl-logo-badge { border-radius: 3px !important; box-shadow: none !important; border: 1px solid #E3D8C3 !important; background: #FFFDF6 !important; }
-.swl-login-viewport .swl-login-brand-name { font-family: 'Source Serif 4', Georgia, serif !important; font-weight: 700 !important; letter-spacing: -0.01em !important; color: #5E1F24 !important; }
-.swl-login-viewport .swl-login-title { font-family: 'Source Serif 4', Georgia, serif !important; }
-.swl-login-viewport .swl-divider { color: #9B9282 !important; font-size: 0.72rem !important; font-weight: 400 !important; }
-.swl-login-viewport .swl-login-trust-pill { background: transparent !important; border: none !important; box-shadow: none !important; color: #9B9282 !important; font-size: 0.68rem !important; font-weight: 400 !important; padding: 0 !important; }
-.swl-login-viewport .swl-login-footer { color: #9B9282 !important; font-weight: 400 !important; }
-.swl-login-viewport .swl-login-footer span { color: #6E6658 !important; font-weight: 600 !important; }
-.swl-login-viewport .swl-login-top-section { border-bottom: 3px double #D3C6AC !important; padding-bottom: 10px !important; }
+/* ---------- Login ---------- */
+.swl-login-viewport .swl-logo-badge { border-radius: 10px !important; box-shadow: none !important; border: 1px solid #E3E8EF !important; background: #FFFFFF !important; }
+.swl-login-viewport .swl-login-brand-name { font-weight: 700 !important; letter-spacing: -0.01em !important; color: #0B4DA2 !important; }
+.swl-login-viewport .swl-login-title { font-weight: 700 !important; }
+.swl-login-viewport .swl-divider { color: #8A97A8 !important; font-size: 0.72rem !important; font-weight: 400 !important; }
+.swl-login-viewport .swl-login-trust-pill { background: transparent !important; border: none !important; box-shadow: none !important; color: #8A97A8 !important; font-size: 0.68rem !important; font-weight: 400 !important; padding: 0 !important; }
+.swl-login-viewport .swl-login-footer { color: #8A97A8 !important; font-weight: 400 !important; }
+.swl-login-viewport .swl-login-footer span { color: #4A586B !important; font-weight: 600 !important; }
+.swl-login-viewport .swl-login-top-section { border-bottom: 1px solid #E3E8EF !important; padding-bottom: 10px !important; }
 
-/* ---------- Splash: the closed register ---------- */
-.swl-splash-screen {
-  background-color: #5E1F24 !important;
-  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.025) 0, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 5px) !important;
+/* ---------- Splash: the company band (same colour as the Android launch screen) ---------- */
+.swl-splash-screen,
+.swl-live-chassis-wrap.theme-emerald .swl-splash-screen,
+[data-theme="theme-emerald"] .swl-splash-screen {
+  background: #0B4DA2 !important;
+  background-image: radial-gradient(circle at 50% 38%, rgba(31, 182, 217, 0.28) 0%, transparent 58%) !important;
 }
-.swl-splash-logo-circle { box-shadow: none !important; border: 2px solid #C9A55A !important; border-radius: 4px !important; background: #FFFDF6 !important; }
-.swl-splash-title { font-family: 'Source Serif 4', Georgia, serif !important; font-weight: 700 !important; color: #FBF3E4 !important; letter-spacing: 0.02em !important; }
+.swl-splash-logo-circle { box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.35) !important; border: none !important; border-radius: 18px !important; background: #FFFFFF !important; }
+.swl-splash-title { font-weight: 700 !important; color: #FFFFFF !important; letter-spacing: 0.01em !important; }
 .swl-splash-tagline,
-.swl-splash-loading-text { color: #E4C98F !important; font-weight: 400 !important; letter-spacing: 0.06em !important; }
-.swl-splash-spinner { border-color: rgba(251, 243, 228, 0.2) !important; border-top-color: #C9A55A !important; }
+.swl-splash-loading-text { color: #BFE9F7 !important; font-weight: 400 !important; letter-spacing: 0.04em !important; }
+.swl-splash-spinner { border-color: rgba(255, 255, 255, 0.22) !important; border-top-color: #1FB6D9 !important; }
 
 /* ---------- Motion: brief ---------- */
 .swl-live-chassis-wrap *,
@@ -556,26 +744,26 @@
   .swl-live-chassis-wrap *::after { animation: none !important; transition: none !important; }
 }
 
-/* ---------- Admin dashboard header: the register cover ---------- */
+/* ---------- Admin dashboard header: the company band ---------- */
 .swl-live-chassis-wrap .swl-screen-top-nav.swl-cover-bar {
-  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 5px), var(--rg-cover) !important;
-  border-bottom: 3px solid var(--rg-gilt) !important;
+  background: var(--id-blue) !important;
+  border-bottom: 3px solid var(--id-cyan) !important;
   height: 58px !important;
 }
-.swl-live-chassis-wrap .swl-cover-bar span { color: var(--rg-cover-ink) !important; font-size: 1.08rem !important; }
+.swl-live-chassis-wrap .swl-cover-bar span { color: #FFFFFF !important; font-size: 1.05rem !important; }
 .swl-live-chassis-wrap .swl-cover-bar > div:first-child > div,
 .swl-live-chassis-wrap .swl-cover-bar button {
-  background: transparent !important;
-  border: 1px solid rgba(251, 243, 228, 0.4) !important;
-  border-radius: 4px !important;
-  color: var(--rg-cover-ink) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 10px !important;
+  color: #FFFFFF !important;
 }
 .swl-live-chassis-wrap .swl-cover-bar svg [stroke]:not([stroke="none"]),
-.swl-live-chassis-wrap .swl-cover-bar svg[stroke]:not([stroke="none"]) { stroke: var(--rg-cover-ink) !important; }
+.swl-live-chassis-wrap .swl-cover-bar svg[stroke]:not([stroke="none"]) { stroke: #FFFFFF !important; }
 .swl-live-chassis-wrap .swl-cover-bar > div:first-child svg [fill]:not([fill="none"]),
-.swl-live-chassis-wrap .swl-cover-bar > div:first-child svg[fill]:not([fill="none"]) { fill: var(--rg-cover-ink) !important; }
-.swl-live-chassis-wrap .swl-cover-bar img { background: var(--rg-sheet) !important; border-radius: 3px !important; }
-.swl-live-chassis-wrap .swl-cover-bar > div:nth-child(2) > div { border: 1px solid var(--rg-gilt) !important; border-radius: 3px !important; }
+.swl-live-chassis-wrap .swl-cover-bar > div:first-child svg[fill]:not([fill="none"]) { fill: #FFFFFF !important; }
+.swl-live-chassis-wrap .swl-cover-bar img { background: #FFFFFF !important; border-radius: 6px !important; }
+.swl-live-chassis-wrap .swl-cover-bar > div:nth-child(2) > div { border: 1.5px solid rgba(255, 255, 255, 0.7) !important; border-radius: 50% !important; }
 
 /* ---------- Data must never be cut off ---------- */
 /* Names wrap instead of truncating with "…" */
@@ -588,34 +776,21 @@
   line-height: 1.25 !important;
 }
 .swl-live-chassis-wrap .swl-emp-item { flex-wrap: wrap !important; row-gap: 6px !important; }
-/* Stamps inside list rows are tighter so names keep their room */
+/* Chips inside list rows are tighter so names keep their room */
 .swl-live-chassis-wrap .swl-emp-item .swl-badge-pill,
 .swl-live-chassis-wrap .swl-punch-feed-card .swl-badge-pill,
 .swl-live-chassis-wrap .swl-team-member-row .swl-badge-pill {
-  letter-spacing: 0.04em !important;
+  letter-spacing: 0.03em !important;
   font-size: 0.58rem !important;
-  padding: 1px 4px !important;
+  padding: 1px 5px !important;
   white-space: nowrap !important;
 }
-.swl-live-chassis-wrap .swl-action-btn-card span { text-align: left !important; }
-
-/* ---------- Admin screens get the same ruled page ---------- */
-.swl-live-chassis-wrap .no-scrollbar[style*="flex: 1"][style*="overflow-y: auto"] {
-  background-color: var(--rg-page) !important;
-  background-image:
-    linear-gradient(90deg, transparent 9px, var(--rg-margin) 9px, var(--rg-margin) 10px, transparent 10px, transparent 12px, var(--rg-margin) 12px, var(--rg-margin) 13px, transparent 13px),
-    repeating-linear-gradient(180deg, transparent 0, transparent 31px, var(--rg-rule) 31px, var(--rg-rule) 32px) !important;
-  background-attachment: local !important;
-}
-
-/* Plain chips (emails, names, IDs) are labels, not stamps: show text exactly as written */
+/* Plain chips (emails, names, IDs) are labels: show text exactly as written */
 .swl-live-chassis-wrap .swl-badge-pill:not(.green):not(.yellow):not(.orange):not(.red):not(.blue) {
   text-transform: none !important;
   letter-spacing: 0.01em !important;
-  transform: none !important;
   font-weight: 500 !important;
   font-size: 0.7rem !important;
-  border: 1px solid currentColor !important;
   overflow-wrap: anywhere !important;
   max-width: 100% !important;
 }
@@ -628,8 +803,8 @@
 .swl-live-chassis-wrap .swl-cal-day.empty:not(:empty) {
   visibility: visible !important;
   background: transparent !important;
-  color: var(--rg-absent) !important;
-  border: 1px dashed rgba(168, 47, 34, 0.45) !important;
+  color: var(--id-absent) !important;
+  border: 1px dashed rgba(179, 47, 47, 0.5) !important;
 }
 .swl-live-chassis-wrap .swl-cal-day.empty:empty { visibility: hidden !important; }
 .swl-live-chassis-wrap .swl-cal-legend::after {
@@ -637,5 +812,34 @@
   display: inline-flex;
   align-items: center;
   padding-left: 15px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect x='.5' y='.5' width='9' height='9' rx='2' fill='none' stroke='%23A82F22' stroke-dasharray='2 1.5'/%3E%3C/svg%3E") no-repeat left center / 10px 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect x='.5' y='.5' width='9' height='9' rx='2.5' fill='none' stroke='%23B32F2F' stroke-dasharray='2 1.5'/%3E%3C/svg%3E") no-repeat left center / 10px 10px;
+}
+
+/* ---------- Status-bar safe area (Android edge-to-edge) ----------
+   On WebView 140+ Capacitor draws the page under the status bar and expects the
+   page to leave room using env(safe-area-inset-top). The app shell had padding 0,
+   so the header slid under the clock on those phones. In a normal browser the
+   inset is 0, so nothing changes there. The strip uses the company blue. */
+@media (max-width: 820px), (hover: none) and (pointer: coarse) {
+  html body .swl-live-chassis-wrap {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-left: env(safe-area-inset-left, 0px) !important;
+    padding-right: env(safe-area-inset-right, 0px) !important;
+    background: #0B4DA2 !important;
+  }
+  html body .swl-live-chassis-wrap .swl-phone-chassis {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+}
+
+/* Approve / Reject sit in a row of compact buttons */
+.swl-live-chassis-wrap .swl-btn-approve,
+.swl-live-chassis-wrap .swl-btn-reject {
+  min-height: 38px !important;
+  height: auto !important;
+  padding: 8px 16px !important;
+  line-height: 1.2 !important;
 }

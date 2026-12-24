@@ -7,8 +7,9 @@ android {
         applicationId "com.softwindlabs.attendance"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // Every GitHub build gets a higher number, so phones treat it as an update
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
+        versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,7 +17,26 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // One fixed signing key for every APK, so a new APK installs over the old one
+    // (app data and the saved device ID stay). The key comes from GitHub secrets;
+    // without them the build falls back to the normal random debug key.
+    def swlKeystore = System.getenv("SWL_KEYSTORE_FILE")
+    signingConfigs {
+        if (swlKeystore && file(swlKeystore).exists()) {
+            swl {
+                storeFile file(swlKeystore)
+                storePassword System.getenv("SWL_KEYSTORE_PASSWORD")
+                keyAlias "swl"
+                keyPassword System.getenv("SWL_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (swlKeystore && file(swlKeystore).exists()) {
+                signingConfig signingConfigs.swl
+            }
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

@@ -101,6 +101,7 @@ const Icons = {
     </svg>
   ))
 }
+import { useCheckoutReminder } from '../services/checkoutReminder'
 import { todayDateKey, monthKey, formatTime, buildEmployeeSchedule, getMonthWorkingDays, getDateRangeWorkingDays, formatMonthLabel, getAvailableMonthKeys, getHoliday, getHolidaysInMonth, PORTAL_START_DATE } from '../utils/dateHelpers'
 import {
   subscribeLeaves,
@@ -270,10 +271,10 @@ function AppUpdateSyncButton({ label = 'Check for Updates & Reload App', style =
         disabled={status === 'checking' || status === 'updating'}
         style={{
           background: status === 'latest'
-            ? '#EDF5EF'
+            ? '#ECF7F1'
             : '#FFFFFF',
-          color: status === 'latest' ? '#23683D' : '#3A342B',
-          border: status === 'latest' ? '1px solid #BAD7C2' : '1px solid #D3C6AC',
+          color: status === 'latest' ? '#17744B' : '#334155',
+          border: status === 'latest' ? '1px solid #AFDDC4' : '1px solid #CBD3DE',
           borderRadius: 8,
           padding: '8px 16px',
           fontSize: '0.74rem',
@@ -318,14 +319,14 @@ function UserAvatar({
 
   // Elegant distinct gradients based on the character code
   const colorGradients = [
-    '#23409A', // Deep Blue (A, I, Q, Y)
-    '#23683D', // Emerald Green (B, J, R, Z)
-    '#23409A', // Purple (C, K, S)
-    '#5B3E9E', // Amber/Gold (D, L, T)
-    '#A82F22', // Rose (E, M, U)
-    '#23683D', // Teal/Cyan (F, N, V)
-    '#5B3E9E', // Orange (G, O, W)
-    '#23409A'  // Indigo (H, P, X)
+    '#0B4DA2', // Deep Blue (A, I, Q, Y)
+    '#17744B', // Emerald Green (B, J, R, Z)
+    '#0B4DA2', // Purple (C, K, S)
+    '#B0650C', // Amber/Gold (D, L, T)
+    '#B32F2F', // Rose (E, M, U)
+    '#17744B', // Teal/Cyan (F, N, V)
+    '#B0650C', // Orange (G, O, W)
+    '#0B4DA2'  // Indigo (H, P, X)
   ]
   const charCode = (letter.charCodeAt(0) || 0)
   const bg = colorGradients[charCode % colorGradients.length]
@@ -374,7 +375,7 @@ function UserAvatar({
         border: border,
         cursor: onClick ? 'pointer' : 'default',
         flexShrink: 0,
-        boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)',
+        boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)',
         letterSpacing: '-0.02em',
         ...style
       }}
@@ -393,7 +394,7 @@ function SelfieThumb({ url, onClick, title, size = 36 }) {
       alt={title || 'Selfie'}
       title={title || 'Click to view full photo'}
       className="swl-selfie-thumb"
-      style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', border: '2px solid #2F7D4B', cursor: 'pointer' }}
+      style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', border: '2px solid #21895A', cursor: 'pointer' }}
       onClick={(e) => {
         e.stopPropagation()
         onClick && onClick()
@@ -429,7 +430,7 @@ function SelfiePairThumbs({
               height: size,
               borderRadius: '50%',
               objectFit: 'cover',
-              border: '2px solid #2F7D4B',
+              border: '2px solid #21895A',
               cursor: 'pointer',
               display: 'block'
             }}
@@ -450,7 +451,7 @@ function SelfiePairThumbs({
               position: 'absolute',
               bottom: -2,
               right: -2,
-              background: '#2F7D4B',
+              background: '#21895A',
               color: '#FFFFFF',
               fontSize: '0.48rem',
               fontWeight: 600,
@@ -474,7 +475,7 @@ function SelfiePairThumbs({
               height: size,
               borderRadius: '50%',
               objectFit: 'cover',
-              border: '2px solid #6E4BAE',
+              border: '2px solid #CC7A12',
               cursor: 'pointer',
               display: 'block'
             }}
@@ -495,7 +496,7 @@ function SelfiePairThumbs({
               position: 'absolute',
               bottom: -2,
               right: -2,
-              background: '#6E4BAE',
+              background: '#CC7A12',
               color: '#FFFFFF',
               fontSize: '0.48rem',
               fontWeight: 600,
@@ -541,7 +542,7 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(30, 26, 20, 0.75)',
+        background: 'rgba(20, 28, 40, 0.75)',
         backdropFilter: 'blur(5px)',
         zIndex: 99990,
         display: 'flex',
@@ -561,12 +562,12 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
           maxHeight: '85vh',
           display: 'flex',
           flexDirection: 'column',
-          boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)',
+          boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)',
           marginTop: '36px'
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, borderBottom: '1px solid #E6DCC8', paddingBottom: 10 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, borderBottom: '1px solid #E3E8EF', paddingBottom: 10 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
             <img
               src="/softwind-logo.png"
@@ -578,15 +579,15 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
                 objectFit: 'contain',
                 background: '#FFFFFF',
                 padding: '2px',
-                border: '1px solid #E6DCC8',
-                boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)'
+                border: '1px solid #E3E8EF',
+                boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)'
               }}
             />
             <div>
-              <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 600, color: '#1E1A14' }}>
+              <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 600, color: '#141C28' }}>
                 Softwind Labs • Live Activity Feed
               </h4>
-              <p style={{ margin: 0, fontSize: '0.68rem', color: '#6E6658' }}>
+              <p style={{ margin: 0, fontSize: '0.68rem', color: '#647386' }}>
                 {notifications.length} live update{notifications.length === 1 ? '' : 's'} recorded today
               </p>
             </div>
@@ -596,13 +597,13 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
               <button
                 onClick={clearAllNotifications}
                 style={{
-                  background: '#F3EDDF',
+                  background: '#F1F4F8',
                   border: 'none',
                   borderRadius: 6,
                   padding: '4px 8px',
                   fontSize: '0.68rem',
                   fontWeight: 500,
-                  color: '#6E6658',
+                  color: '#647386',
                   cursor: 'pointer'
                 }}
               >
@@ -612,14 +613,14 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
             <button
               onClick={onClose}
               style={{
-                background: '#F3EDDF',
+                background: '#F1F4F8',
                 border: 'none',
                 width: 28,
                 height: 28,
                 borderRadius: '50%',
                 fontSize: '0.85rem',
                 cursor: 'pointer',
-                color: '#6E6658'
+                color: '#647386'
               }}
             >
               ✕
@@ -635,7 +636,7 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
               onClick={requestPushPermission}
               style={{
                 flex: 1,
-                background: '#23409A',
+                background: '#0B4DA2',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 10,
@@ -656,9 +657,9 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
 
         <div className="no-scrollbar" style={{ overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: 8, scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {notifications.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '36px 12px', color: '#9B9282' }}>
+            <div style={{ textAlign: 'center', padding: '36px 12px', color: '#8A97A8' }}>
               <div style={{ fontSize: '2rem', marginBottom: 6 }}><Glyph k="inbox" /></div>
-              <div style={{ fontSize: '0.82rem', fontWeight: 500, color: '#544D41' }}>No Arrival Alerts Yet</div>
+              <div style={{ fontSize: '0.82rem', fontWeight: 500, color: '#4A586B' }}>No Arrival Alerts Yet</div>
               <p style={{ margin: '4px 0 0', fontSize: '0.72rem' }}>
                 You will be notified in real-time as colleagues punch in or out!
               </p>
@@ -668,8 +669,8 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
               <div
                 key={n.id}
                 style={{
-                  background: n.read ? '#FFFFFF' : '#EDF5EF',
-                  border: `1px solid ${n.read ? '#E6DCC8' : '#BAD7C2'}`,
+                  background: n.read ? '#FFFFFF' : '#ECF7F1',
+                  border: `1px solid ${n.read ? '#E3E8EF' : '#AFDDC4'}`,
                   borderRadius: 12,
                   padding: '9px 11px',
                   display: 'flex',
@@ -699,8 +700,8 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
                         width: 36,
                         height: 36,
                         borderRadius: '50%',
-                        background: '#EEF2FA',
-                        color: '#23409A',
+                        background: '#EEF4FC',
+                        color: '#0B4DA2',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -712,18 +713,18 @@ function LiveArrivalsModal({ onClose, onViewSelfie }) {
                     </div>
                   )}
                   <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#1E1A14' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#141C28' }}>
                       {n.name}
                     </div>
-                    <div style={{ fontSize: '0.68rem', color: '#6E6658' }}>
+                    <div style={{ fontSize: '0.68rem', color: '#647386' }}>
                       {n.message || (n.type === 'out' ? `Check-out ${n.time}` : `Check-in ${n.time}`)}
                     </div>
                   </div>
                 </div>
                 <span
                   style={{
-                    background: n.type === 'out' ? '#E9E1F5' : '#DCEBE0',
-                    color: n.type === 'out' ? '#4A3282' : '#1C5532',
+                    background: n.type === 'out' ? '#FDEBCC' : '#D7EFE2',
+                    color: n.type === 'out' ? '#8F510B' : '#125E3D',
                     fontSize: '0.62rem',
                     fontWeight: 600,
                     padding: '2px 7px',
@@ -754,7 +755,7 @@ function LiveSelfieZoomModal({ selfie, onClose }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(30, 26, 20, 0.85)',
+        background: 'rgba(20, 28, 40, 0.85)',
         backdropFilter: 'blur(6px)',
         zIndex: 99999,
         display: 'flex',
@@ -771,17 +772,17 @@ function LiveSelfieZoomModal({ selfie, onClose }) {
           padding: 18,
           maxWidth: 380,
           width: '100%',
-          boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)',
+          boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)',
           textAlign: 'center'
         }}
         onClick={(e) => e.stopPropagation()}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <div style={{ textAlign: 'left' }}>
-            <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 600, color: '#1E1A14' }}>
+            <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 600, color: '#141C28' }}>
               {selfie.name || 'Punch Selfie Preview'}
             </h4>
-            <p style={{ margin: '2px 0 0 0', fontSize: '0.72rem', color: '#6E6658' }}>
+            <p style={{ margin: '2px 0 0 0', fontSize: '0.72rem', color: '#647386' }}>
               {selfie.date || ''} {selfie.time ? `• ${selfie.time}` : ''}
             </p>
           </div>
@@ -789,13 +790,13 @@ function LiveSelfieZoomModal({ selfie, onClose }) {
             onClick={onClose}
             style={{
               border: 'none',
-              background: '#F3EDDF',
+              background: '#F1F4F8',
               width: 28,
               height: 28,
               borderRadius: '50%',
               fontSize: '0.9rem',
               cursor: 'pointer',
-              color: '#6E6658'
+              color: '#647386'
             }}
           >
             ✕
@@ -810,7 +811,7 @@ function LiveSelfieZoomModal({ selfie, onClose }) {
             maxHeight: '340px',
             borderRadius: 12,
             objectFit: 'cover',
-            border: '1px solid #E6DCC8'
+            border: '1px solid #E3E8EF'
           }}
         />
 
@@ -819,8 +820,8 @@ function LiveSelfieZoomModal({ selfie, onClose }) {
             type="button"
             onClick={onClose}
             style={{
-              background: '#F3EDDF',
-              color: '#544D41',
+              background: '#F1F4F8',
+              color: '#4A586B',
               border: 'none',
               borderRadius: 10,
               padding: '10px',
@@ -947,6 +948,9 @@ export default function SWLLiveMasterApp() {
       if (unsubTiming) unsubTiming()
     }
   }, [])
+
+  // Voice reminder to check out before the shift ends (employees only)
+  useCheckoutReminder({ user, isAdmin, officeTiming })
 
   // Auto Punch-Out Background Resolver (5:30 PM cutoff):
   // Automatically punches out any employee who checked in but forgot to punch out (at 5:30 PM)
@@ -1502,7 +1506,7 @@ function LiveLoginScreen({ onSuccess }) {
           </div>
           <div>
             <span className="swl-login-brand-name" style={{ fontSize: '1.22rem', fontWeight: 600 }}>SWL Attend</span>
-            <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658', fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+            <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386', fontWeight: 500, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
               Attendance Portal
             </span>
           </div>
@@ -1510,10 +1514,10 @@ function LiveLoginScreen({ onSuccess }) {
 
         {/* Welcome Message Greeting (Seamlessly placed at top) */}
         <div style={{ textAlign: 'center', marginBottom: 12, width: '100%' }}>
-          <h2 className="swl-login-title" style={{ fontSize: '1.5rem', fontWeight: 600, color: '#1E1A14', marginBottom: 4, letterSpacing: '-0.02em' }}>
+          <h2 className="swl-login-title" style={{ fontSize: '1.5rem', fontWeight: 600, color: '#141C28', marginBottom: 4, letterSpacing: '-0.02em' }}>
             {profileRole === 'admin' ? 'Admin sign in' : 'Sign in'}
           </h2>
-          <p className="swl-login-sub" style={{ fontSize: '0.78rem', color: '#6E6658', lineHeight: 1.4, margin: 0 }}>
+          <p className="swl-login-sub" style={{ fontSize: '0.78rem', color: '#647386', lineHeight: 1.4, margin: 0 }}>
             {profileRole === 'admin'
               ? 'Manage employees, attendance and office settings.'
               : 'Choose your account type, then sign in to punch in.'}
@@ -1536,7 +1540,7 @@ function LiveLoginScreen({ onSuccess }) {
               }}
               style={{
                 background: '#FFFFFF',
-                border: profileRole === 'employee' ? '1.5px solid #1E1A14' : '1px solid #D3C6AC',
+                border: profileRole === 'employee' ? '1.5px solid #141C28' : '1px solid #CBD3DE',
                 borderRadius: 10,
                 padding: profileRole === 'employee' ? '9.5px 11.5px' : '10px 12px',
                 display: 'grid',
@@ -1559,7 +1563,7 @@ function LiveLoginScreen({ onSuccess }) {
                   width: 18,
                   height: 18,
                   borderRadius: '50%',
-                  background: '#23409A',
+                  background: '#0B4DA2',
                   color: '#FFFFFF',
                   fontSize: '0.62rem',
                   fontWeight: 600,
@@ -1575,7 +1579,7 @@ function LiveLoginScreen({ onSuccess }) {
                   width: 34,
                   height: 34,
                   borderRadius: 8,
-                  background: '#3A342B',
+                  background: '#334155',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1585,7 +1589,7 @@ function LiveLoginScreen({ onSuccess }) {
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <circle cx="12" cy="7" r="4.2" fill="#FFFFFF" />
                     <path d="M4 19.5C4 16 7.5 13.5 12 13.5C16.5 13.5 20 16 20 19.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
-                    <rect x="10.5" y="15" width="3" height="4.5" rx="1" fill="#9B9282" />
+                    <rect x="10.5" y="15" width="3" height="4.5" rx="1" fill="#8A97A8" />
                   </svg>
                 </div>
                 <span style={{
@@ -1593,7 +1597,7 @@ function LiveLoginScreen({ onSuccess }) {
                   position: 'absolute',
                   bottom: -2,
                   right: -2,
-                  background: '#2F7D4B',
+                  background: '#21895A',
                   color: '#FFFFFF',
                   fontSize: '0.52rem',
                   borderRadius: 999,
@@ -1603,13 +1607,13 @@ function LiveLoginScreen({ onSuccess }) {
                   STAFF
                 </span>
               </div>
-              <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#1E1A14', lineHeight: 1.2, alignSelf: 'end' }}>
+              <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#141C28', lineHeight: 1.2, alignSelf: 'end' }}>
                 Employee
               </div>
               <div style={{
                 fontSize: '0.7rem',
                 fontWeight: 400,
-                color: '#6E6658',
+                color: '#647386',
                 background: 'transparent',
                 padding: 0,
                 borderRadius: 0,
@@ -1630,7 +1634,7 @@ function LiveLoginScreen({ onSuccess }) {
               }}
               style={{
                 background: '#FFFFFF',
-                border: profileRole === 'admin' ? '1.5px solid #1E1A14' : '1px solid #D3C6AC',
+                border: profileRole === 'admin' ? '1.5px solid #141C28' : '1px solid #CBD3DE',
                 borderRadius: 10,
                 padding: profileRole === 'admin' ? '9.5px 11.5px' : '10px 12px',
                 display: 'grid',
@@ -1653,7 +1657,7 @@ function LiveLoginScreen({ onSuccess }) {
                   width: 18,
                   height: 18,
                   borderRadius: '50%',
-                  background: '#23409A',
+                  background: '#0B4DA2',
                   color: '#FFFFFF',
                   fontSize: '0.62rem',
                   fontWeight: 600,
@@ -1669,7 +1673,7 @@ function LiveLoginScreen({ onSuccess }) {
                   width: 34,
                   height: 34,
                   borderRadius: 8,
-                  background: '#3A342B',
+                  background: '#334155',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1687,7 +1691,7 @@ function LiveLoginScreen({ onSuccess }) {
                   position: 'absolute',
                   bottom: -2,
                   right: -2,
-                  background: '#6E4BAE',
+                  background: '#CC7A12',
                   color: '#FFFFFF',
                   fontSize: '0.52rem',
                   borderRadius: 999,
@@ -1697,13 +1701,13 @@ function LiveLoginScreen({ onSuccess }) {
                   ADMIN
                 </span>
               </div>
-              <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#1E1A14', lineHeight: 1.2, alignSelf: 'end' }}>
+              <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#141C28', lineHeight: 1.2, alignSelf: 'end' }}>
                 Administrator
               </div>
               <div style={{
                 fontSize: '0.7rem',
                 fontWeight: 400,
-                color: '#6E6658',
+                color: '#647386',
                 background: 'transparent',
                 padding: 0,
                 borderRadius: 0,
@@ -1722,7 +1726,7 @@ function LiveLoginScreen({ onSuccess }) {
           alignItems: 'center',
           gap: 6,
           background: 'transparent',
-          color: '#6E6658',
+          color: '#647386',
           border: 'none',
           padding: 0,
           borderRadius: 0,
@@ -1743,8 +1747,8 @@ function LiveLoginScreen({ onSuccess }) {
       <div className="swl-login-mid-section">
         {errorMsg && (
           <div style={{
-            background: '#F6DCD8',
-            color: '#8C261B',
+            background: '#FADCDC',
+            color: '#932626',
             fontSize: '0.74rem',
             padding: '8px 12px',
             borderRadius: '10px',
@@ -1758,7 +1762,7 @@ function LiveLoginScreen({ onSuccess }) {
 
         <form onSubmit={handleEmailLogin}>
           <div className="swl-form-group" style={{ marginBottom: 14 }}>
-            <label style={{ fontSize: '0.76rem', fontWeight: 500, color: '#3A342B', marginBottom: 6, display: 'block' }}>
+            <label style={{ fontSize: '0.76rem', fontWeight: 500, color: '#334155', marginBottom: 6, display: 'block' }}>
               {profileRole === 'admin' ? 'Admin Email Address' : 'Work Email Address'}
             </label>
             <div className="swl-input-box" style={{ padding: '12px 14px' }}>
@@ -1778,7 +1782,7 @@ function LiveLoginScreen({ onSuccess }) {
 
           <div className="swl-form-group" style={{ marginBottom: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-              <label style={{ fontSize: '0.76rem', fontWeight: 500, color: '#3A342B', margin: 0 }}>
+              <label style={{ fontSize: '0.76rem', fontWeight: 500, color: '#334155', margin: 0 }}>
                 Security Password
               </label>
               <a
@@ -1829,7 +1833,7 @@ function LiveLoginScreen({ onSuccess }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: showPassword ? '#1E1A14' : '#9B9282'
+                  color: showPassword ? '#141C28' : '#8A97A8'
                 }}
               >
                 {showPassword ? <Icons.EyeOff /> : <Icons.Eye />}
@@ -2021,117 +2025,80 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden' }}>
-      {/* Unified Professional Blue & White Native App Header Bar */}
-      <div
-        style={{
-          background: 'repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0, rgba(255, 255, 255, 0.03) 2px, transparent 2px, transparent 5px), #5E1F24',
-          borderBottom: '3px solid #C9A55A',
-          padding: '14px 16px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-          flexShrink: 0,
-          boxShadow: 'none',
-          borderBottomLeftRadius: 0,
-          borderBottomRightRadius: 0,
-          zIndex: 40
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 11, minWidth: 0, flex: 1 }}>
-          <div
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 8,
-              background: '#FFFFFF',
-              padding: 4,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-              border: '1.5px solid #C9A55A',
-              boxShadow: 'none'
-            }}
-          >
-            <img
-              src="/softwind-logo.png"
-              alt="Softwind Labs"
-              style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-            />
+      {/* Office ID card header: company lanyard band + employee identity card */}
+      <div className="swl-idc-header">
+        <div className="swl-idc-band">
+          <div className="swl-idc-brand">
+            <span className="swl-idc-logo">
+              <img src="/softwind-logo.png" alt="Softwind Labs" />
+            </span>
+            <span className="swl-idc-company">
+              Softwind Labs
+              <small>Employee ID</small>
+            </span>
           </div>
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <div style={{ fontSize: '0.66rem', fontWeight: 600, color: '#E4C98F', lineHeight: 1.25, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-              {greeting}
-            </div>
-            <div style={{ fontSize: '1.18rem', fontWeight: 600, color: '#FBF3E4', lineHeight: 1.2, whiteSpace: 'normal', overflow: 'visible', textOverflow: 'clip', overflowWrap: 'anywhere', fontFamily: "'Source Serif 4', Georgia, serif" }}>
-              {employeeName} </div>
-            <div style={{ fontSize: '0.7rem', fontWeight: 400, color: 'rgba(251, 243, 228, 0.78)', marginTop: 1, textTransform: 'capitalize' }}>
-              {employeeRole} • Softwind Labs
-            </div>
-          </div>
+            <button
+              type="button"
+              onClick={() => setShowNotifModal(true)}
+              title="Team Arrival Alerts & Activity"
+              className="swl-idc-bell"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+              {unreadCount > 0 && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: -3,
+                    right: -3,
+                    background: '#C93D3D',
+                    color: '#FFFFFF',
+                    fontSize: '0.60rem',
+                    fontWeight: 600,
+                    borderRadius: 999,
+                    minWidth: 17,
+                    height: 17,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '0 4px',
+                    border: '2px solid #FFFFFF',
+                    boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)'
+                  }}
+                >
+                  {unreadCount > 9 ? '9+' : unreadCount}
+                </span>
+              )}
+            </button>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-          <button
-            type="button"
-            onClick={() => setShowNotifModal(true)}
-            title="Team Arrival Alerts & Activity"
-            style={{
-              position: 'relative',
-              cursor: 'pointer',
-              width: 36,
-              height: 36,
-              borderRadius: 4,
-              background: 'transparent',
-              border: '1px solid rgba(251, 243, 228, 0.4)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#FBF3E4',
-              padding: 0,
-              boxShadow: 'none'
-            }}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FBF3E4" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-            </svg>
-            {unreadCount > 0 && (
-              <span
-                style={{
-                  position: 'absolute',
-                  top: -3,
-                  right: -3,
-                  background: '#BC3B2C',
-                  color: '#FFFFFF',
-                  fontSize: '0.60rem',
-                  fontWeight: 600,
-                  borderRadius: 999,
-                  minWidth: 17,
-                  height: 17,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '0 4px',
-                  border: '2px solid #FFFFFF',
-                  boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)'
-                }}
-              >
-                {unreadCount > 9 ? '9+' : unreadCount}
-              </span>
-            )}
-          </button>
-
-          <div onClick={() => onNavigate('emp_profile')} style={{ cursor: 'pointer' }} title="View Profile">
+        <div className="swl-idc-card">
+          <span className="swl-idc-clip" aria-hidden="true" />
+          <div className="swl-idc-photo" onClick={() => onNavigate('emp_profile')} title="View Profile">
             <UserAvatar
               name={employeeName}
               photoURL={profile?.photoURL || user?.photoURL}
-              size={36}
-              fontSize="0.9rem"
-              border="1.5px solid #C9A55A"
+              size={58}
+              fontSize="1.25rem"
+              border="2px solid #FFFFFF"
             />
           </div>
+          <div className="swl-idc-info">
+            <div className="swl-idc-greet">{greeting}</div>
+            <div className="swl-idc-name">{employeeName}</div>
+            <div className="swl-idc-role">{employeeRole} • Softwind Labs</div>
+            {(profile?.employeeId || profile?.empId || profile?.department) && (
+              <div className="swl-idc-meta">
+                {(profile?.employeeId || profile?.empId) && (
+                  <span className="swl-idc-id">ID {profile?.employeeId || profile?.empId}</span>
+                )}
+                {profile?.department && <span className="swl-idc-dept">{profile.department}</span>}
+              </div>
+            )}
+          </div>
+          <span className="swl-idc-barcode" aria-hidden="true" />
         </div>
       </div>
 
@@ -2142,15 +2109,15 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
           <div
             style={{
               margin: '0 16px 10px 16px',
-              background: '#EEF2FA',
-              border: '1.5px solid #C3CFEA',
+              background: '#EEF4FC',
+              border: '1.5px solid #B9D0F0',
               borderRadius: 12,
               padding: '10px 12px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 10,
-              boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)'
+              boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
@@ -2164,14 +2131,14 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                   objectFit: 'contain',
                   background: '#FFFFFF',
                   padding: '2px',
-                  border: '1px solid #C3CFEA'
+                  border: '1px solid #B9D0F0'
                 }}
               />
               <div>
-                <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#29241D' }}>
+                <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#1F2A3A' }}>
                   Enable Pop-up Alerts
                 </div>
-                <div style={{ fontSize: '0.62rem', color: '#6E6658' }}>
+                <div style={{ fontSize: '0.62rem', color: '#647386' }}>
                   Get real-time arrival alerts for Softwind Labs staff
                 </div>
               </div>
@@ -2180,7 +2147,7 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
               type="button"
               onClick={requestPushPermission}
               style={{
-                background: '#23409A',
+                background: '#0B4DA2',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 999,
@@ -2199,12 +2166,12 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
         {/* Hero Attendance Card */}
         <div className="swl-status-hero-card">
           <div className="swl-status-hero-top">
-            <span style={{ fontSize: '0.78rem', fontWeight: 500, color: '#544D41' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 500, color: '#4A586B' }}>
               Today, {formattedToday}
             </span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.76rem', color: '#6E6658', fontWeight: 600 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.76rem', color: '#647386', fontWeight: 600 }}>
               <span>{dayOfWeek}</span>
-              <span style={{ color: '#9B9282' }}></span>
+              <span style={{ color: '#8A97A8' }}></span>
             </div>
           </div>
 
@@ -2214,9 +2181,9 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                 <div
                   className="swl-green-check-circle"
                   style={{
-                    background: todayLate.isLate ? '#E9E1F5' : '#EDF5EF',
-                    color: todayLate.isLate ? '#5B3E9E' : '#2F7D4B',
-                    border: todayLate.isLate ? '1.5px solid #D4C5EB' : '1.5px solid #BAD7C2',
+                    background: todayLate.isLate ? '#FDEBCC' : '#ECF7F1',
+                    color: todayLate.isLate ? '#B0650C' : '#21895A',
+                    border: todayLate.isLate ? '1.5px solid #F9D499' : '1.5px solid #AFDDC4',
                     width: 30,
                     height: 30,
                     borderRadius: '50%',
@@ -2230,7 +2197,7 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                 >
                   {todayLate.isLate ? <Glyph k="timer" /> : '✓'}
                 </div>
-                <span className="swl-hero-status-text" style={{ fontSize: '1.02rem', fontWeight: 600, color: todayLate.isLate ? '#4A3282' : '#1E1A14', wordBreak: 'break-word' }}>
+                <span className="swl-hero-status-text" style={{ fontSize: '1.02rem', fontWeight: 600, color: todayLate.isLate ? '#8F510B' : '#141C28', wordBreak: 'break-word' }}>
                   {isCheckedOutToday
                     ? (todayLate.isLate ? `Shift Completed (Late${todayLate.lateText ? ' +' + todayLate.lateText : ''})` : 'Shift Completed')
                     : (todayLate.isLate ? `You are Present (Late${todayLate.lateText ? ' +' + todayLate.lateText : ''})` : 'You are Present')}
@@ -2241,9 +2208,9 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                 <div
                   className="swl-green-check-circle"
                   style={{
-                    background: '#E9E1F5',
-                    color: '#5B3E9E',
-                    border: '1.5px solid #D4C5EB',
+                    background: '#FDEBCC',
+                    color: '#B0650C',
+                    border: '1.5px solid #F9D499',
                     width: 30,
                     height: 30,
                     borderRadius: '50%',
@@ -2256,7 +2223,7 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                 >
                   <Glyph k="timer" />
                 </div>
-                <span className="swl-hero-status-text" style={{ fontSize: '1.02rem', fontWeight: 600, color: '#1E1A14', wordBreak: 'break-word' }}>
+                <span className="swl-hero-status-text" style={{ fontSize: '1.02rem', fontWeight: 600, color: '#141C28', wordBreak: 'break-word' }}>
                   Not Checked In Yet
                 </span>
               </>
@@ -2264,12 +2231,12 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
           </div>
 
           <div className="swl-hero-hours" style={{ display: 'flex', flexDirection: 'column', gap: 4, margin: '4px 0 0 0' }}>
-            <div style={{ fontSize: '0.80rem', color: '#3A342B', fontWeight: 600, wordBreak: 'break-word' }}>
+            <div style={{ fontSize: '0.80rem', color: '#334155', fontWeight: 600, wordBreak: 'break-word' }}>
               {isPresentToday
                 ? `Punch Time: In ${formatTime(todayRecord.checkInTime)}${isCheckedOutToday ? ` • Out ${formatTime(todayRecord?.checkOutTime || new Date(`${todayKey}T18:00:00`))}` : ' (Ongoing)'}`
                 : `Working Hours: ${formatTime24to12(officeTiming?.startTime || '09:00')} - ${formatTime24to12(officeTiming?.endTime || '18:00')}`}
             </div>
-            <div style={{ fontSize: '0.72rem', color: '#6E6658', fontWeight: 400, wordBreak: 'break-word', lineHeight: 1.4 }}>
+            <div style={{ fontSize: '0.72rem', color: '#647386', fontWeight: 400, wordBreak: 'break-word', lineHeight: 1.4 }}>
               Office Shift: {formatTime24to12(officeTiming?.startTime || '09:00')} – {formatTime24to12(officeTiming?.endTime || '18:00')} • Late after {officeCutoffStr}
             </div>
           </div>
@@ -2281,10 +2248,10 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              borderTop: '1px solid #F3EDDF',
+              borderTop: '1px solid #F1F4F8',
               paddingTop: 8
             }}>
-              <span style={{ fontSize: '0.70rem', color: '#6E6658', fontWeight: 500 }}>
+              <span style={{ fontSize: '0.70rem', color: '#647386', fontWeight: 500 }}>
                 Verified Punch Selfies:
               </span>
               <SelfiePairThumbs
@@ -2366,13 +2333,13 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                 <path
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   fill="none"
-                  stroke="#E6DCC8"
+                  stroke="#E3E8EF"
                   strokeWidth="3.8"
                 />
                 <path
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   fill="none"
-                  stroke="#2F7D4B"
+                  stroke="#21895A"
                   strokeWidth="3.8"
                   strokeDasharray={`${Math.min(100, Math.max(0, attendanceRate))}, 100`}
                 />
@@ -2396,11 +2363,11 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
 
         {/* 👥 Team Attendance Arrivals Today */}
         <div style={{ margin: '14px 16px 6px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#1E1A14' }}>
+          <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#141C28' }}>
             Team Attendance ({teamToday.length})
           </div>
           <span
-            style={{ fontSize: '0.68rem', color: '#23409A', fontWeight: 600, cursor: 'pointer' }}
+            style={{ fontSize: '0.68rem', color: '#0B4DA2', fontWeight: 600, cursor: 'pointer' }}
             onClick={() => onNavigate('emp_history')}
             title="View Full Team Attendance History"
           >
@@ -2410,7 +2377,7 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
 
         <div style={{ margin: '0 16px', display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 16 }}>
           {teamToday.length === 0 ? (
-            <div style={{ background: '#FFFFFF', border: '1px dashed #D3C6AC', borderRadius: 12, padding: '14px', textAlign: 'center', fontSize: '0.72rem', color: '#9B9282' }}>
+            <div style={{ background: '#FFFFFF', border: '1px dashed #CBD3DE', borderRadius: 12, padding: '14px', textAlign: 'center', fontSize: '0.72rem', color: '#8A97A8' }}>
               No colleagues have punched in yet today.
             </div>
           ) : (
@@ -2443,10 +2410,10 @@ function LiveHomeScreen({ onNavigate, officeConfig, officeTiming, onViewSelfie }
                       />
                     )}
                     <div>
-                      <p style={{ margin: '0 0 2px 0', fontSize: '0.78rem', fontWeight: 600, color: '#1E1A14' }}>
+                      <p style={{ margin: '0 0 2px 0', fontSize: '0.78rem', fontWeight: 600, color: '#141C28' }}>
                         {member.name || 'Teammate'}
                       </p>
-                      <p style={{ margin: 0, fontSize: '0.66rem', color: '#6E6658' }}>
+                      <p style={{ margin: 0, fontSize: '0.66rem', color: '#647386' }}>
                         In: {member.checkInTime ? formatTime(member.checkInTime) : '--'}
                         {member.checkOutTime ? ` • Out: ${formatTime(member.checkOutTime)}` : ''}
                       </p>
@@ -3083,44 +3050,44 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
         {/* STATE 1: SHIFT FULLY COMPLETED TODAY */}
         {isShiftDone && (
           <div style={{ padding: '24px 16px', textAlign: 'center' }}>
-            <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#EDF5EF', color: '#2F7D4B', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 12px' }}>
+            <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#ECF7F1', color: '#21895A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '2rem', margin: '0 auto 12px' }}>
               ✓
             </div>
-            <h3 style={{ margin: '0 0 6px 0', fontSize: '1.1rem', fontWeight: 600, color: '#1E1A14' }}>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '1.1rem', fontWeight: 600, color: '#141C28' }}>
               Shift Completed Today
             </h3>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.75rem', color: '#6E6658' }}>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.75rem', color: '#647386' }}>
               Both Check-In and Check-Out have been recorded for {todayKey}.
             </p>
 
-            <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '16px', display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 }}>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '16px', display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-around', alignItems: 'center' }}>
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '0.65rem', color: '#6E6658', fontWeight: 500 }}>CHECK IN</div>
-                  <div style={{ fontSize: '0.9rem', color: '#1E1A14', fontWeight: 600, marginTop: 2 }}>
+                  <div style={{ fontSize: '0.65rem', color: '#647386', fontWeight: 500 }}>CHECK IN</div>
+                  <div style={{ fontSize: '0.9rem', color: '#141C28', fontWeight: 600, marginTop: 2 }}>
                     {formatTime(todayDoc.checkInTime)}
                   </div>
                   {(todayDoc.checkInSelfieUrl || todayDoc.checkInPhotoUrl) && (
                     <img
                       src={todayDoc.checkInSelfieUrl || todayDoc.checkInPhotoUrl}
                       alt="In Selfie"
-                      style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #2F7D4B', marginTop: 6 }}
+                      style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #21895A', marginTop: 6 }}
                     />
                   )}
                 </div>
 
-                <div style={{ width: 1, height: 40, background: '#E6DCC8' }} />
+                <div style={{ width: 1, height: 40, background: '#E3E8EF' }} />
 
                 <div style={{ textAlign: 'center' }}>
-                  <div style={{ fontSize: '0.65rem', color: '#6E6658', fontWeight: 500 }}>CHECK OUT</div>
-                  <div style={{ fontSize: '0.9rem', color: '#1E1A14', fontWeight: 600, marginTop: 2 }}>
+                  <div style={{ fontSize: '0.65rem', color: '#647386', fontWeight: 500 }}>CHECK OUT</div>
+                  <div style={{ fontSize: '0.9rem', color: '#141C28', fontWeight: 600, marginTop: 2 }}>
                     {formatTime(todayDoc.checkOutTime)}
                   </div>
                   {(todayDoc.checkOutSelfieUrl || todayDoc.checkOutPhotoUrl) && (
                     <img
                       src={todayDoc.checkOutSelfieUrl || todayDoc.checkOutPhotoUrl}
                       alt="Out Selfie"
-                      style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #6E4BAE', marginTop: 6 }}
+                      style={{ width: 48, height: 48, borderRadius: '50%', objectFit: 'cover', border: '2px solid #CC7A12', marginTop: 6 }}
                     />
                   )}
                 </div>
@@ -3133,7 +3100,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
               style={{
                 width: '100%',
                 padding: '12px',
-                background: '#23409A',
+                background: '#0B4DA2',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 12,
@@ -3151,18 +3118,18 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
         {isShiftActive && !checkoutMode && (
           <div style={{ padding: '16px' }}>
             <div style={{
-              background: '#EDF5EF',
-              border: '1.5px solid #8DBB9B',
+              background: '#ECF7F1',
+              border: '1.5px solid #7CC5A0',
               borderRadius: 12,
               padding: '20px 16px',
               textAlign: 'center',
-              boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)'
+              boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)'
             }}>
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 6,
-                background: '#23683D',
+                background: '#17744B',
                 color: '#FFFFFF',
                 padding: '4px 12px',
                 borderRadius: 999,
@@ -3184,8 +3151,8 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                       height: 84,
                       borderRadius: '50%',
                       objectFit: 'cover',
-                      border: '3px solid #23683D',
-                      boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)'
+                      border: '3px solid #17744B',
+                      boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)'
                     }}
                   />
                 ) : (
@@ -3194,7 +3161,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                     height: 84,
                     borderRadius: '50%',
                     background: '#FFFFFF',
-                    border: '3px solid #23683D',
+                    border: '3px solid #17744B',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -3207,7 +3174,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                   position: 'absolute',
                   bottom: 2,
                   right: 2,
-                  background: '#23683D',
+                  background: '#17744B',
                   color: '#FFFFFF',
                   borderRadius: '50%',
                   width: 22,
@@ -3222,18 +3189,18 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                 </span>
               </div>
 
-              <h3 style={{ margin: '0 0 4px 0', fontSize: '1.05rem', fontWeight: 600, color: '#11351F' }}>
+              <h3 style={{ margin: '0 0 4px 0', fontSize: '1.05rem', fontWeight: 600, color: '#0A3924' }}>
                 You are Clocked In
               </h3>
-              <div style={{ fontSize: '0.82rem', color: '#164428', fontWeight: 500 }}>
+              <div style={{ fontSize: '0.82rem', color: '#0E4A30', fontWeight: 500 }}>
                 In at {formatTime(todayDoc.checkInTime)}
                 <span style={{
                   marginLeft: 6,
                   fontSize: '0.66rem',
                   padding: '2px 8px',
                   borderRadius: 999,
-                  background: todayDoc.isLate ? '#E9E1F5' : '#DCEBE0',
-                  color: todayDoc.isLate ? '#3B2867' : '#164428',
+                  background: todayDoc.isLate ? '#FDEBCC' : '#D7EFE2',
+                  color: todayDoc.isLate ? '#713F0B' : '#0E4A30',
                   fontWeight: 600
                 }}>
                   {todayDoc.isLate ? `Late (+${todayDoc.lateMinutes}m)` : 'On Time'}
@@ -3247,7 +3214,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                 borderRadius: 12,
                 padding: '10px 12px',
                 fontSize: '0.74rem',
-                color: '#3A342B',
+                color: '#334155',
                 lineHeight: 1.45
               }}>
                 <Glyph k="shield" /> <strong>Attendance Safely Logged:</strong> Your morning check-in and selfie are verified in the cloud. You do NOT need to take any more photos until you leave for the day.
@@ -3262,9 +3229,9 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                 style={{
                   width: '100%',
                   padding: '12px',
-                  background: '#EEF2FA',
-                  color: '#23409A',
-                  border: '1.5px solid #C3CFEA',
+                  background: '#EEF4FC',
+                  color: '#0B4DA2',
+                  border: '1.5px solid #B9D0F0',
                   borderRadius: 12,
                   fontWeight: 500,
                   fontSize: '0.82rem',
@@ -3285,9 +3252,9 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                 style={{
                   width: '100%',
                   padding: '12px',
-                  background: '#F4F0FA',
-                  color: '#4A3282',
-                  border: '1.5px solid #B7A0DC',
+                  background: '#FFF6E8',
+                  color: '#8F510B',
+                  border: '1.5px solid #F2B65C',
                   borderRadius: 12,
                   fontWeight: 600,
                   fontSize: '0.84rem',
@@ -3318,13 +3285,13 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                   margin: '0 auto',
                   position: 'relative',
                   overflow: 'hidden',
-                  background: '#1E1A14',
+                  background: '#141C28',
                   border: photoUrl
-                    ? '4px solid #23409A'
-                    : (faceDetected ? '4px solid #2F7D4B' : '4px solid #9B9282'),
+                    ? '4px solid #0B4DA2'
+                    : (faceDetected ? '4px solid #21895A' : '4px solid #8A97A8'),
                   boxShadow: photoUrl
-                    ? '0 0 20px rgba(35, 64, 154, 0.4)'
-                    : (faceDetected ? '0 0 28px rgba(47, 125, 75, 0.55)' : '0 4px 15px rgba(0,0,0,0.2)'),
+                    ? '0 0 20px rgba(11, 77, 162, 0.4)'
+                    : (faceDetected ? '0 0 28px rgba(33, 137, 90, 0.55)' : '0 4px 15px rgba(0,0,0,0.2)'),
                   transition: 'border-color 0.3s ease, box-shadow 0.3s ease'
                 }}
               >
@@ -3362,7 +3329,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                       position: 'absolute',
                       inset: 16,
                       borderRadius: '50%',
-                      border: faceDetected ? '2px dashed rgba(47, 125, 75, 0.7)' : '2px dashed rgba(255, 255, 255, 0.4)',
+                      border: faceDetected ? '2px dashed rgba(33, 137, 90, 0.7)' : '2px dashed rgba(255, 255, 255, 0.4)',
                       pointerEvents: 'none',
                       transition: 'border-color 0.3s ease'
                     }}
@@ -3379,7 +3346,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                       flexDirection: 'column',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      background: 'rgba(30, 26, 20, 0.45)',
+                      background: 'rgba(20, 28, 40, 0.45)',
                       backdropFilter: 'blur(2px)',
                       borderRadius: '50%',
                       zIndex: 15,
@@ -3391,8 +3358,8 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                       style={{
                         fontSize: '0.68rem',
                         fontWeight: 600,
-                        color: '#EDF5EF',
-                        background: 'rgba(47, 125, 75, 0.95)',
+                        color: '#ECF7F1',
+                        background: 'rgba(33, 137, 90, 0.95)',
                         padding: '2px 8px',
                         borderRadius: 999,
                         marginTop: 2
@@ -3417,13 +3384,13 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                     width: 36,
                     height: 36,
                     borderRadius: '50%',
-                    background: photoUrl ? '#6E4BAE' : (isShiftActive ? '#6E4BAE' : '#23409A'),
+                    background: photoUrl ? '#CC7A12' : (isShiftActive ? '#CC7A12' : '#0B4DA2'),
                     color: '#FFFFFF',
                     border: '2px solid #FFFFFF',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)',
+                    boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)',
                     cursor: 'pointer',
                     zIndex: 20
                   }}
@@ -3435,15 +3402,15 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
               {/* Face Status Pill */}
               <div style={{ marginTop: 6, marginBottom: 6 }}>
                 {photoUrl ? (
-                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#2F7D4B', background: '#EDF5EF', border: '1px solid #BAD7C2', padding: '3px 12px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#21895A', background: '#ECF7F1', border: '1px solid #AFDDC4', padding: '3px 12px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                     ✓ Face Verified &amp; Captured
                   </span>
                 ) : faceDetected ? (
-                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#1C5532', background: '#DCEBE0', border: '1px solid #8DBB9B', padding: '3px 12px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#125E3D', background: '#D7EFE2', border: '1px solid #7CC5A0', padding: '3px 12px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                     Face Detected • {countdown !== null && countdown > 0 ? `Auto Capturing in ${countdown}s` : 'Ready'}
                   </span>
                 ) : (
-                  <span style={{ fontSize: '0.72rem', fontWeight: 500, color: '#6E6658', background: '#F3EDDF', padding: '3px 12px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 500, color: '#647386', background: '#F1F4F8', padding: '3px 12px', borderRadius: 999, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                     Align face in circle…
                   </span>
                 )}
@@ -3473,9 +3440,9 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                     disabled={gpsLoading}
                     title="Retry Location Fetch"
                     style={{
-                      border: '1px solid #D3C6AC',
+                      border: '1px solid #CBD3DE',
                       background: '#FFFFFF',
-                      color: '#23409A',
+                      color: '#0B4DA2',
                       fontSize: '0.72rem',
                       fontWeight: 500,
                       padding: '4px 8px',
@@ -3489,8 +3456,8 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                 <div
                   className="swl-gps-badge"
                   style={{
-                    background: geofence?.isAllowed ? '#EDF5EF' : '#F6DCD8',
-                    color: geofence?.isAllowed ? '#2F7D4B' : '#BC3B2C',
+                    background: geofence?.isAllowed ? '#ECF7F1' : '#FADCDC',
+                    color: geofence?.isAllowed ? '#21895A' : '#C93D3D',
                     fontWeight: 600
                   }}
                 >
@@ -3502,14 +3469,14 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
             {/* Checklist */}
             <div className="swl-checklist">
               <div className="swl-check-item">
-                <div className="swl-check-icon" style={{ background: photoUrl ? '#2F7D4B' : '#9B9282' }}>
+                <div className="swl-check-icon" style={{ background: photoUrl ? '#21895A' : '#8A97A8' }}>
                   {photoUrl ? '✓' : '…'}
                 </div>
                 <span>Selfie captured {photoUrl ? '(Verified)' : '(Pending)'}</span>
               </div>
               <div className="swl-check-item" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <div className="swl-check-icon" style={{ background: gpsLocked ? '#2F7D4B' : (gpsLoading ? '#3D5AAE' : '#9B9282') }}>
+                  <div className="swl-check-icon" style={{ background: gpsLocked ? '#21895A' : (gpsLoading ? '#1F63BB' : '#8A97A8') }}>
                     {gpsLocked ? '✓' : (gpsLoading ? '⟳' : '…')}
                   </div>
                   <span>{gpsLocked ? 'GPS location locked' : (gpsLoading ? 'Fetching GPS coordinates…' : 'GPS location pending')}</span>
@@ -3521,8 +3488,8 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                     disabled={gpsLoading}
                     style={{
                       border: 'none',
-                      background: '#EEF2FA',
-                      color: '#23409A',
+                      background: '#EEF4FC',
+                      color: '#0B4DA2',
                       fontSize: '0.72rem',
                       fontWeight: 500,
                       padding: '3px 8px',
@@ -3537,7 +3504,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
               <div className="swl-check-item">
                 <div
                   className="swl-check-icon"
-                  style={{ background: geofence?.isAllowed ? '#2F7D4B' : '#BC3B2C' }}
+                  style={{ background: geofence?.isAllowed ? '#21895A' : '#C93D3D' }}
                 >
                   {geofence?.isAllowed ? '✓' : '✕'}
                 </div>
@@ -3552,19 +3519,19 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
             {/* Outside Geofence Warning Box */}
             {isOutsideGeofence && (
               <div style={{
-                background: '#FBEEEC',
-                border: '1.5px solid #DF8E82',
+                background: '#FDEFEF',
+                border: '1.5px solid #E98A8A',
                 borderRadius: 10,
                 padding: '10px 12px',
                 margin: '10px 16px 0',
                 display: 'flex',
                 alignItems: 'center',
                 gap: 10,
-                color: '#711F16'
+                color: '#761F1F'
               }}>
                 <span style={{ fontSize: '1.2rem', lineHeight: 1 }}><Glyph k="block" /></span>
                 <div style={{ fontSize: '0.72rem', lineHeight: 1.4 }}>
-                  <strong style={{ display: 'block', fontSize: '0.76rem', color: '#5A1912' }}>Punch Blocked (Outside Office Premise)</strong>
+                  <strong style={{ display: 'block', fontSize: '0.76rem', color: '#5C1919' }}>Punch Blocked (Outside Office Premise)</strong>
                   You are currently <strong>{geofence?.distanceMeters ?? 0}m</strong> away from the office. Attendance punch is strictly permitted within the <strong>{geofence?.allowedRadius ?? 100}m</strong> office premise radius.
                 </div>
               </div>
@@ -3573,27 +3540,27 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
             {/* GPS Error Warning Box with iOS Help & Tap-to-Retry */}
             {!gpsLocked && gpsError && (
               <div style={{
-                background: '#F4F0FA',
-                border: '1.5px solid #B7A0DC',
+                background: '#FFF6E8',
+                border: '1.5px solid #F2B65C',
                 borderRadius: 10,
                 padding: '12px 14px',
                 margin: '10px 16px 0',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 8,
-                color: '#3B2867'
+                color: '#713F0B'
               }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
                   <span style={{ fontSize: '1.3rem', lineHeight: 1 }}><Glyph k="pin" /></span>
                   <div style={{ fontSize: '0.74rem', lineHeight: 1.45, flex: 1 }}>
-                    <strong style={{ display: 'block', fontSize: '0.78rem', color: '#2E1F50', marginBottom: 2 }}>
+                    <strong style={{ display: 'block', fontSize: '0.78rem', color: '#58310A', marginBottom: 2 }}>
                       Location Permission / GPS Required
                     </strong>
                     {gpsError}
                   </div>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 6, borderTop: '1px solid #D4C5EB' }}>
-                  <span style={{ fontSize: '0.70rem', color: '#4A3282' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingTop: 6, borderTop: '1px solid #F9D499' }}>
+                  <span style={{ fontSize: '0.70rem', color: '#8F510B' }}>
                     iPhone: Settings &gt; Safari/Chrome &gt; Location &gt; Turn ON <b>Precise Location</b>
                   </span>
                   <button
@@ -3602,7 +3569,7 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                     disabled={gpsLoading}
                     style={{
                       border: 'none',
-                      background: '#5B3E9E',
+                      background: '#B0650C',
                       color: '#FFFFFF',
                       fontSize: '0.75rem',
                       fontWeight: 500,
@@ -3625,8 +3592,8 @@ function LiveCheckInScreen({ onNavigate, officeConfig, officeTiming, punchMode =
                 className="swl-btn-login"
                 style={{
                   background: isOutsideGeofence
-                    ? '#BC3B2C'
-                    : (successMsg ? '#2F7D4B' : (isShiftActive ? '#6E4BAE' : '#23409A')),
+                    ? '#C93D3D'
+                    : (successMsg ? '#21895A' : (isShiftActive ? '#CC7A12' : '#0B4DA2')),
                   cursor: (submitting || Boolean(successMsg) || isOutsideGeofence || !gpsLocked)
                     ? (!gpsLocked && gpsError ? 'pointer' : 'not-allowed')
                     : 'pointer',
@@ -3971,15 +3938,15 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
 
             {/* Official Festivals & Holidays Banner */}
             {monthHolidays.length > 0 && (
-              <div style={{ margin: '0 12px 10px 12px', background: '#EEF2FA', border: '1px solid #C3CFEA', borderRadius: 12, padding: '10px 14px' }}>
-                <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#1C347F', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+              <div style={{ margin: '0 12px 10px 12px', background: '#EEF4FC', border: '1px solid #B9D0F0', borderRadius: 12, padding: '10px 14px' }}>
+                <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#093F86', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
                   <span><Glyph k="calendar" /></span> Official Company Festivals & Holidays:
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                   {monthHolidays.map((h, i) => (
-                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#12214F' }}>
+                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.72rem', color: '#062855' }}>
                       <span>{h.icon || ''} <strong>{h.name}</strong></span>
-                      <span style={{ fontSize: '0.66rem', fontWeight: 500, background: '#DFE6F4', color: '#1C347F', padding: '2px 8px', borderRadius: 999 }}>
+                      <span style={{ fontSize: '0.66rem', fontWeight: 500, background: '#DCE8F8', color: '#093F86', padding: '2px 8px', borderRadius: 999 }}>
                         {new Date(h.date + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', weekday: 'short' })} • Holiday Off
                       </span>
                     </div>
@@ -4026,7 +3993,7 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
                       outTime={todayRecord?.checkOutTime ? formatTime(todayRecord.checkOutTime) : ''}
                       size={36}
                     />
-                    <span style={{ fontSize: '0.55rem', color: '#6E6658', fontWeight: 500 }}>Selfies</span>
+                    <span style={{ fontSize: '0.55rem', color: '#647386', fontWeight: 500 }}>Selfies</span>
                   </div>
                 )}
               </div>
@@ -4047,19 +4014,19 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
                 <div className="swl-stat-col-label">Absent</div>
               </div>
               <div>
-                <div className="swl-stat-col-num" style={{ color: '#3D5AAE' }}>{holidayCount}</div>
+                <div className="swl-stat-col-num" style={{ color: '#1F63BB' }}>{holidayCount}</div>
                 <div className="swl-stat-col-label">Holidays</div>
               </div>
             </div>
 
             {/* Monthly Punch Log List with In & Out Selfies */}
-            <div style={{ margin: '14px 16px 6px 16px', fontSize: '0.8rem', fontWeight: 600, color: '#1E1A14' }}>
+            <div style={{ margin: '14px 16px 6px 16px', fontSize: '0.8rem', fontWeight: 600, color: '#141C28' }}>
               My Monthly Punches ({attendanceRecords.length})
             </div>
 
             <div style={{ margin: '0 16px', display: 'flex', flexDirection: 'column', gap: 6, paddingBottom: 16 }}>
               {attendanceRecords.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '16px', color: '#9B9282', fontSize: '0.74rem' }}>
+                <div style={{ textAlign: 'center', padding: '16px', color: '#8A97A8', fontSize: '0.74rem' }}>
                   No punch logs recorded for this month.
                 </div>
               ) : (
@@ -4083,8 +4050,8 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
                           size={32}
                         />
                         <div>
-                          <div style={{ fontSize: '0.74rem', fontWeight: 500, color: '#1E1A14' }}>{r.date}</div>
-                          <div style={{ fontSize: '0.66rem', color: '#6E6658' }}>
+                          <div style={{ fontSize: '0.74rem', fontWeight: 500, color: '#141C28' }}>{r.date}</div>
+                          <div style={{ fontSize: '0.66rem', color: '#647386' }}>
                             In: {r.checkInTime ? formatTime(r.checkInTime) : '--'}
                             {r.checkOutTime ? ` • Out: ${formatTime(r.checkOutTime)}` : ''}
                           </div>
@@ -4115,26 +4082,26 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
         {historyTab === 'team' && (
           <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 10, paddingBottom: 16 }}>
             {/* Team Date Selector */}
-            <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '8px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '8px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <button
                 type="button"
                 onClick={() => changeTeamDate(-1)}
-                style={{ border: 'none', background: '#F3EDDF', borderRadius: 6, padding: '4px 10px', fontWeight: 600, cursor: 'pointer', color: '#3A342B' }}
+                style={{ border: 'none', background: '#F1F4F8', borderRadius: 6, padding: '4px 10px', fontWeight: 600, cursor: 'pointer', color: '#334155' }}
               >
                 &lt;
               </button>
               <div style={{ textAlign: 'center' }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#1E1A14' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#141C28' }}>
                   {selectedTeamDate === todayKey ? `Today (${selectedTeamDate})` : selectedTeamDate}
                 </span>
-                <div style={{ fontSize: '0.65rem', color: '#2F7D4B', fontWeight: 500 }}>
+                <div style={{ fontSize: '0.65rem', color: '#21895A', fontWeight: 500 }}>
                   {teamRecords.length} member{teamRecords.length === 1 ? '' : 's'} punched
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => changeTeamDate(1)}
-                style={{ border: 'none', background: '#F3EDDF', borderRadius: 6, padding: '4px 10px', fontWeight: 600, cursor: 'pointer', color: '#3A342B' }}
+                style={{ border: 'none', background: '#F1F4F8', borderRadius: 6, padding: '4px 10px', fontWeight: 600, cursor: 'pointer', color: '#334155' }}
               >
                 &gt;
               </button>
@@ -4171,8 +4138,8 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
                     fontSize: '0.68rem',
                     fontWeight: 500,
                     cursor: 'pointer',
-                    background: teamFilter === f.id ? '#23409A' : '#F3EDDF',
-                    color: teamFilter === f.id ? '#FFFFFF' : '#6E6658'
+                    background: teamFilter === f.id ? '#0B4DA2' : '#F1F4F8',
+                    color: teamFilter === f.id ? '#FFFFFF' : '#647386'
                   }}
                 >
                   {f.label}
@@ -4182,7 +4149,7 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
 
             {/* Team Members List */}
             {filteredTeamList.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px 12px', color: '#9B9282', fontSize: '0.78rem' }}>
+              <div style={{ textAlign: 'center', padding: '24px 12px', color: '#8A97A8', fontSize: '0.78rem' }}>
                 No colleagues matching filter for {selectedTeamDate}.
               </div>
             ) : (
@@ -4196,10 +4163,10 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
                         size={36}
                       />
                       <div>
-                        <h4 style={{ margin: '0 0 2px 0', fontSize: '0.8rem', fontWeight: 600, color: '#1E1A14' }}>
+                        <h4 style={{ margin: '0 0 2px 0', fontSize: '0.8rem', fontWeight: 600, color: '#141C28' }}>
                           {member.name}
                         </h4>
-                        <span style={{ fontSize: '0.65rem', color: '#6E6658' }}>
+                        <span style={{ fontSize: '0.65rem', color: '#647386' }}>
                           {member.role}
                         </span>
                       </div>
@@ -4225,8 +4192,8 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
                       <span
                         className="swl-badge-pill"
                         style={{
-                          background: member.isLate ? '#E9E1F5' : (member.hasOut ? '#EEF2FA' : (member.hasIn ? '#EDF5EF' : '#F3EDDF')),
-                          color: member.isLate ? '#5B3E9E' : (member.hasOut ? '#23409A' : (member.hasIn ? '#23683D' : '#9B9282'))
+                          background: member.isLate ? '#FDEBCC' : (member.hasOut ? '#EEF4FC' : (member.hasIn ? '#ECF7F1' : '#F1F4F8')),
+                          color: member.isLate ? '#B0650C' : (member.hasOut ? '#0B4DA2' : (member.hasIn ? '#17744B' : '#8A97A8'))
                         }}
                       >
                         {member.isLate
@@ -4237,11 +4204,11 @@ function LiveAttendanceHistoryScreen({ onNavigate, onViewSelfie, officeTiming })
                   </div>
 
                   {/* Punch times & duration breakdown */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#FAF6EC', padding: '6px 10px', borderRadius: 8, fontSize: '0.68rem', color: '#544D41' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#F7F9FC', padding: '6px 10px', borderRadius: 8, fontSize: '0.68rem', color: '#4A586B' }}>
                     <div>
                       <span>In: </span>
                       <strong>{member.attendance?.checkInTime ? formatTime(member.attendance.checkInTime) : '--'}</strong>
-                      <span style={{ margin: '0 6px', color: '#D3C6AC' }}>|</span>
+                      <span style={{ margin: '0 6px', color: '#CBD3DE' }}>|</span>
                       <span>Out: </span>
                       <strong>{member.attendance?.checkOutTime ? formatTime(member.attendance.checkOutTime) : '--'}</strong>
                     </div>
@@ -4496,7 +4463,7 @@ function LiveLeaveAppScreen({ onNavigate }) {
                   <select
                     value={leaveType}
                     onChange={(e) => setLeaveType(e.target.value)}
-                    style={{ width: '100%', border: 'none', background: 'transparent', outline: 'none', fontSize: '0.8rem', color: '#29241D' }}
+                    style={{ width: '100%', border: 'none', background: 'transparent', outline: 'none', fontSize: '0.8rem', color: '#1F2A3A' }}
                   >
                     <option>Casual Leave</option>
                     <option>Sick Leave</option>
@@ -4542,8 +4509,8 @@ function LiveLeaveAppScreen({ onNavigate }) {
                   onChange={(e) => setReason(e.target.value)}
                   style={{
                     width: '100%',
-                    background: '#FAF6EC',
-                    border: '1px solid #E6DCC8',
+                    background: '#F7F9FC',
+                    border: '1px solid #E3E8EF',
                     borderRadius: 12,
                     padding: '8px 12px',
                     fontSize: '0.78rem',
@@ -4560,25 +4527,25 @@ function LiveLeaveAppScreen({ onNavigate }) {
                 <div>
                   <label className="swl-form-label">Doctor Slip / Medical Proof</label>
                   <div style={{
-                    border: '1.5px dashed #6E4BAE',
+                    border: '1.5px dashed #CC7A12',
                     borderRadius: '12px',
                     padding: '10px',
                     textAlign: 'center',
-                    background: '#F4F0FA'
+                    background: '#FFF6E8'
                   }}>
                     {proofPhotoUrl ? (
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.72rem' }}>
-                        <span style={{ color: '#1C5532', fontWeight: 500 }}>✓ {proofPhotoName || 'Document Attached'}</span>
+                        <span style={{ color: '#125E3D', fontWeight: 500 }}>✓ {proofPhotoName || 'Document Attached'}</span>
                         <button
                           type="button"
                           onClick={() => { setProofPhotoUrl(null); setProofPhotoName(''); }}
-                          style={{ border: 'none', background: 'transparent', color: '#BC3B2C', cursor: 'pointer', fontWeight: 600 }}
+                          style={{ border: 'none', background: 'transparent', color: '#C93D3D', cursor: 'pointer', fontWeight: 600 }}
                         >
                           ✕ Remove
                         </button>
                       </div>
                     ) : (
-                      <label style={{ cursor: 'pointer', display: 'block', fontSize: '0.72rem', color: '#4A3282' }}>
+                      <label style={{ cursor: 'pointer', display: 'block', fontSize: '0.72rem', color: '#8F510B' }}>
                         <span>Click to upload doctor certificate / slip (Photo or PDF)</span>
                         <input
                           type="file"
@@ -4595,7 +4562,7 @@ function LiveLeaveAppScreen({ onNavigate }) {
               <button
                 type="submit"
                 className="swl-btn-login"
-                style={{ marginTop: 4, background: submittedSuccess ? '#2F7D4B' : '#23409A' }}
+                style={{ marginTop: 4, background: submittedSuccess ? '#21895A' : '#0B4DA2' }}
                 disabled={submitting}
               >
                 {submittedSuccess ? '✓ Request Submitted' : (submitting ? 'Submitting…' : 'Submit Request')}
@@ -4604,19 +4571,19 @@ function LiveLeaveAppScreen({ onNavigate }) {
 
             {/* Leave Balance Box */}
             <div className="swl-leave-balances">
-              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#1E1A14' }}>Leave Balance</div>
+              <div style={{ fontSize: '0.75rem', fontWeight: 600, color: '#141C28' }}>Leave Balance</div>
               <div className="swl-balances-grid">
                 <div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#23409A' }}>5</div>
-                  <div style={{ fontSize: '0.62rem', color: '#6E6658' }}>Sick Leave</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#0B4DA2' }}>5</div>
+                  <div style={{ fontSize: '0.62rem', color: '#647386' }}>Sick Leave</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#2F7D4B' }}>7</div>
-                  <div style={{ fontSize: '0.62rem', color: '#6E6658' }}>Casual Leave</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#21895A' }}>7</div>
+                  <div style={{ fontSize: '0.62rem', color: '#647386' }}>Casual Leave</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#6E4BAE' }}>10</div>
-                  <div style={{ fontSize: '0.62rem', color: '#6E6658' }}>Earned Leave</div>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#CC7A12' }}>10</div>
+                  <div style={{ fontSize: '0.62rem', color: '#647386' }}>Earned Leave</div>
                 </div>
               </div>
             </div>
@@ -4626,7 +4593,7 @@ function LiveLeaveAppScreen({ onNavigate }) {
           <div style={{ padding: '8px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
             {/* Header with Clear Records Button */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px 2px' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#1E1A14' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#141C28' }}>
                 Leave Requests ({myLeaves.length})
               </span>
               {myLeaves.length > 0 && (
@@ -4634,9 +4601,9 @@ function LiveLeaveAppScreen({ onNavigate }) {
                   type="button"
                   onClick={handleClearAllLeaves}
                   style={{
-                    background: '#FBEEEC',
-                    color: '#A82F22',
-                    border: '1px solid #ECB9B1',
+                    background: '#FDEFEF',
+                    color: '#B32F2F',
+                    border: '1px solid #F3B7B7',
                     borderRadius: 6,
                     padding: '4px 8px',
                     fontSize: '0.68rem',
@@ -4654,7 +4621,7 @@ function LiveLeaveAppScreen({ onNavigate }) {
             </div>
 
             {myLeaves.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '36px 10px', color: '#9B9282', fontSize: '0.8rem' }}>
+              <div style={{ textAlign: 'center', padding: '36px 10px', color: '#8A97A8', fontSize: '0.8rem' }}>
                 No leave requests submitted yet.
               </div>
             ) : (
@@ -4662,7 +4629,7 @@ function LiveLeaveAppScreen({ onNavigate }) {
                 <div key={l.id} className="swl-approval-card" style={{ padding: 12, borderRadius: 12 }}>
                   <div className="swl-approval-top" style={{ marginBottom: 6 }}>
                     <div>
-                      <p style={{ margin: '0 0 2px 0', fontSize: '0.84rem', fontWeight: 600, color: '#1E1A14' }}>
+                      <p style={{ margin: '0 0 2px 0', fontSize: '0.84rem', fontWeight: 600, color: '#141C28' }}>
                         {l.leaveType ? (l.leaveType.charAt(0).toUpperCase() + l.leaveType.slice(1) + ' Leave') : 'Leave'}
                       </p>
                     </div>
@@ -4672,11 +4639,11 @@ function LiveLeaveAppScreen({ onNavigate }) {
                   </div>
 
                   {/* Target Leave Dates */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#FAF6EC', padding: '6px 10px', borderRadius: 8, border: '1px solid #E6DCC8', margin: '4px 0' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#F7F9FC', padding: '6px 10px', borderRadius: 8, border: '1px solid #E3E8EF', margin: '4px 0' }}>
                     <span style={{ fontSize: '0.82rem' }}><Glyph k="calendar" /></span>
                     <div>
-                      <span style={{ fontSize: '0.64rem', color: '#6E6658', display: 'block' }}>Leave Dates:</span>
-                      <span style={{ fontSize: '0.74rem', fontWeight: 500, color: '#1E1A14' }}>
+                      <span style={{ fontSize: '0.64rem', color: '#647386', display: 'block' }}>Leave Dates:</span>
+                      <span style={{ fontSize: '0.74rem', fontWeight: 500, color: '#141C28' }}>
                         {formatLeaveTargetDates(l.startDate, l.endDate)}
                       </span>
                     </div>
@@ -4684,15 +4651,15 @@ function LiveLeaveAppScreen({ onNavigate }) {
 
                   {/* Request Applied Date & Time */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5, margin: '4px 0 6px 2px' }}>
-                    <span style={{ fontSize: '0.66rem', color: '#6E6658' }}>Applied on:</span>
-                    <span style={{ fontSize: '0.68rem', fontWeight: 600, color: '#3A342B' }}>
+                    <span style={{ fontSize: '0.66rem', color: '#647386' }}>Applied on:</span>
+                    <span style={{ fontSize: '0.68rem', fontWeight: 600, color: '#334155' }}>
                       {formatLeaveRequestDateTime(l.createdAt)}
                     </span>
                   </div>
 
                   {/* Reason */}
                   {l.reason && (
-                    <div style={{ fontSize: '0.72rem', color: '#544D41', fontStyle: 'italic', margin: '4px 0 8px 2px' }}>
+                    <div style={{ fontSize: '0.72rem', color: '#4A586B', fontStyle: 'italic', margin: '4px 0 8px 2px' }}>
                       "{l.reason}"
                     </div>
                   )}
@@ -4700,18 +4667,18 @@ function LiveLeaveAppScreen({ onNavigate }) {
                   {/* Rejection Reason display if rejected by Admin */}
                   {l.status === 'rejected' && (l.rejectionReason || l.adminNote) && (
                     <div style={{
-                      background: '#FBEEEC',
-                      border: '1px solid #DF8E82',
+                      background: '#FDEFEF',
+                      border: '1px solid #E98A8A',
                       borderRadius: 8,
                       padding: '8px 10px',
                       margin: '6px 0',
                       fontSize: '0.72rem',
-                      color: '#711F16'
+                      color: '#761F1F'
                     }}>
                       <div style={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 4, marginBottom: 2 }}>
                         <span>Rejection Reason from Admin:</span>
                       </div>
-                      <div style={{ color: '#5A1912' }}>
+                      <div style={{ color: '#5C1919' }}>
                         {l.rejectionReason || l.adminNote}
                       </div>
                     </div>
@@ -4729,9 +4696,9 @@ function LiveLeaveAppScreen({ onNavigate }) {
                           alignItems: 'center',
                           gap: 4,
                           fontSize: '0.68rem',
-                          color: '#23683D',
-                          background: '#EDF5EF',
-                          border: '1px solid #BAD7C2',
+                          color: '#17744B',
+                          background: '#ECF7F1',
+                          border: '1px solid #AFDDC4',
                           padding: '3px 8px',
                           borderRadius: 6,
                           textDecoration: 'none',
@@ -4744,15 +4711,15 @@ function LiveLeaveAppScreen({ onNavigate }) {
                   )}
 
                   {/* Bottom Action Row (Cancel pending / Delete record) */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, marginTop: 8, paddingTop: 6, borderTop: '1px solid #F3EDDF' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 8, marginTop: 8, paddingTop: 6, borderTop: '1px solid #F1F4F8' }}>
                     {l.status === 'pending' && (
                       <button
                         type="button"
                         onClick={() => handleCancel(l.id)}
                         style={{
-                          border: '1px solid #D3C6AC',
+                          border: '1px solid #CBD3DE',
                           background: '#FFFFFF',
-                          color: '#6E6658',
+                          color: '#647386',
                           padding: '3px 9px',
                           borderRadius: 6,
                           fontSize: '0.68rem',
@@ -4768,9 +4735,9 @@ function LiveLeaveAppScreen({ onNavigate }) {
                       type="button"
                       onClick={() => handleDeleteLeave(l.id)}
                       style={{
-                        border: '1px solid #ECB9B1',
-                        background: '#FBEEEC',
-                        color: '#A82F22',
+                        border: '1px solid #F3B7B7',
+                        background: '#FDEFEF',
+                        color: '#B32F2F',
                         padding: '3px 9px',
                         borderRadius: 6,
                         fontSize: '0.68rem',
@@ -5058,7 +5025,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                   photoURL={profilePhoto}
                   size={78}
                   fontSize="2rem"
-                  border="1px solid #D3C6AC"
+                  border="1px solid #CBD3DE"
                   title={profilePhoto ? "Click to view full photo" : `${name}'s Profile Initial`}
                   onClick={() => {
                     if (profilePhoto && onViewSelfie) {
@@ -5077,7 +5044,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                     position: 'absolute',
                     bottom: 0,
                     right: 0,
-                    background: '#1E1A14',
+                    background: '#141C28',
                     color: '#FFFFFF',
                     width: 28,
                     height: 28,
@@ -5086,7 +5053,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                     alignItems: 'center',
                     justifyContent: 'center',
                     cursor: photoUploading ? 'wait' : 'pointer',
-                    boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)',
+                    boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)',
                     border: '2px solid #FFFFFF',
                     fontSize: '0.8rem'
                   }}
@@ -5112,12 +5079,12 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                     alignItems: 'center',
                     gap: 4,
                     padding: '3px 10px',
-                    background: '#F3EDDF',
-                    border: '1px solid #D3C6AC',
+                    background: '#F1F4F8',
+                    border: '1px solid #CBD3DE',
                     borderRadius: 6,
                     fontSize: '0.66rem',
                     fontWeight: 500,
-                    color: '#3A342B',
+                    color: '#334155',
                     cursor: 'pointer'
                   }}
                 >
@@ -5126,20 +5093,20 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
               </div>
 
               {photoMsg && (
-                <div style={{ fontSize: '0.68rem', color: '#23683D', fontWeight: 500, marginTop: 4 }}>
+                <div style={{ fontSize: '0.68rem', color: '#17744B', fontWeight: 500, marginTop: 4 }}>
                   {photoMsg}
                 </div>
               )}
 
-              <h3 style={{ margin: '8px 0 2px 0', fontSize: '1.1rem', fontWeight: 600, color: '#1E1A14' }}>
+              <h3 style={{ margin: '8px 0 2px 0', fontSize: '1.1rem', fontWeight: 600, color: '#141C28' }}>
                 {name}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.74rem', color: '#6E6658' }}>
-                {role} • <span style={{ color: '#23409A', fontWeight: 500 }}>{empId}</span>
+              <p style={{ margin: 0, fontSize: '0.74rem', color: '#647386' }}>
+                {role} • <span style={{ color: '#0B4DA2', fontWeight: 500 }}>{empId}</span>
               </p>
               <div style={{ display: 'flex', gap: 6, justifyContent: 'center', marginTop: 8, flexWrap: 'wrap' }}>
                 <span className="swl-badge-pill green">Active Member</span>
-                <span className="swl-badge-pill" style={{ background: '#EEF2FA', color: '#23409A' }}>
+                <span className="swl-badge-pill" style={{ background: '#EEF4FC', color: '#0B4DA2' }}>
                   {user?.email}
                 </span>
               </div>
@@ -5150,23 +5117,23 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
               const todayLate = getAttendanceLateInfo(todayRecord, officeTiming)
               return (
                 <div style={{ margin: '0 16px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-                  <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)' }}>
-                    <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#6E6658', textTransform: 'uppercase' }}>Today Shift</div>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 600, color: todayLate.isLate ? '#5B3E9E' : (todayRecord?.checkInTime ? '#2F7D4B' : '#6E4BAE'), marginTop: 3 }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)' }}>
+                    <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#647386', textTransform: 'uppercase' }}>Today Shift</div>
+                    <div style={{ fontSize: '0.76rem', fontWeight: 600, color: todayLate.isLate ? '#B0650C' : (todayRecord?.checkInTime ? '#21895A' : '#CC7A12'), marginTop: 3 }}>
                       {todayLate.isLate
                         ? (todayRecord?.checkOutTime ? 'Completed (Late)' : `Late (+${todayLate.lateText})`)
                         : (todayRecord?.checkOutTime ? 'Completed' : (todayRecord?.checkInTime ? `In ${formatTime(todayRecord.checkInTime)}` : 'Pending'))}
                     </div>
                   </div>
-                  <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)' }}>
-                    <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#6E6658', textTransform: 'uppercase' }}>GPS Radius</div>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#23409A', marginTop: 3 }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)' }}>
+                    <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#647386', textTransform: 'uppercase' }}>GPS Radius</div>
+                    <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#0B4DA2', marginTop: 3 }}>
                       {officeConfig?.radiusMeters || 100}m Strict
                     </div>
                   </div>
-                  <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)' }}>
-                    <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#6E6658', textTransform: 'uppercase' }}>Account Status</div>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#2F7D4B', marginTop: 3 }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)' }}>
+                    <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#647386', textTransform: 'uppercase' }}>Account Status</div>
+                    <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#21895A', marginTop: 3 }}>
                       Active ✓
                     </div>
                   </div>
@@ -5176,16 +5143,16 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
 
             {/* SECTION 1: ACCOUNT & SETTINGS */}
             <div style={{ margin: '0 16px' }}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#9B9282', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
+              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#8A97A8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
                 Account &amp; Security
               </div>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, overflow: 'hidden' }}>
-                <div className="swl-menu-item" onClick={() => setSubview('personal_info')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, overflow: 'hidden' }}>
+                <div className="swl-menu-item" onClick={() => setSubview('personal_info')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.User />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Personal Information</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Name, phone &amp; department profile</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Personal Information</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Name, phone &amp; department profile</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -5195,8 +5162,8 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                   <div className="swl-menu-left">
                     <Icons.Lock />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Change Password</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Update employee login password</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Change Password</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Update employee login password</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -5206,27 +5173,27 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
 
             {/* SECTION 2: ATTENDANCE & WORKSPACE */}
             <div style={{ margin: '0 16px' }}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#9B9282', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
+              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#8A97A8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
                 Work &amp; Attendance
               </div>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, overflow: 'hidden' }}>
-                <div className="swl-menu-item" onClick={() => onNavigate('emp_history')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, overflow: 'hidden' }}>
+                <div className="swl-menu-item" onClick={() => onNavigate('emp_history')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.Attendance active={false} />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Attendance History</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Punch timestamps &amp; calendar view</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Attendance History</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Punch timestamps &amp; calendar view</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
                 </div>
 
-                <div className="swl-menu-item" onClick={() => onNavigate('emp_leave')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+                <div className="swl-menu-item" onClick={() => onNavigate('emp_leave')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.Leave active={false} />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Leave Requests</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Apply leave &amp; check approvals</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Leave Requests</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Apply leave &amp; check approvals</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -5236,8 +5203,8 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                   <div className="swl-menu-left">
                     <Icons.Settings />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Office Geofence Info</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Verified premise ({officeConfig?.radiusMeters || 100}m radius)</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Office Geofence Info</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Verified premise ({officeConfig?.radiusMeters || 100}m radius)</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -5247,16 +5214,16 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
 
             {/* SECTION 3: SUPPORT & EXIT */}
             <div style={{ margin: '0 16px' }}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#9B9282', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
+              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#8A97A8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
                 Support &amp; Session
               </div>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, overflow: 'hidden' }}>
-                <div className="swl-menu-item" onClick={() => setSubview('contact_admin')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, overflow: 'hidden' }}>
+                <div className="swl-menu-item" onClick={() => setSubview('contact_admin')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.Mail />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Contact Admin Desk</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#23409A', fontWeight: 600 }}>admin@softwindlabs.com</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Contact Admin Desk</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#0B4DA2', fontWeight: 600 }}>admin@softwindlabs.com</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -5266,8 +5233,8 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                   <div className="swl-menu-left">
                     <Icons.Logout />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#BC3B2C' }}>Sign Out</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#9B9282' }}>End session on this device</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#C93D3D' }}>Sign Out</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#8A97A8' }}>End session on this device</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -5276,12 +5243,12 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
             </div>
 
             {/* WORKSPACE IDENTITY & SYSTEM CARD AT THE BOTTOM */}
-            <div style={{ margin: '4px 16px 8px 16px', background: '#FAF6EC', border: '1px dashed #D3C6AC', borderRadius: 12, padding: '12px 14px', textAlign: 'center' }}>
+            <div style={{ margin: '4px 16px 8px 16px', background: '#F7F9FC', border: '1px dashed #CBD3DE', borderRadius: 12, padding: '12px 14px', textAlign: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                 <span style={{ fontSize: '0.82rem' }}><Glyph k="shield" /></span>
-                <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#3A342B' }}>Softwind Labs Enterprise Portal</span>
+                <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#334155' }}>Softwind Labs Enterprise Portal</span>
               </div>
-              <p style={{ margin: '4px 0 8px 0', fontSize: '0.64rem', color: '#6E6658', lineHeight: 1.4 }}>
+              <p style={{ margin: '4px 0 8px 0', fontSize: '0.64rem', color: '#647386', lineHeight: 1.4 }}>
                 Protected with strict GPS geofencing &amp; facial selfie verification • v2.4
               </p>
               <AppUpdateSyncButton />
@@ -5307,13 +5274,13 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
             <form onSubmit={handleSavePersonalInfo} className="swl-subview-wrap">
               <div className="swl-card-white" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {/* Photo Upload Section */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: 10, borderBottom: '1px solid #F3EDDF' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingBottom: 10, borderBottom: '1px solid #F1F4F8' }}>
                   <UserAvatar
                     name={name}
                     photoURL={profilePhoto}
                     size={56}
                     fontSize="1.4rem"
-                    border="2.5px solid #23409A"
+                    border="2.5px solid #0B4DA2"
                   />
                   <div>
                     <label
@@ -5323,12 +5290,12 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                         alignItems: 'center',
                         gap: 6,
                         padding: '6px 12px',
-                        background: '#EEF2FA',
-                        border: '1px solid #C3CFEA',
+                        background: '#EEF4FC',
+                        border: '1px solid #B9D0F0',
                         borderRadius: 8,
                         fontSize: '0.72rem',
                         fontWeight: 500,
-                        color: '#23409A',
+                        color: '#0B4DA2',
                         cursor: 'pointer'
                       }}
                     >
@@ -5342,7 +5309,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                         onChange={handlePhotoSelected}
                       />
                     </label>
-                    <div style={{ fontSize: '0.62rem', color: '#6E6658', marginTop: 4 }}>
+                    <div style={{ fontSize: '0.62rem', color: '#647386', marginTop: 4 }}>
                       Supported formats: JPG, PNG, WebP
                     </div>
                   </div>
@@ -5367,7 +5334,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                     disabled
                     value={user?.email || ''}
                     className="swl-input-field"
-                    style={{ background: '#FAF6EC', color: '#6E6658' }}
+                    style={{ background: '#F7F9FC', color: '#647386' }}
                   />
                 </div>
 
@@ -5401,7 +5368,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                       disabled
                       value={empId}
                       className="swl-input-field"
-                      style={{ background: '#FAF6EC', color: '#6E6658' }}
+                      style={{ background: '#F7F9FC', color: '#647386' }}
                     />
                   </div>
                   <div>
@@ -5411,14 +5378,14 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                       disabled
                       value={joinDate}
                       className="swl-input-field"
-                      style={{ background: '#FAF6EC', color: '#6E6658' }}
+                      style={{ background: '#F7F9FC', color: '#647386' }}
                     />
                   </div>
                 </div>
               </div>
 
               {infoMsg && (
-                <div style={{ padding: '8px 12px', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, background: infoMsg.startsWith('✓') ? '#EDF5EF' : '#F6DCD8', color: infoMsg.startsWith('✓') ? '#23683D' : '#A82F22' }}>
+                <div style={{ padding: '8px 12px', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, background: infoMsg.startsWith('✓') ? '#ECF7F1' : '#FADCDC', color: infoMsg.startsWith('✓') ? '#17744B' : '#B32F2F' }}>
                   {infoMsg}
                 </div>
               )}
@@ -5456,13 +5423,13 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                 <div className="swl-contact-card-top">
                   <div className="swl-contact-icon-bubble"><Glyph k="mail" /></div>
                   <div>
-                    <div style={{ fontSize: '0.72rem', color: '#172A66', fontWeight: 600 }}>
+                    <div style={{ fontSize: '0.72rem', color: '#08336C', fontWeight: 600 }}>
                       Official HR &amp; Admin Email
                     </div>
                     <div className="swl-contact-email-badge">
                       {ADMIN_OFFICIAL_EMAIL}
                     </div>
-                    <div style={{ fontSize: '0.64rem', color: '#3D5AAE', marginTop: 2 }}>
+                    <div style={{ fontSize: '0.64rem', color: '#1F63BB', marginTop: 2 }}>
                       Replies typically within 24 business hours
                     </div>
                   </div>
@@ -5479,7 +5446,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
 
               {/* In-App Query Message Form */}
               <form onSubmit={handleSendAdminQuery} className="swl-card-white" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <h4 style={{ margin: 0, fontSize: '0.82rem', fontWeight: 600, color: '#1E1A14' }}>
+                <h4 style={{ margin: 0, fontSize: '0.82rem', fontWeight: 600, color: '#141C28' }}>
                   Send Quick Inquiry to Admin
                 </h4>
 
@@ -5509,7 +5476,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                 </div>
 
                 {queryMsg && (
-                  <div style={{ padding: '8px 12px', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, background: queryMsg.startsWith('✓') ? '#EDF5EF' : '#F6DCD8', color: queryMsg.startsWith('✓') ? '#23683D' : '#A82F22' }}>
+                  <div style={{ padding: '8px 12px', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, background: queryMsg.startsWith('✓') ? '#ECF7F1' : '#FADCDC', color: queryMsg.startsWith('✓') ? '#17744B' : '#B32F2F' }}>
                     {queryMsg}
                   </div>
                 )}
@@ -5525,8 +5492,8 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
               </form>
 
               {/* Company Admin Support Info */}
-              <div style={{ background: '#FAF6EC', border: '1px solid #E6DCC8', borderRadius: 12, padding: '10px 12px', fontSize: '0.7rem', color: '#6E6658' }}>
-                <div style={{ fontWeight: 600, color: '#1E1A14', marginBottom: 2 }}>Softwind Labs Corporate Helpdesk</div>
+              <div style={{ background: '#F7F9FC', border: '1px solid #E3E8EF', borderRadius: 12, padding: '10px 12px', fontSize: '0.7rem', color: '#647386' }}>
+                <div style={{ fontWeight: 600, color: '#141C28', marginBottom: 2 }}>Softwind Labs Corporate Helpdesk</div>
                 <div>Office Hours: {officeTiming?.workDays || 'Mon–Sat'}, {formatTime24to12(officeTiming?.startTime || '09:00')} – {formatTime24to12(officeTiming?.endTime || '18:00')} IST</div>
                 <div>Urgent Helpline: +91 (011) 4567-8900</div>
               </div>
@@ -5562,7 +5529,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#23409A',
+                        color: '#0B4DA2',
                         fontSize: '0.68rem',
                         fontWeight: 500,
                         cursor: 'pointer',
@@ -5600,7 +5567,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: showCurrentPwd ? '#23409A' : '#9B9282'
+                        color: showCurrentPwd ? '#0B4DA2' : '#8A97A8'
                       }}
                     >
                       {showCurrentPwd ? <Icons.EyeOff /> : <Icons.Eye />}
@@ -5639,7 +5606,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: showNewPwd ? '#23409A' : '#9B9282'
+                        color: showNewPwd ? '#0B4DA2' : '#8A97A8'
                       }}
                     >
                       {showNewPwd ? <Icons.EyeOff /> : <Icons.Eye />}
@@ -5678,7 +5645,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: showConfirmPwd ? '#23409A' : '#9B9282'
+                        color: showConfirmPwd ? '#0B4DA2' : '#8A97A8'
                       }}
                     >
                       {showConfirmPwd ? <Icons.EyeOff /> : <Icons.Eye />}
@@ -5688,7 +5655,7 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
               </div>
 
               {pwdMsg && (
-                <div style={{ padding: '8px 12px', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, background: pwdMsg.startsWith('✓') ? '#EDF5EF' : '#F6DCD8', color: pwdMsg.startsWith('✓') ? '#23683D' : '#A82F22' }}>
+                <div style={{ padding: '8px 12px', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, background: pwdMsg.startsWith('✓') ? '#ECF7F1' : '#FADCDC', color: pwdMsg.startsWith('✓') ? '#17744B' : '#B32F2F' }}>
                   {pwdMsg}
                 </div>
               )}
@@ -5722,10 +5689,10 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
 
             <div className="swl-subview-wrap">
               <div className="swl-card-white" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                <h4 style={{ margin: 0, fontSize: '0.82rem', fontWeight: 600, color: '#1E1A14' }}>
+                <h4 style={{ margin: 0, fontSize: '0.82rem', fontWeight: 600, color: '#141C28' }}>
                   Office Geofence & Shift Rules
                 </h4>
-                <div style={{ fontSize: '0.74rem', color: '#544D41', lineHeight: 1.6 }}>
+                <div style={{ fontSize: '0.74rem', color: '#4A586B', lineHeight: 1.6 }}>
                   <div>• <strong>Allowed Radius:</strong> {officeConfig?.radiusMeters || 100} meters around headquarters</div>
                   <div>• <strong>Office Working Hours:</strong> {formatTime24to12(officeTiming?.startTime || '09:00')} – {formatTime24to12(officeTiming?.endTime || '18:00')} IST ({officeTiming?.workDays || 'Mon–Sat'})</div>
                   <div>• <strong>Grace Time:</strong> {officeTiming?.graceMinutes != null ? officeTiming.graceMinutes : 30} minutes grace period</div>
@@ -5733,8 +5700,8 @@ function LiveProfileScreen({ onNavigate, onLogout, onViewSelfie, officeConfig, o
                 </div>
               </div>
 
-              <div className="swl-card-white" style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: '0.72rem', color: '#6E6658' }}>
-                <div style={{ fontWeight: 600, color: '#1E1A14' }}>Software Version</div>
+              <div className="swl-card-white" style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: '0.72rem', color: '#647386' }}>
+                <div style={{ fontWeight: 600, color: '#141C28' }}>Software Version</div>
                 <div>Softwind Labs Attendance Core v2.4.0 (PWA Ready)</div>
               </div>
             </div>
@@ -5850,8 +5817,8 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
               height: 30,
               borderRadius: 7,
               background: '#FFFFFF',
-              color: '#3A342B',
-              border: '1px solid #D3C6AC',
+              color: '#334155',
+              border: '1px solid #CBD3DE',
               boxShadow: 'none'
             }}
             title="Office Geofence Setup"
@@ -5869,9 +5836,9 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
               height: 30,
               borderRadius: 7,
               background: '#FFFFFF',
-              color: '#3A342B',
+              color: '#334155',
               fontSize: '0.95rem',
-              border: '1px solid #D3C6AC'
+              border: '1px solid #CBD3DE'
             }}
             title="Office Timings & Shift Setup"
           >
@@ -5888,12 +5855,12 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
               height: 30,
               borderRadius: 7,
               background: '#FFFFFF',
-              color: '#3A342B',
-              border: '1px solid #D3C6AC'
+              color: '#334155',
+              border: '1px solid #CBD3DE'
             }}
             title="Share Attendance Report to WhatsApp"
           >
-            <Icons.WhatsApp size={15} color="#3A342B" />
+            <Icons.WhatsApp size={15} color="#334155" />
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
@@ -5913,17 +5880,17 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
               height: 30,
               borderRadius: 7,
               background: '#FFFFFF',
-              border: '1px solid #D3C6AC',
+              border: '1px solid #CBD3DE',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#1E1A14',
+              color: '#141C28',
               cursor: 'pointer',
               padding: 0,
               boxShadow: 'none'
             }}
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E1A14" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#141C28" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
               <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
             </svg>
@@ -5935,7 +5902,7 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
                   right: -2,
                   width: 9,
                   height: 9,
-                  background: '#BC3B2C',
+                  background: '#C93D3D',
                   borderRadius: '50%',
                   border: '2px solid #FFFFFF'
                 }}
@@ -5961,24 +5928,24 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
           <div
             style={{
               margin: '0 16px 10px 16px',
-              background: '#EEF2FA',
-              border: '1.5px solid #C3CFEA',
+              background: '#EEF4FC',
+              border: '1.5px solid #B9D0F0',
               borderRadius: 12,
               padding: '10px 12px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 10,
-              boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)'
+              boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ fontSize: '1.25rem' }}><Glyph k="bell" /></span>
               <div>
-                <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#29241D' }}>
+                <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#1F2A3A' }}>
                   Enable Pop-up Alerts
                 </div>
-                <div style={{ fontSize: '0.62rem', color: '#6E6658' }}>
+                <div style={{ fontSize: '0.62rem', color: '#647386' }}>
                   Get real-time alerts on your phone when staff punches in
                 </div>
               </div>
@@ -5987,7 +5954,7 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
               type="button"
               onClick={requestPushPermission}
               style={{
-                background: '#23409A',
+                background: '#0B4DA2',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 999,
@@ -6008,32 +5975,32 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
           <div className="swl-admin-stat-card" onClick={() => onNavigate('adm_employees')} style={{ cursor: 'pointer' }}>
             <div className="swl-admin-stat-icon blue"><Glyph k="users" /></div>
             <div>
-              <div style={{ fontSize: '0.65rem', color: '#6E6658' }}>Total Employees</div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#1E1A14' }}>{totalEmployees}</div>
+              <div style={{ fontSize: '0.65rem', color: '#647386' }}>Total Employees</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#141C28' }}>{totalEmployees}</div>
             </div>
           </div>
 
           <div className="swl-admin-stat-card">
             <div className="swl-admin-stat-icon green">✓</div>
             <div>
-              <div style={{ fontSize: '0.65rem', color: '#6E6658' }}>Present</div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#2F7D4B' }}>{presentEmployees}</div>
+              <div style={{ fontSize: '0.65rem', color: '#647386' }}>Present</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#21895A' }}>{presentEmployees}</div>
             </div>
           </div>
 
           <div className="swl-admin-stat-card">
             <div className="swl-admin-stat-icon red">✕</div>
             <div>
-              <div style={{ fontSize: '0.65rem', color: '#6E6658' }}>Absent</div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#BC3B2C' }}>{absentEmployees}</div>
+              <div style={{ fontSize: '0.65rem', color: '#647386' }}>Absent</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#C93D3D' }}>{absentEmployees}</div>
             </div>
           </div>
 
           <div className="swl-admin-stat-card" onClick={onOpenTiming} style={{ cursor: 'pointer' }} title="Click to view/change Office Timings">
             <div className="swl-admin-stat-icon orange"><Glyph k="clock" /></div>
             <div>
-              <div style={{ fontSize: '0.65rem', color: '#6E6658' }}>Late</div>
-              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#6E4BAE' }}>{lateEmployees}</div>
+              <div style={{ fontSize: '0.65rem', color: '#647386' }}>Late</div>
+              <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#CC7A12' }}>{lateEmployees}</div>
             </div>
           </div>
         </div>
@@ -6047,20 +6014,20 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
                 <path
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   fill="none"
-                  stroke="#E6DCC8"
+                  stroke="#E3E8EF"
                   strokeWidth="3.8"
                 />
                 <path
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   fill="none"
-                  stroke="#2F7D4B"
+                  stroke="#21895A"
                   strokeWidth="3.8"
                   strokeDasharray={`${presentPct}, 100`}
                 />
               </svg>
               <div className="swl-donut-center-text" style={{ fontSize: '0.72rem' }}>
                 {presentPct}%<br/>
-                <span style={{ fontSize: '0.55rem', color: '#2F7D4B' }}>Present</span>
+                <span style={{ fontSize: '0.55rem', color: '#21895A' }}>Present</span>
               </div>
             </div>
             <div className="swl-donut-legend">
@@ -6072,29 +6039,29 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
         </div>
 
         {/* Quick Actions */}
-        <div style={{ margin: '14px 16px 8px 16px', fontSize: '0.82rem', fontWeight: 600, color: '#1E1A14', letterSpacing: '-0.01em' }}>Quick Actions</div>
+        <div style={{ margin: '14px 16px 8px 16px', fontSize: '0.82rem', fontWeight: 600, color: '#141C28', letterSpacing: '-0.01em' }}>Quick Actions</div>
         <div className="swl-quick-actions-grid">
           <div className="swl-action-btn-card" onClick={onOpenWhatsAppReport} title="Generate & send attendance report to WhatsApp group">
-            <div className="swl-action-icon-wrap" style={{ background: '#DCEBE0', color: '#23683D' }}>
-              <Icons.WhatsApp size={22} color="#23683D" />
+            <div className="swl-action-icon-wrap" style={{ background: '#D7EFE2', color: '#17744B' }}>
+              <Icons.WhatsApp size={22} color="#17744B" />
             </div>
             <span>WhatsApp Report</span>
           </div>
 
           <div className="swl-action-btn-card" onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'add' })} title="Manual punch entry if employee forgot">
-            <div className="swl-action-icon-wrap" style={{ background: '#EEF2FA', color: '#172A66' }}><Glyph k="timer" /></div>
+            <div className="swl-action-icon-wrap" style={{ background: '#EEF4FC', color: '#08336C' }}><Glyph k="timer" /></div>
             <span>Manual Punch</span>
           </div>
 
           <div className="swl-action-btn-card" onClick={() => onNavigate('adm_employees')}>
-            <div className="swl-action-icon-wrap" style={{ background: '#EDF5EF', color: '#23683D' }}>
+            <div className="swl-action-icon-wrap" style={{ background: '#ECF7F1', color: '#17744B' }}>
               <Icons.Employees active={true} />
             </div>
             <span>Manage Employees</span>
           </div>
 
           <div className="swl-action-btn-card" onClick={() => onNavigate('adm_approvals')}>
-            <div className="swl-action-icon-wrap" style={{ background: '#EEF2FA', color: '#23409A' }}>
+            <div className="swl-action-icon-wrap" style={{ background: '#EEF4FC', color: '#0B4DA2' }}>
               <Icons.Leave active={true} />
             </div>
             <span>Leave Approvals</span>
@@ -6102,28 +6069,28 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
           </div>
 
           <div className="swl-action-btn-card" onClick={() => onNavigate('adm_reports')}>
-            <div className="swl-action-icon-wrap" style={{ background: '#F4F0FA', color: '#5B3E9E' }}>
+            <div className="swl-action-icon-wrap" style={{ background: '#FFF6E8', color: '#B0650C' }}>
               <Icons.Reports active={true} />
             </div>
             <span>Reports</span>
           </div>
 
           <div className="swl-action-btn-card" onClick={onOpenGeofence}>
-            <div className="swl-action-icon-wrap" style={{ background: '#EEF2FA', color: '#23409A' }}>
+            <div className="swl-action-icon-wrap" style={{ background: '#EEF4FC', color: '#0B4DA2' }}>
               <Icons.LocationPin />
             </div>
             <span>Office Geofence</span>
           </div>
 
           <div className="swl-action-btn-card" onClick={onOpenTiming} title="Set office shift hours and late grace period">
-            <div className="swl-action-icon-wrap" style={{ background: '#E9E1F5', color: '#5B3E9E' }}><Glyph k="clock" /></div>
+            <div className="swl-action-icon-wrap" style={{ background: '#FDEBCC', color: '#B0650C' }}><Glyph k="clock" /></div>
             <span>Office Timings</span>
           </div>
         </div>
 
         {/* 📍 Today's Punch Feed */}
         <div style={{ margin: '14px 16px 8px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#1E1A14', letterSpacing: '-0.01em' }}>
+          <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#141C28', letterSpacing: '-0.01em' }}>
             Today's Punches ({todayPunches.length})
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -6132,7 +6099,7 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
               onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'add' })}
               style={{
                 border: 'none',
-                background: '#5E1F24',
+                background: '#0B4DA2',
                 color: '#FFFFFF',
                 fontSize: '0.70rem',
                 fontWeight: 500,
@@ -6149,7 +6116,7 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
               + Add Punch
             </button>
             <span
-              style={{ fontSize: '0.68rem', color: '#172A66', fontWeight: 500, cursor: 'pointer' }}
+              style={{ fontSize: '0.68rem', color: '#08336C', fontWeight: 500, cursor: 'pointer' }}
               onClick={() => onNavigate('adm_reports')}
             >
               All Reports &gt;
@@ -6159,7 +6126,7 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
 
         <div style={{ margin: '0 16px', display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 16 }}>
           {todayPunches.length === 0 ? (
-            <div style={{ background: '#FFFFFF', border: '1px dashed #D3C6AC', borderRadius: 12, padding: '14px', textAlign: 'center', fontSize: '0.72rem', color: '#9B9282' }}>
+            <div style={{ background: '#FFFFFF', border: '1px dashed #CBD3DE', borderRadius: 12, padding: '14px', textAlign: 'center', fontSize: '0.72rem', color: '#8A97A8' }}>
               No punch records yet today.
             </div>
           ) : (
@@ -6192,10 +6159,10 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
                       />
                     )}
                     <div>
-                      <p style={{ margin: '0 0 2px 0', fontSize: '0.78rem', fontWeight: 600, color: '#1E1A14' }}>
+                      <p style={{ margin: '0 0 2px 0', fontSize: '0.78rem', fontWeight: 600, color: '#141C28' }}>
                         {punch.name || punch.email?.split('@')[0] || 'Employee'}
                       </p>
-                      <p style={{ margin: 0, fontSize: '0.66rem', color: '#6E6658' }}>
+                      <p style={{ margin: 0, fontSize: '0.66rem', color: '#647386' }}>
                         In: {punch.checkInTime ? formatTime(punch.checkInTime) : '--'}
                         {punch.checkOutTime ? ` • Out: ${formatTime(punch.checkOutTime)}` : ''}
                       </p>
@@ -6220,8 +6187,8 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
                         title="Edit Attendance"
                         style={{
                           border: 'none',
-                          background: '#EEF2FA',
-                          color: '#172A66',
+                          background: '#EEF4FC',
+                          color: '#08336C',
                           borderRadius: 999,
                           padding: '4px 10px',
                           fontSize: '0.68rem',
@@ -6230,7 +6197,7 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 4,
-                          boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)',
+                          boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)',
                           transition: 'transform 0.1s ease'
                         }}
                       >
@@ -6254,8 +6221,8 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
                         title="Delete Attendance Record"
                         style={{
                           border: 'none',
-                          background: '#F6DCD8',
-                          color: '#A82F22',
+                          background: '#FADCDC',
+                          color: '#B32F2F',
                           borderRadius: 999,
                           padding: '4px 10px',
                           fontSize: '0.68rem',
@@ -6264,7 +6231,7 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 4,
-                          boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)',
+                          boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)',
                           transition: 'transform 0.1s ease'
                         }}
                       >
@@ -6302,8 +6269,8 @@ function LiveAdminDashboardScreen({ onNavigate, onOpenGeofence, onOpenTiming, on
           <span>Reports</span>
         </div>
         <div className="swl-nav-item" onClick={onOpenWhatsAppReport} title="WhatsApp Report">
-          <Icons.WhatsApp size={22} color="#23683D" />
-          <span style={{ color: '#23683D', fontWeight: 500 }}>WhatsApp</span>
+          <Icons.WhatsApp size={22} color="#17744B" />
+          <span style={{ color: '#17744B', fontWeight: 500 }}>WhatsApp</span>
         </div>
         <div className="swl-nav-item" onClick={() => onNavigate('adm_profile')}>
           <Icons.Profile active={false} />
@@ -6449,7 +6416,7 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
             type="button"
             onClick={() => setShowAddModal(true)}
             style={{
-              background: '#23409A',
+              background: '#0B4DA2',
               color: '#FFFFFF',
               border: 'none',
               borderRadius: '8px',
@@ -6465,7 +6432,7 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
 
         {/* Action toast */}
         {actionNotice && (
-          <div style={{ margin: '6px 16px 0 16px', background: '#EDF5EF', border: '1px solid #BAD7C2', color: '#164428', padding: '6px 10px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 500 }}>
+          <div style={{ margin: '6px 16px 0 16px', background: '#ECF7F1', border: '1px solid #AFDDC4', color: '#0E4A30', padding: '6px 10px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 500 }}>
             {actionNotice}
           </div>
         )}
@@ -6508,7 +6475,7 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
         {/* Employee List */}
         <div className="swl-emp-list" style={{ paddingBottom: 16 }}>
           {filtered.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '24px', color: '#9B9282', fontSize: '0.78rem' }}>
+            <div style={{ textAlign: 'center', padding: '24px', color: '#8A97A8', fontSize: '0.78rem' }}>
               No employees match the selected filter.
             </div>
           ) : (
@@ -6526,7 +6493,7 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
                     justifyContent: 'space-between',
                     padding: '9px 12px',
                     opacity: isAccDisabled ? 0.8 : 1,
-                    borderLeft: isAccDisabled ? '3px solid #BC3B2C' : '3px solid #2F7D4B'
+                    borderLeft: isAccDisabled ? '3px solid #C93D3D' : '3px solid #21895A'
                   }}
                 >
                   <div className="swl-emp-item-left" style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
@@ -6537,11 +6504,11 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
                           {emp.name}
                         </p>
                         {isAccDisabled ? (
-                          <span style={{ background: '#F6DCD8', color: '#8C261B', fontSize: '0.58rem', fontWeight: 600, padding: '1px 5px', borderRadius: 4 }}>
+                          <span style={{ background: '#FADCDC', color: '#932626', fontSize: '0.58rem', fontWeight: 600, padding: '1px 5px', borderRadius: 4 }}>
                             Disabled
                           </span>
                         ) : (
-                          <span style={{ background: '#EDF5EF', color: '#1C5532', fontSize: '0.58rem', fontWeight: 600, padding: '1px 5px', borderRadius: 4 }}>
+                          <span style={{ background: '#ECF7F1', color: '#125E3D', fontSize: '0.58rem', fontWeight: 600, padding: '1px 5px', borderRadius: 4 }}>
                             Active
                           </span>
                         )}
@@ -6552,7 +6519,7 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }} onClick={(e) => e.stopPropagation()}>
                     {emp.isAdmin ? (
-                      <span className="swl-badge-pill" style={{ background: '#EEF2FA', color: '#23409A', fontSize: '0.62rem', fontWeight: 600 }}>
+                      <span className="swl-badge-pill" style={{ background: '#EEF4FC', color: '#0B4DA2', fontSize: '0.62rem', fontWeight: 600 }}>
                         Administrator
                       </span>
                     ) : (
@@ -6569,9 +6536,9 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
                           onClick={(e) => handleToggleStatus(e, emp)}
                           title={isAccDisabled ? 'Click to Enable Account' : 'Click to Disable Account'}
                           style={{
-                            background: isAccDisabled ? '#EDF5EF' : '#FBEEEC',
-                            color: isAccDisabled ? '#23683D' : '#A82F22',
-                            border: isAccDisabled ? '1px solid #BAD7C2' : '1px solid #ECB9B1',
+                            background: isAccDisabled ? '#ECF7F1' : '#FDEFEF',
+                            color: isAccDisabled ? '#17744B' : '#B32F2F',
+                            border: isAccDisabled ? '1px solid #AFDDC4' : '1px solid #F3B7B7',
                             borderRadius: 6,
                             padding: '3px 7px',
                             fontSize: '0.62rem',
@@ -6591,9 +6558,9 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
                           }}
                           title={`Permanently delete profile for ${emp.name}`}
                           style={{
-                            background: '#FAF6EC',
-                            color: '#6E6658',
-                            border: '1px solid #E6DCC8',
+                            background: '#F7F9FC',
+                            color: '#647386',
+                            border: '1px solid #E3E8EF',
                             borderRadius: 6,
                             padding: '3px 6px',
                             fontSize: '0.68rem',
@@ -6631,8 +6598,8 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
           <span>Reports</span>
         </div>
         <div className="swl-nav-item" onClick={onOpenWhatsAppReport} title="WhatsApp Report">
-          <Icons.WhatsApp size={22} color="#23683D" />
-          <span style={{ color: '#23683D', fontWeight: 500 }}>WhatsApp</span>
+          <Icons.WhatsApp size={22} color="#17744B" />
+          <span style={{ color: '#17744B', fontWeight: 500 }}>WhatsApp</span>
         </div>
         <div className="swl-nav-item" onClick={() => onNavigate('adm_profile')}>
           <Icons.Profile active={false} />
@@ -6651,7 +6618,7 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'rgba(30, 26, 20, 0.7)',
+            background: 'rgba(20, 28, 40, 0.7)',
             backdropFilter: 'blur(3px)',
             zIndex: 1000,
             display: 'flex',
@@ -6668,19 +6635,19 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
               padding: '22px 20px',
               maxWidth: 320,
               width: '100%',
-              boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)',
+              boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)',
               textAlign: 'center'
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ fontSize: '2.4rem', marginBottom: 6 }}><Glyph k="trash" /></div>
-            <h3 style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 600, color: '#1E1A14' }}>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 600, color: '#141C28' }}>
               Delete Employee?
             </h3>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.74rem', color: '#6E6658', lineHeight: 1.5 }}>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.74rem', color: '#647386', lineHeight: 1.5 }}>
               Are you sure you want to permanently delete profile for <strong>{empToDelete.name || empToDelete.email}</strong>?
               <br />
-              <span style={{ color: '#BC3B2C', fontWeight: 600 }}>This action cannot be undone.</span>
+              <span style={{ color: '#C93D3D', fontWeight: 600 }}>This action cannot be undone.</span>
             </p>
 
             <div style={{ display: 'flex', gap: 10 }}>
@@ -6690,8 +6657,8 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
                 style={{
                   flex: 1,
                   padding: '9px',
-                  background: '#F3EDDF',
-                  color: '#544D41',
+                  background: '#F1F4F8',
+                  color: '#4A586B',
                   border: 'none',
                   borderRadius: 10,
                   fontSize: '0.76rem',
@@ -6707,7 +6674,7 @@ function LiveAdminEmployeesScreen({ onNavigate, onSelectEmployee, officeTiming, 
                 style={{
                   flex: 1,
                   padding: '9px',
-                  background: '#BC3B2C',
+                  background: '#C93D3D',
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: 10,
@@ -6912,7 +6879,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
         </div>
 
         {/* Profile Card */}
-        <div style={{ padding: '14px 16px', background: '#FFFFFF', margin: '10px 16px', borderRadius: 12, border: '1px solid #E6DCC8' }}>
+        <div style={{ padding: '14px 16px', background: '#FFFFFF', margin: '10px 16px', borderRadius: 12, border: '1px solid #E3E8EF' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div style={{ position: 'relative' }}>
               <UserAvatar
@@ -6920,7 +6887,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                 photoURL={userDoc?.photoURL || employee?.photoURL}
                 size={52}
                 fontSize="1.35rem"
-                border={isAccDisabled ? '2px solid #BC3B2C' : '2px solid #23409A'}
+                border={isAccDisabled ? '2px solid #C93D3D' : '2px solid #0B4DA2'}
               />
               <label
                 htmlFor="admin-emp-photo-input"
@@ -6928,7 +6895,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                   position: 'absolute',
                   bottom: -2,
                   right: -2,
-                  background: '#23409A',
+                  background: '#0B4DA2',
                   color: '#FFFFFF',
                   width: 22,
                   height: 22,
@@ -6939,7 +6906,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                   fontSize: '0.62rem',
                   cursor: empPhotoUploading ? 'wait' : 'pointer',
                   border: '2px solid #FFFFFF',
-                  boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)'
+                  boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)'
                 }}
                 title="Admin: Change employee photo"
               >
@@ -6956,27 +6923,27 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 600, color: '#1E1A14' }}>{name}</h4>
+                <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 600, color: '#141C28' }}>{name}</h4>
                 {isAccDisabled ? (
-                  <span style={{ background: '#F6DCD8', color: '#8C261B', padding: '1px 6px', borderRadius: 4, fontSize: '0.6rem', fontWeight: 600 }}>
+                  <span style={{ background: '#FADCDC', color: '#932626', padding: '1px 6px', borderRadius: 4, fontSize: '0.6rem', fontWeight: 600 }}>
                     Disabled
                   </span>
                 ) : (
-                  <span style={{ background: '#EDF5EF', color: '#1C5532', padding: '1px 6px', borderRadius: 4, fontSize: '0.6rem', fontWeight: 600 }}>
+                  <span style={{ background: '#ECF7F1', color: '#125E3D', padding: '1px 6px', borderRadius: 4, fontSize: '0.6rem', fontWeight: 600 }}>
                     Active
                   </span>
                 )}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 3 }}>
-                <span style={{ background: '#EEF2FA', color: '#23409A', padding: '1px 6px', borderRadius: 4, fontSize: '0.62rem', fontWeight: 500 }}>
+                <span style={{ background: '#EEF4FC', color: '#0B4DA2', padding: '1px 6px', borderRadius: 4, fontSize: '0.62rem', fontWeight: 500 }}>
                   {empId}
                 </span>
-                <span style={{ fontSize: '0.68rem', color: '#6E6658' }}>{role}</span>
+                <span style={{ fontSize: '0.68rem', color: '#647386' }}>{role}</span>
                 <label
                   htmlFor="admin-emp-photo-input"
                   style={{
                     fontSize: '0.62rem',
-                    color: '#23409A',
+                    color: '#0B4DA2',
                     cursor: 'pointer',
                     fontWeight: 500,
                     textDecoration: 'underline'
@@ -6988,7 +6955,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
             </div>
           </div>
 
-          <div style={{ marginTop: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: '0.68rem', color: '#544D41', background: '#FAF6EC', padding: '8px 10px', borderRadius: 8 }}>
+          <div style={{ marginTop: 10, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, fontSize: '0.68rem', color: '#4A586B', background: '#F7F9FC', padding: '8px 10px', borderRadius: 8 }}>
             <div><Glyph k="mail" /> <strong>Email:</strong> {email}</div>
             <div><Glyph k="phone" /> <strong>Phone:</strong> {phone}</div>
           </div>
@@ -6996,7 +6963,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
 
         {/* Action notification */}
         {detailNotice && (
-          <div style={{ margin: '0 16px 8px 16px', background: '#EDF5EF', border: '1px solid #BAD7C2', color: '#164428', padding: '7px 12px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 500 }}>
+          <div style={{ margin: '0 16px 8px 16px', background: '#ECF7F1', border: '1px solid #AFDDC4', color: '#0E4A30', padding: '7px 12px', borderRadius: 8, fontSize: '0.72rem', fontWeight: 500 }}>
             {detailNotice}
           </div>
         )}
@@ -7008,22 +6975,22 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
           const hardwareId = userDoc?.boundHardwareModelId || userDoc?.boundDeviceFingerprint || ''
 
           return (
-            <div style={{ margin: '0 16px 8px 16px', background: isBound ? '#EDF5EF' : '#F4F0FA', border: isBound ? '1px solid #BAD7C2' : '1px solid #D4C5EB', borderRadius: 12, padding: '12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ margin: '0 16px 8px 16px', background: isBound ? '#ECF7F1' : '#FFF6E8', border: isBound ? '1px solid #AFDDC4' : '1px solid #F9D499', borderRadius: 12, padding: '12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{ fontSize: '1.2rem' }}><Glyph k="phone" /></span>
                   <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 600, color: isBound ? '#164428' : '#3B2867' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 600, color: isBound ? '#0E4A30' : '#713F0B' }}>
                       {isBound ? 'Registered Phone (Locked)' : 'No Phone Bound'}
                     </div>
-                    <div style={{ fontSize: '0.64rem', color: isBound ? '#1C5532' : '#4A3282' }}>
+                    <div style={{ fontSize: '0.64rem', color: isBound ? '#125E3D' : '#8F510B' }}>
                       {isBound ? phoneModel : 'Pending first employee login on personal phone'}
                     </div>
                   </div>
                 </div>
                 <span style={{
-                  background: isBound ? '#DCEBE0' : '#E9E1F5',
-                  color: isBound ? '#164428' : '#3B2867',
+                  background: isBound ? '#D7EFE2' : '#FDEBCC',
+                  color: isBound ? '#0E4A30' : '#713F0B',
                   fontSize: '0.62rem',
                   fontWeight: 600,
                   padding: '2px 8px',
@@ -7034,13 +7001,13 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
               </div>
 
               {isBound && (
-                <div style={{ fontSize: '0.65rem', color: '#3A342B', background: '#FFFFFF', padding: '8px 10px', borderRadius: 8, border: '1px solid #E6DCC8', display: 'flex', flexDirection: 'column', gap: 4 }}>
+                <div style={{ fontSize: '0.65rem', color: '#334155', background: '#FFFFFF', padding: '8px 10px', borderRadius: 8, border: '1px solid #E3E8EF', display: 'flex', flexDirection: 'column', gap: 4 }}>
                   <div><strong>Phone Model:</strong> {phoneModel}</div>
                   {hardwareId && (
-                    <div><strong>Hardware Model ID:</strong> <code style={{ fontSize: '0.65rem', background: '#F3EDDF', padding: '1px 5px', borderRadius: 4, color: '#1E1A14' }}>{hardwareId}</code></div>
+                    <div><strong>Hardware Model ID:</strong> <code style={{ fontSize: '0.65rem', background: '#F1F4F8', padding: '1px 5px', borderRadius: 4, color: '#141C28' }}>{hardwareId}</code></div>
                   )}
                   {userDoc?.boundDeviceId && (
-                    <div style={{ wordBreak: 'break-all', color: '#6E6658' }}><strong>Device UUID:</strong> {userDoc.boundDeviceId}</div>
+                    <div style={{ wordBreak: 'break-all', color: '#647386' }}><strong>Device UUID:</strong> {userDoc.boundDeviceId}</div>
                   )}
                 </div>
               )}
@@ -7053,9 +7020,9 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                   style={{
                     width: '100%',
                     padding: '8px',
-                    background: '#FBEEEC',
-                    color: '#A82F22',
-                    border: '1px solid #ECB9B1',
+                    background: '#FDEFEF',
+                    color: '#B32F2F',
+                    border: '1px solid #F3B7B7',
                     borderRadius: 8,
                     fontSize: '0.72rem',
                     fontWeight: 500,
@@ -7065,7 +7032,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                   {deviceResetting ? 'Resetting Device Lock...' : 'Reset Device Binding (Employee Changed Phone)'}
                 </button>
               ) : (
-                <div style={{ fontSize: '0.64rem', color: '#4A3282', fontStyle: 'italic' }}>
+                <div style={{ fontSize: '0.64rem', color: '#8F510B', fontStyle: 'italic' }}>
                   Jab employee apne phone se pehli baar login karega, uska phone model aur hardware ID is account se permanently link ho jayenge.
                 </div>
               )}
@@ -7075,43 +7042,43 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
 
         {/* Account Access & Status Control Card */}
         {isAccDisabled ? (
-          <div style={{ margin: '0 16px 8px 16px', background: '#FBEEEC', border: '1px solid #ECB9B1', borderRadius: 12, padding: '12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ margin: '0 16px 8px 16px', background: '#FDEFEF', border: '1px solid #F3B7B7', borderRadius: 12, padding: '12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ fontSize: '1.2rem' }}><Glyph k="block" /></span>
                 <div>
-                  <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#711F16' }}>Account Deactivated</div>
-                  <div style={{ fontSize: '0.64rem', color: '#8C261B' }}>Employee is blocked from clocking in & mobile actions.</div>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#761F1F' }}>Account Deactivated</div>
+                  <div style={{ fontSize: '0.64rem', color: '#932626' }}>Employee is blocked from clocking in & mobile actions.</div>
                 </div>
               </div>
-              <span style={{ background: '#F6DCD8', color: '#711F16', fontSize: '0.62rem', fontWeight: 600, padding: '2px 8px', borderRadius: 999 }}>Disabled</span>
+              <span style={{ background: '#FADCDC', color: '#761F1F', fontSize: '0.62rem', fontWeight: 600, padding: '2px 8px', borderRadius: 999 }}>Disabled</span>
             </div>
             <button
               type="button"
               disabled={statusUpdating}
               onClick={handleToggleStatus}
-              style={{ width: '100%', padding: '8px', background: '#23683D', color: '#FFFFFF', border: 'none', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, cursor: 'pointer' }}
+              style={{ width: '100%', padding: '8px', background: '#17744B', color: '#FFFFFF', border: 'none', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, cursor: 'pointer' }}
             >
               {statusUpdating ? 'Updating...' : '✓ Re-Enable Employee Portal Access'}
             </button>
           </div>
         ) : (
-          <div style={{ margin: '0 16px 8px 16px', background: '#EDF5EF', border: '1px solid #BAD7C2', borderRadius: 12, padding: '12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <div style={{ margin: '0 16px 8px 16px', background: '#ECF7F1', border: '1px solid #AFDDC4', borderRadius: 12, padding: '12px', display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ fontSize: '1.2rem' }}><Glyph k="dot" /></span>
                 <div>
-                  <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#164428' }}>Account Active</div>
-                  <div style={{ fontSize: '0.64rem', color: '#1C5532' }}>Employee has verified access to check in and apply leaves.</div>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#0E4A30' }}>Account Active</div>
+                  <div style={{ fontSize: '0.64rem', color: '#125E3D' }}>Employee has verified access to check in and apply leaves.</div>
                 </div>
               </div>
-              <span style={{ background: '#DCEBE0', color: '#164428', fontSize: '0.62rem', fontWeight: 600, padding: '2px 8px', borderRadius: 999 }}>Active</span>
+              <span style={{ background: '#D7EFE2', color: '#0E4A30', fontSize: '0.62rem', fontWeight: 600, padding: '2px 8px', borderRadius: 999 }}>Active</span>
             </div>
             <button
               type="button"
               disabled={statusUpdating}
               onClick={handleToggleStatus}
-              style={{ width: '100%', padding: '8px', background: '#FBEEEC', color: '#A82F22', border: '1px solid #ECB9B1', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, cursor: 'pointer' }}
+              style={{ width: '100%', padding: '8px', background: '#FDEFEF', color: '#B32F2F', border: '1px solid #F3B7B7', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, cursor: 'pointer' }}
             >
               {statusUpdating ? 'Updating...' : 'Deactivate / Disable Employee Access'}
             </button>
@@ -7134,8 +7101,8 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
         {tab === 'schedule' && (
           <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
             {/* Month Filter Selector */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#FAF6EC', border: '1px solid #E6DCC8', padding: '6px 12px', borderRadius: 10 }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#3A342B' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#F7F9FC', border: '1px solid #E3E8EF', padding: '6px 12px', borderRadius: 10 }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#334155' }}>
                 Month:
               </span>
               <select
@@ -7146,9 +7113,9 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                   fontWeight: 500,
                   padding: '4px 8px',
                   borderRadius: 6,
-                  border: '1px solid #D3C6AC',
+                  border: '1px solid #CBD3DE',
                   background: '#FFFFFF',
-                  color: '#1E1A14'
+                  color: '#141C28'
                 }}
               >
                 {availableMonths.map(m => (
@@ -7159,33 +7126,33 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
 
             {/* Quick Metrics Bar */}
             <div style={{ display: 'flex', gap: 6 }}>
-              <div style={{ flex: 1, background: '#EDF5EF', border: '1px solid #BAD7C2', padding: '6px 4px', borderRadius: 8, textAlign: 'center' }}>
-                <div style={{ fontSize: '0.58rem', color: '#164428', fontWeight: 500 }}>PRESENT</div>
-                <div style={{ fontSize: '0.95rem', color: '#1C5532', fontWeight: 600 }}>{empScheduleData.presentCount}</div>
+              <div style={{ flex: 1, background: '#ECF7F1', border: '1px solid #AFDDC4', padding: '6px 4px', borderRadius: 8, textAlign: 'center' }}>
+                <div style={{ fontSize: '0.58rem', color: '#0E4A30', fontWeight: 500 }}>PRESENT</div>
+                <div style={{ fontSize: '0.95rem', color: '#125E3D', fontWeight: 600 }}>{empScheduleData.presentCount}</div>
               </div>
-              <div style={{ flex: 1, background: '#EEF2FA', border: '1px solid #C3CFEA', padding: '6px 4px', borderRadius: 8, textAlign: 'center' }}>
-                <div style={{ fontSize: '0.58rem', color: '#1C347F', fontWeight: 500 }}>HOLIDAYS</div>
-                <div style={{ fontSize: '0.95rem', color: '#23409A', fontWeight: 600 }}>{empScheduleData.holidayCount}</div>
+              <div style={{ flex: 1, background: '#EEF4FC', border: '1px solid #B9D0F0', padding: '6px 4px', borderRadius: 8, textAlign: 'center' }}>
+                <div style={{ fontSize: '0.58rem', color: '#093F86', fontWeight: 500 }}>HOLIDAYS</div>
+                <div style={{ fontSize: '0.95rem', color: '#0B4DA2', fontWeight: 600 }}>{empScheduleData.holidayCount}</div>
               </div>
-              <div style={{ flex: 1, background: '#FBEEEC', border: '1px solid #ECB9B1', padding: '6px 4px', borderRadius: 8, textAlign: 'center' }}>
-                <div style={{ fontSize: '0.58rem', color: '#711F16', fontWeight: 500 }}>ABSENT</div>
-                <div style={{ fontSize: '0.95rem', color: '#A82F22', fontWeight: 600 }}>{empScheduleData.absentCount}</div>
+              <div style={{ flex: 1, background: '#FDEFEF', border: '1px solid #F3B7B7', padding: '6px 4px', borderRadius: 8, textAlign: 'center' }}>
+                <div style={{ fontSize: '0.58rem', color: '#761F1F', fontWeight: 500 }}>ABSENT</div>
+                <div style={{ fontSize: '0.95rem', color: '#B32F2F', fontWeight: 600 }}>{empScheduleData.absentCount}</div>
               </div>
-              <div style={{ flex: 1, background: '#EEF2FA', border: '1px solid #C3CFEA', padding: '6px 4px', borderRadius: 8, textAlign: 'center' }}>
-                <div style={{ fontSize: '0.58rem', color: '#172A66', fontWeight: 500 }}>WORK TARGET</div>
-                <div style={{ fontSize: '0.95rem', color: '#23409A', fontWeight: 600 }}>{empScheduleData.effectiveWorkingDays}d</div>
+              <div style={{ flex: 1, background: '#EEF4FC', border: '1px solid #B9D0F0', padding: '6px 4px', borderRadius: 8, textAlign: 'center' }}>
+                <div style={{ fontSize: '0.58rem', color: '#08336C', fontWeight: 500 }}>WORK TARGET</div>
+                <div style={{ fontSize: '0.95rem', color: '#0B4DA2', fontWeight: 600 }}>{empScheduleData.effectiveWorkingDays}d</div>
               </div>
             </div>
 
             {/* Month Festivals / Holidays Box */}
             {monthHolidays.length > 0 && (
-              <div style={{ background: '#EEF2FA', border: '1px solid #C3CFEA', borderRadius: 10, padding: '8px 12px' }}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#1C347F', marginBottom: 4 }}>
+              <div style={{ background: '#EEF4FC', border: '1px solid #B9D0F0', borderRadius: 10, padding: '8px 12px' }}>
+                <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#093F86', marginBottom: 4 }}>
                   Official Festival Holidays this Month:
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                   {monthHolidays.map((h, i) => (
-                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#12214F' }}>
+                    <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: '#062855' }}>
                       <span>{h.icon || ''} <strong>{h.name}</strong></span>
                       <span style={{ fontWeight: 500 }}>{new Date(h.date + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', weekday: 'short' })} • Holiday Off</span>
                     </div>
@@ -7196,7 +7163,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
 
             {/* Portal Launch Info Banner for Nov 2026 */}
             {selectedMonth === '2026-11' && (
-              <div style={{ background: '#EEF2FA', border: '1px solid #C3CFEA', borderRadius: 10, padding: '8px 12px', fontSize: '0.68rem', color: '#172A66', lineHeight: 1.4 }}>
+              <div style={{ background: '#EEF4FC', border: '1px solid #B9D0F0', borderRadius: 10, padding: '8px 12px', fontSize: '0.68rem', color: '#08336C', lineHeight: 1.4 }}>
                 <Glyph k="info" /> <strong>Portal Launch (18 Nov):</strong> Online attendance launched on <strong>18 Nov 2026</strong>. Days before 18 Nov (1–17 Nov) are marked as <em>Pre-Portal</em> and not counted as absent.
               </div>
             )}
@@ -7210,35 +7177,35 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                 const isNotJoined = day.status === 'NOT_JOINED'
 
                 let cardBg = '#FFFFFF'
-                let cardBorder = '#E6DCC8'
-                let badgeBg = '#FBEEEC'
-                let badgeColor = '#A82F22'
-                let badgeBorder = '#ECB9B1'
+                let cardBorder = '#E3E8EF'
+                let badgeBg = '#FDEFEF'
+                let badgeColor = '#B32F2F'
+                let badgeBorder = '#F3B7B7'
                 let badgeText = '✕ Absent'
 
                 if (isP) {
-                  badgeBg = '#EDF5EF'
-                  badgeColor = '#23683D'
-                  badgeBorder = '#BAD7C2'
+                  badgeBg = '#ECF7F1'
+                  badgeColor = '#17744B'
+                  badgeBorder = '#AFDDC4'
                   badgeText = '✓ Present'
                 } else if (isH) {
-                  cardBg = '#EEF2FA'
-                  cardBorder = '#C3CFEA'
-                  badgeBg = '#DFE6F4'
-                  badgeColor = '#1C347F'
-                  badgeBorder = '#9DB0DC'
+                  cardBg = '#EEF4FC'
+                  cardBorder = '#B9D0F0'
+                  badgeBg = '#DCE8F8'
+                  badgeColor = '#093F86'
+                  badgeBorder = '#8CB0E3'
                   badgeText = `Holiday: ${day.holiday?.name || 'Off Day'}`
                 } else if (isPrePortal) {
-                  cardBg = '#FAF6EC'
-                  cardBorder = '#E6DCC8'
-                  badgeBg = '#F3EDDF'
-                  badgeColor = '#6E6658'
-                  badgeBorder = '#D3C6AC'
+                  cardBg = '#F7F9FC'
+                  cardBorder = '#E3E8EF'
+                  badgeBg = '#F1F4F8'
+                  badgeColor = '#647386'
+                  badgeBorder = '#CBD3DE'
                   badgeText = '— Pre-Portal (Go-Live 18 Nov)'
                 } else if (isNotJoined) {
-                  badgeBg = '#FAF6EC'
-                  badgeColor = '#6E6658'
-                  badgeBorder = '#E6DCC8'
+                  badgeBg = '#F7F9FC'
+                  badgeColor = '#647386'
+                  badgeBorder = '#E3E8EF'
                   badgeText = '— Pre-Joining'
                 }
 
@@ -7256,11 +7223,11 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.74rem', fontWeight: 500, color: '#1E1A14' }}>
+                      <div style={{ fontSize: '0.74rem', fontWeight: 500, color: '#141C28' }}>
                         {new Date(day.date + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                        <span style={{ marginLeft: 6, fontSize: '0.66rem', color: '#6E6658', fontWeight: 600 }}>({day.weekdayFull})</span>
+                        <span style={{ marginLeft: 6, fontSize: '0.66rem', color: '#647386', fontWeight: 600 }}>({day.weekdayFull})</span>
                       </div>
-                      <div style={{ fontSize: '0.64rem', color: '#6E6658' }}>
+                      <div style={{ fontSize: '0.64rem', color: '#647386' }}>
                         {isP && day.checkInTime ? `In: ${formatTime(day.checkInTime)}${day.checkOutTime ? ` | Out: ${formatTime(day.checkOutTime)}` : ' (Ongoing)'}` : isH ? 'Official Festival Holiday (Not Absent)' : isPrePortal ? 'Digital Portal launched on 18 Nov (Not Absent)' : isNotJoined ? 'Before Joining Date' : 'No punch recorded'}
                       </div>
                     </div>
@@ -7287,7 +7254,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
 
         {tab === 'attendance' && (
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '4px 16px 8px 16px' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#3A342B' }}>
+            <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#334155' }}>
               Attendance Records ({records.length})
             </span>
             <button
@@ -7302,9 +7269,9 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                 }
               })}
               style={{
-                border: '1px solid #23409A',
-                background: '#EEF2FA',
-                color: '#23409A',
+                border: '1px solid #0B4DA2',
+                background: '#EEF4FC',
+                color: '#0B4DA2',
                 fontSize: '0.68rem',
                 fontWeight: 600,
                 padding: '3px 9px',
@@ -7323,7 +7290,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
         {tab === 'attendance' && (
           <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
             {records.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px 10px', color: '#9B9282', fontSize: '0.8rem' }}>
+              <div style={{ textAlign: 'center', padding: '24px 10px', color: '#8A97A8', fontSize: '0.8rem' }}>
                 No punch records found for this month.
               </div>
             ) : (
@@ -7332,7 +7299,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                 const outUrl = r.checkOutSelfieUrl || r.checkOutPhotoUrl
                 const loc = r.checkInLocation || r.location
                 return (
-                  <div key={r.id || i} style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '8px 10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                  <div key={r.id || i} style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '8px 10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <SelfiePairThumbs
                         inUrl={inUrl}
@@ -7347,8 +7314,8 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                         size={32}
                       />
                       <div>
-                        <div style={{ fontSize: '0.74rem', fontWeight: 500, color: '#1E1A14' }}>{r.date}</div>
-                        <div style={{ fontSize: '0.66rem', color: '#6E6658' }}>
+                        <div style={{ fontSize: '0.74rem', fontWeight: 500, color: '#141C28' }}>{r.date}</div>
+                        <div style={{ fontSize: '0.66rem', color: '#647386' }}>
                           {r.checkInTime ? formatTime(r.checkInTime) : '-'} - {r.checkOutTime ? formatTime(r.checkOutTime) : 'Ongoing'}
                         </div>
                       </div>
@@ -7371,9 +7338,9 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                           onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'edit', record: r })}
                           title="Edit Attendance Record"
                           style={{
-                            border: '1px solid #D3C6AC',
-                            background: '#FAF6EC',
-                            color: '#23409A',
+                            border: '1px solid #CBD3DE',
+                            background: '#F7F9FC',
+                            color: '#0B4DA2',
                             borderRadius: 5,
                             padding: '2px 6px',
                             fontSize: '0.64rem',
@@ -7400,9 +7367,9 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                           }}
                           title="Delete Attendance Record"
                           style={{
-                            border: '1px solid #ECB9B1',
-                            background: '#FBEEEC',
-                            color: '#A82F22',
+                            border: '1px solid #F3B7B7',
+                            background: '#FDEFEF',
+                            color: '#B32F2F',
                             borderRadius: 5,
                             padding: '2px 6px',
                             fontSize: '0.64rem',
@@ -7427,19 +7394,19 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
         {tab === 'leave' && (
           <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 6 }}>
             {leaves.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px 10px', color: '#9B9282', fontSize: '0.8rem' }}>
+              <div style={{ textAlign: 'center', padding: '24px 10px', color: '#8A97A8', fontSize: '0.8rem' }}>
                 No leave requests found for this employee.
               </div>
             ) : (
               leaves.map((l) => (
-                <div key={l.id} style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 10, padding: '10px 12px' }}>
+                <div key={l.id} style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 10, padding: '10px 12px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 500, color: '#1E1A14' }}>{l.type || 'Leave'} ({l.days || 1}d)</span>
+                    <span style={{ fontSize: '0.74rem', fontWeight: 500, color: '#141C28' }}>{l.type || 'Leave'} ({l.days || 1}d)</span>
                     <span className={`swl-badge-pill ${l.status === 'approved' ? 'green' : l.status === 'rejected' ? 'red' : 'yellow'}`}>
                       {l.status ? l.status.toUpperCase() : 'PENDING'}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.66rem', color: '#6E6658' }}>
+                  <div style={{ fontSize: '0.66rem', color: '#647386' }}>
                     {l.startDate} to {l.endDate} {l.reason ? `• ${l.reason}` : ''}
                   </div>
                 </div>
@@ -7449,15 +7416,15 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
         )}
 
         {/* Danger Zone: Delete Employee */}
-        <div style={{ margin: '14px 16px 16px 16px', background: '#F4F0FA', border: '1px dashed #B7A0DC', borderRadius: 12, padding: '10px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div style={{ margin: '14px 16px 16px 16px', background: '#FFF6E8', border: '1px dashed #F2B65C', borderRadius: 12, padding: '10px 12px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div>
-            <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#3B2867' }}>Permanent Deletion</div>
-            <div style={{ fontSize: '0.64rem', color: '#4A3282' }}>Completely wipe user account and credentials.</div>
+            <div style={{ fontSize: '0.74rem', fontWeight: 600, color: '#713F0B' }}>Permanent Deletion</div>
+            <div style={{ fontSize: '0.64rem', color: '#8F510B' }}>Completely wipe user account and credentials.</div>
           </div>
           <button
             type="button"
             onClick={() => setShowDeleteModal(true)}
-            style={{ padding: '6px 12px', background: '#A82F22', color: '#FFFFFF', border: 'none', borderRadius: 8, fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer' }}
+            style={{ padding: '6px 12px', background: '#B32F2F', color: '#FFFFFF', border: 'none', borderRadius: 8, fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer' }}
           >
             Delete
           </button>
@@ -7483,8 +7450,8 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
           <span>Reports</span>
         </div>
         <div className="swl-nav-item" onClick={onOpenWhatsAppReport} title="WhatsApp Report">
-          <Icons.WhatsApp size={22} color="#23683D" />
-          <span style={{ color: '#23683D', fontWeight: 500 }}>WhatsApp</span>
+          <Icons.WhatsApp size={22} color="#17744B" />
+          <span style={{ color: '#17744B', fontWeight: 500 }}>WhatsApp</span>
         </div>
         <div className="swl-nav-item" onClick={() => onNavigate('adm_profile')}>
           <Icons.Profile active={false} />
@@ -7498,7 +7465,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'rgba(30, 26, 20, 0.7)',
+            background: 'rgba(20, 28, 40, 0.7)',
             backdropFilter: 'blur(3px)',
             zIndex: 1000,
             display: 'flex',
@@ -7515,19 +7482,19 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
               padding: '22px 20px',
               maxWidth: 320,
               width: '100%',
-              boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)',
+              boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)',
               textAlign: 'center'
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ fontSize: '2.4rem', marginBottom: 6 }}><Glyph k="trash" /></div>
-            <h3 style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 600, color: '#1E1A14' }}>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 600, color: '#141C28' }}>
               Delete Employee?
             </h3>
-            <p style={{ margin: '0 0 16px 0', fontSize: '0.74rem', color: '#6E6658', lineHeight: 1.5 }}>
+            <p style={{ margin: '0 0 16px 0', fontSize: '0.74rem', color: '#647386', lineHeight: 1.5 }}>
               Are you sure you want to permanently delete profile for <strong>{name}</strong>?
               <br />
-              <span style={{ color: '#BC3B2C', fontWeight: 600 }}>This will erase this user from the directory.</span>
+              <span style={{ color: '#C93D3D', fontWeight: 600 }}>This will erase this user from the directory.</span>
             </p>
 
             <div style={{ display: 'flex', gap: 10 }}>
@@ -7537,8 +7504,8 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                 style={{
                   flex: 1,
                   padding: '9px',
-                  background: '#F3EDDF',
-                  color: '#544D41',
+                  background: '#F1F4F8',
+                  color: '#4A586B',
                   border: 'none',
                   borderRadius: 10,
                   fontSize: '0.76rem',
@@ -7554,7 +7521,7 @@ function LiveEmployeeDetailsScreen({ employee, onNavigate, onViewSelfie, origin,
                 style={{
                   flex: 1,
                   padding: '9px',
-                  background: '#BC3B2C',
+                  background: '#C93D3D',
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: 10,
@@ -7663,7 +7630,7 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
 
         {/* Action Header with Count & Clear Tab Records Button */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 16px 4px' }}>
-          <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#6E6658' }}>
+          <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#647386' }}>
             {currentList.length} {tab} Request{currentList.length === 1 ? '' : 's'}
           </span>
           {currentList.length > 0 && (
@@ -7671,9 +7638,9 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
               type="button"
               onClick={handleClearTabRecords}
               style={{
-                background: '#FBEEEC',
-                color: '#A82F22',
-                border: '1px solid #ECB9B1',
+                background: '#FDEFEF',
+                color: '#B32F2F',
+                border: '1px solid #F3B7B7',
                 borderRadius: 6,
                 padding: '3px 8px',
                 fontSize: '0.66rem',
@@ -7693,7 +7660,7 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
         {/* List */}
         <div className="swl-approvals-list" style={{ padding: '0 16px 16px' }}>
           {currentList.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '36px 10px', color: '#9B9282', fontSize: '0.8rem' }}>
+            <div style={{ textAlign: 'center', padding: '36px 10px', color: '#8A97A8', fontSize: '0.8rem' }}>
               No {tab.toLowerCase()} leave requests found.
             </div>
           ) : (
@@ -7703,10 +7670,10 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <UserAvatar name={item.userName || item.userEmail} size={34} fontSize="0.75rem" />
                     <div>
-                      <p style={{ margin: '0 0 2px 0', fontSize: '0.84rem', fontWeight: 600, color: '#1E1A14' }}>
+                      <p style={{ margin: '0 0 2px 0', fontSize: '0.84rem', fontWeight: 600, color: '#141C28' }}>
                         {item.userName || item.userEmail?.split('@')[0] || 'Employee'}
                       </p>
-                      <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 600, color: '#23409A' }}>
+                      <p style={{ margin: 0, fontSize: '0.68rem', fontWeight: 600, color: '#0B4DA2' }}>
                         {item.leaveType ? (item.leaveType.charAt(0).toUpperCase() + item.leaveType.slice(1) + ' Leave') : 'Leave'}
                       </p>
                     </div>
@@ -7717,11 +7684,11 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                 </div>
 
                 {/* Target Leave Dates */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#FAF6EC', padding: '6px 10px', borderRadius: 8, border: '1px solid #E6DCC8', margin: '6px 0 4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#F7F9FC', padding: '6px 10px', borderRadius: 8, border: '1px solid #E3E8EF', margin: '6px 0 4px' }}>
                   <span style={{ fontSize: '0.82rem' }}><Glyph k="calendar" /></span>
                   <div>
-                    <span style={{ fontSize: '0.64rem', color: '#6E6658', display: 'block' }}>Leave Dates:</span>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 500, color: '#1E1A14' }}>
+                    <span style={{ fontSize: '0.64rem', color: '#647386', display: 'block' }}>Leave Dates:</span>
+                    <span style={{ fontSize: '0.74rem', fontWeight: 500, color: '#141C28' }}>
                       {formatLeaveTargetDates(item.startDate, item.endDate)}
                     </span>
                   </div>
@@ -7729,15 +7696,15 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
 
                 {/* Request Applied Date & Time */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: 5, margin: '4px 0 6px 2px' }}>
-                  <span style={{ fontSize: '0.66rem', color: '#6E6658' }}>Requested on:</span>
-                  <span style={{ fontSize: '0.68rem', fontWeight: 600, color: '#3A342B' }}>
+                  <span style={{ fontSize: '0.66rem', color: '#647386' }}>Requested on:</span>
+                  <span style={{ fontSize: '0.68rem', fontWeight: 600, color: '#334155' }}>
                     {formatLeaveRequestDateTime(item.createdAt)}
                   </span>
                 </div>
 
                 {/* Reason */}
                 {item.reason && (
-                  <div style={{ fontSize: '0.72rem', color: '#544D41', fontStyle: 'italic', margin: '4px 0 8px 2px' }}>
+                  <div style={{ fontSize: '0.72rem', color: '#4A586B', fontStyle: 'italic', margin: '4px 0 8px 2px' }}>
                     "{item.reason}"
                   </div>
                 )}
@@ -7745,15 +7712,15 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                 {/* Rejection Reason display if rejected */}
                 {item.status === 'rejected' && (item.rejectionReason || item.adminNote) && (
                   <div style={{
-                    background: '#FBEEEC',
-                    border: '1px solid #DF8E82',
+                    background: '#FDEFEF',
+                    border: '1px solid #E98A8A',
                     borderRadius: 8,
                     padding: '6px 10px',
                     margin: '4px 0 8px 2px',
                     fontSize: '0.7rem',
-                    color: '#711F16'
+                    color: '#761F1F'
                   }}>
-                    <strong style={{ color: '#8C261B' }}>Rejection Reason:</strong> {item.rejectionReason || item.adminNote}
+                    <strong style={{ color: '#932626' }}>Rejection Reason:</strong> {item.rejectionReason || item.adminNote}
                   </div>
                 )}
 
@@ -7762,9 +7729,9 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                     type="button"
                     onClick={() => setSelectedProofModal(item.proofPhotoUrl)}
                     style={{
-                      border: '1px solid #6E4BAE',
-                      background: '#F4F0FA',
-                      color: '#4A3282',
+                      border: '1px solid #CC7A12',
+                      background: '#FFF6E8',
+                      color: '#8F510B',
                       padding: '3px 8px',
                       borderRadius: 6,
                       fontSize: '0.68rem',
@@ -7778,7 +7745,7 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                 )}
 
                 {/* Bottom action row with Approve / Reject and Delete */}
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 8, paddingTop: 6, borderTop: '1px solid #F3EDDF' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginTop: 8, paddingTop: 6, borderTop: '1px solid #F1F4F8' }}>
                   <div>
                     {item.status === 'pending' ? (
                       <div className="swl-approval-actions" style={{ margin: 0, gap: 6 }}>
@@ -7796,7 +7763,7 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                         </button>
                       </div>
                     ) : (
-                      <span style={{ fontSize: '0.64rem', color: '#6E6658' }}>
+                      <span style={{ fontSize: '0.64rem', color: '#647386' }}>
                         {item.reviewedByName ? `✓ Reviewed by ${item.reviewedByName}` : '✓ Reviewed'}
                       </span>
                     )}
@@ -7807,9 +7774,9 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                     type="button"
                     onClick={() => handleDeleteLeave(item.id, item.userName)}
                     style={{
-                      border: '1px solid #ECB9B1',
-                      background: '#FBEEEC',
-                      color: '#A82F22',
+                      border: '1px solid #F3B7B7',
+                      background: '#FDEFEF',
+                      color: '#B32F2F',
                       padding: '3px 8px',
                       borderRadius: 6,
                       fontSize: '0.66rem',
@@ -7849,8 +7816,8 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
           <span>Reports</span>
         </div>
         <div className="swl-nav-item" onClick={onOpenWhatsAppReport} title="WhatsApp Report">
-          <Icons.WhatsApp size={22} color="#23683D" />
-          <span style={{ color: '#23683D', fontWeight: 500 }}>WhatsApp</span>
+          <Icons.WhatsApp size={22} color="#17744B" />
+          <span style={{ color: '#17744B', fontWeight: 500 }}>WhatsApp</span>
         </div>
         <div className="swl-nav-item" onClick={() => onNavigate('adm_profile')}>
           <Icons.Profile active={false} />
@@ -7877,7 +7844,7 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
             <h4 style={{ margin: '0 0 10px 0', fontSize: '0.9rem' }}>Medical Proof Document</h4>
             <img src={selectedProofModal} alt="Medical Proof" style={{ maxWidth: '100%', maxHeight: '350px', borderRadius: 8, objectFit: 'contain' }} />
             <button
-              style={{ marginTop: 12, padding: '6px 14px', background: '#23409A', color: '#FFFFFF', border: 'none', borderRadius: 8, cursor: 'pointer' }}
+              style={{ marginTop: 12, padding: '6px 14px', background: '#0B4DA2', color: '#FFFFFF', border: 'none', borderRadius: 8, cursor: 'pointer' }}
               onClick={() => setSelectedProofModal(null)}
             >
               Close
@@ -7892,7 +7859,7 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
           style={{
             position: 'fixed',
             inset: 0,
-            background: 'rgba(30, 26, 20, 0.7)',
+            background: 'rgba(20, 28, 40, 0.7)',
             backdropFilter: 'blur(3px)',
             zIndex: 9999,
             display: 'flex',
@@ -7909,23 +7876,23 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
               padding: '20px 22px',
               maxWidth: 380,
               width: '100%',
-              boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)'
+              boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)'
             }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
               <span style={{ fontSize: '1.4rem' }}><Glyph k="edit" /></span>
               <div>
-                <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 600, color: '#1E1A14' }}>
+                <h3 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 600, color: '#141C28' }}>
                   Reject Leave Request
                 </h3>
-                <p style={{ margin: 0, fontSize: '0.7rem', color: '#6E6658' }}>
+                <p style={{ margin: 0, fontSize: '0.7rem', color: '#647386' }}>
                   Employee: <strong>{rejectingLeave.userName || rejectingLeave.userEmail}</strong>
                 </p>
               </div>
             </div>
 
-            <p style={{ margin: '8px 0 10px 0', fontSize: '0.74rem', color: '#544D41', lineHeight: 1.4 }}>
+            <p style={{ margin: '8px 0 10px 0', fontSize: '0.74rem', color: '#4A586B', lineHeight: 1.4 }}>
               Please state the reason for rejecting this leave request. This will be visible to the employee:
             </p>
 
@@ -7939,13 +7906,13 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                 width: '100%',
                 padding: '10px 12px',
                 borderRadius: 10,
-                border: '1.5px solid #D3C6AC',
+                border: '1.5px solid #CBD3DE',
                 fontSize: '0.8rem',
                 outline: 'none',
                 resize: 'none',
                 boxSizing: 'border-box',
                 fontFamily: 'inherit',
-                color: '#1E1A14'
+                color: '#141C28'
               }}
               autoFocus
             />
@@ -7958,8 +7925,8 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                 style={{
                   flex: 1,
                   padding: '9px',
-                  background: '#F3EDDF',
-                  color: '#544D41',
+                  background: '#F1F4F8',
+                  color: '#4A586B',
                   border: 'none',
                   borderRadius: 10,
                   fontSize: '0.76rem',
@@ -7998,7 +7965,7 @@ function LiveLeaveApprovalsScreen({ onNavigate, onOpenWhatsAppReport }) {
                 style={{
                   flex: 2,
                   padding: '9px',
-                  background: '#BC3B2C',
+                  background: '#C93D3D',
                   color: '#FFFFFF',
                   border: 'none',
                   borderRadius: 10,
@@ -8262,42 +8229,42 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
 
         {/* Month Selector Header / Custom Range Header */}
         {timeframe === 'Custom' ? (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, margin: '4px 16px 10px 16px', background: '#FFFFFF', padding: '8px 12px', borderRadius: 10, border: '1px solid #E6DCC8' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, margin: '4px 16px 10px 16px', background: '#FFFFFF', padding: '8px 12px', borderRadius: 10, border: '1px solid #E3E8EF' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <span style={{ fontSize: '0.62rem', color: '#6E6658', fontWeight: 500 }}>FROM</span>
+              <span style={{ fontSize: '0.62rem', color: '#647386', fontWeight: 500 }}>FROM</span>
               <input
                 type="date"
                 value={customStart}
                 min="2026-08-07"
                 max={customEnd || todayDateKey(new Date())}
                 onChange={(e) => e.target.value && setCustomStart(e.target.value)}
-                style={{ fontSize: '0.74rem', padding: '3px 6px', borderRadius: 6, border: '1px solid #D3C6AC', fontWeight: 600 }}
+                style={{ fontSize: '0.74rem', padding: '3px 6px', borderRadius: 6, border: '1px solid #CBD3DE', fontWeight: 600 }}
               />
             </div>
-            <span style={{ color: '#9B9282', fontWeight: 600, marginTop: 12 }}>→</span>
+            <span style={{ color: '#8A97A8', fontWeight: 600, marginTop: 12 }}>→</span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <span style={{ fontSize: '0.62rem', color: '#6E6658', fontWeight: 500 }}>TO</span>
+              <span style={{ fontSize: '0.62rem', color: '#647386', fontWeight: 500 }}>TO</span>
               <input
                 type="date"
                 value={customEnd}
                 min={customStart || '2026-08-07'}
                 max={todayDateKey(new Date())}
                 onChange={(e) => e.target.value && setCustomEnd(e.target.value)}
-                style={{ fontSize: '0.74rem', padding: '3px 6px', borderRadius: 6, border: '1px solid #D3C6AC', fontWeight: 600 }}
+                style={{ fontSize: '0.74rem', padding: '3px 6px', borderRadius: 6, border: '1px solid #CBD3DE', fontWeight: 600 }}
               />
             </div>
           </div>
         ) : (
-          <div className="swl-month-header" style={{ fontSize: '0.85rem', margin: '4px 16px 10px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FFFFFF', padding: '6px 12px', borderRadius: 10, border: '1px solid #E6DCC8' }}>
+          <div className="swl-month-header" style={{ fontSize: '0.85rem', margin: '4px 16px 10px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#FFFFFF', padding: '6px 12px', borderRadius: 10, border: '1px solid #E3E8EF' }}>
             <button
               type="button"
               onClick={() => changeMonth(-1)}
-              style={{ background: '#F3EDDF', border: 'none', borderRadius: 6, padding: '4px 10px', fontWeight: 600, cursor: 'pointer' }}
+              style={{ background: '#F1F4F8', border: 'none', borderRadius: 6, padding: '4px 10px', fontWeight: 600, cursor: 'pointer' }}
             >
               ‹
             </button>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ fontWeight: 600, color: '#1E1A14' }}>{monthLabel}</span>
+              <span style={{ fontWeight: 600, color: '#141C28' }}>{monthLabel}</span>
               <input
                 type="month"
                 value={curMonth}
@@ -8309,7 +8276,7 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
                     setCurrentDate(new Date(y, m - 1, 1))
                   }
                 }}
-                style={{ fontSize: '0.74rem', padding: '2px 4px', borderRadius: 6, border: '1px solid #D3C6AC', fontWeight: 600, cursor: 'pointer' }}
+                style={{ fontSize: '0.74rem', padding: '2px 4px', borderRadius: 6, border: '1px solid #CBD3DE', fontWeight: 600, cursor: 'pointer' }}
               />
             </div>
             <button
@@ -8317,13 +8284,13 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
               onClick={() => changeMonth(1)}
               disabled={curMonth >= monthKey(new Date())}
               style={{
-                background: curMonth >= monthKey(new Date()) ? '#FAF6EC' : '#F3EDDF',
+                background: curMonth >= monthKey(new Date()) ? '#F7F9FC' : '#F1F4F8',
                 border: 'none',
                 borderRadius: 6,
                 padding: '4px 10px',
                 fontWeight: 600,
                 cursor: curMonth >= monthKey(new Date()) ? 'not-allowed' : 'pointer',
-                color: curMonth >= monthKey(new Date()) ? '#D3C6AC' : '#1E1A14'
+                color: curMonth >= monthKey(new Date()) ? '#CBD3DE' : '#141C28'
               }}
             >
               ›
@@ -8336,24 +8303,24 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
           <div>
             <div className="swl-reports-grid">
               <div className="swl-report-stat">
-                <div style={{ fontSize: '0.62rem', color: '#6E6658' }}>Total Punches</div>
+                <div style={{ fontSize: '0.62rem', color: '#647386' }}>Total Punches</div>
                 <div style={{ fontSize: '1.05rem', fontWeight: 600 }}>{records.length}</div>
               </div>
               <div className="swl-report-stat">
-                <div style={{ fontSize: '0.62rem', color: '#2F7D4B' }}>Present</div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#2F7D4B' }}>{presentCount}</div>
+                <div style={{ fontSize: '0.62rem', color: '#21895A' }}>Present</div>
+                <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#21895A' }}>{presentCount}</div>
               </div>
               <div className="swl-report-stat">
-                <div style={{ fontSize: '0.62rem', color: '#BC3B2C' }}>Absent</div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#BC3B2C' }}>{absentCount}</div>
+                <div style={{ fontSize: '0.62rem', color: '#C93D3D' }}>Absent</div>
+                <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#C93D3D' }}>{absentCount}</div>
               </div>
               <div className="swl-report-stat">
-                <div style={{ fontSize: '0.62rem', color: '#6E4BAE' }}>Late</div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#6E4BAE' }}>{lateCount}</div>
+                <div style={{ fontSize: '0.62rem', color: '#CC7A12' }}>Late</div>
+                <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#CC7A12' }}>{lateCount}</div>
               </div>
               <div className="swl-report-stat">
-                <div style={{ fontSize: '0.62rem', color: '#2F7D4B' }}>Employees</div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#2F7D4B' }}>{users.length}</div>
+                <div style={{ fontSize: '0.62rem', color: '#21895A' }}>Employees</div>
+                <div style={{ fontSize: '1.05rem', fontWeight: 600, color: '#21895A' }}>{users.length}</div>
               </div>
             </div>
           </div>
@@ -8363,7 +8330,7 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
         {reportTab === 'employees' && (
           <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 10, paddingBottom: 16 }}>
             {employeeSummaries.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px', color: '#9B9282', fontSize: '0.78rem' }}>
+              <div style={{ textAlign: 'center', padding: '24px', color: '#8A97A8', fontSize: '0.78rem' }}>
                 No registered employees found.
               </div>
             ) : (
@@ -8378,29 +8345,29 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <UserAvatar name={emp.name} photoURL={emp.photoURL || emp.avatar} size={38} />
                       <div>
-                        <h4 style={{ margin: '0 0 2px 0', fontSize: '0.82rem', fontWeight: 600, color: '#1E1A14' }}>{emp.name}</h4>
-                        <p style={{ margin: 0, fontSize: '0.66rem', color: '#6E6658' }}>{emp.email}</p>
+                        <h4 style={{ margin: '0 0 2px 0', fontSize: '0.82rem', fontWeight: 600, color: '#141C28' }}>{emp.name}</h4>
+                        <p style={{ margin: 0, fontSize: '0.66rem', color: '#647386' }}>{emp.email}</p>
                       </div>
                     </div>
                     <span className="swl-badge-pill green">{emp.rate}% Rate</span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, background: '#FAF6EC', padding: '6px 8px', borderRadius: 8, textAlign: 'center', fontSize: '0.65rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, background: '#F7F9FC', padding: '6px 8px', borderRadius: 8, textAlign: 'center', fontSize: '0.65rem' }}>
                     <div>
-                      <div style={{ color: '#2F7D4B', fontWeight: 600, fontSize: '0.85rem' }}>{emp.presentCount}</div>
-                      <div style={{ color: '#6E6658' }}>Present</div>
+                      <div style={{ color: '#21895A', fontWeight: 600, fontSize: '0.85rem' }}>{emp.presentCount}</div>
+                      <div style={{ color: '#647386' }}>Present</div>
                     </div>
                     <div>
-                      <div style={{ color: '#6E4BAE', fontWeight: 600, fontSize: '0.85rem' }}>{emp.lateCount}</div>
-                      <div style={{ color: '#6E6658' }}>Late</div>
+                      <div style={{ color: '#CC7A12', fontWeight: 600, fontSize: '0.85rem' }}>{emp.lateCount}</div>
+                      <div style={{ color: '#647386' }}>Late</div>
                     </div>
                     <div>
-                      <div style={{ color: '#BC3B2C', fontWeight: 600, fontSize: '0.85rem' }}>{emp.absentCount}</div>
-                      <div style={{ color: '#6E6658' }}>Absent</div>
+                      <div style={{ color: '#C93D3D', fontWeight: 600, fontSize: '0.85rem' }}>{emp.absentCount}</div>
+                      <div style={{ color: '#647386' }}>Absent</div>
                     </div>
                     <div>
-                      <div style={{ color: '#23409A', fontWeight: 600, fontSize: '0.85rem' }}>{emp.totalHours}h</div>
-                      <div style={{ color: '#6E6658' }}>Hours</div>
+                      <div style={{ color: '#0B4DA2', fontWeight: 600, fontSize: '0.85rem' }}>{emp.totalHours}h</div>
+                      <div style={{ color: '#647386' }}>Hours</div>
                     </div>
                   </div>
 
@@ -8408,9 +8375,9 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
                     <div className="swl-emp-bar-fill" style={{ width: `${emp.rate}%` }} />
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2, paddingTop: 4, borderTop: '1px solid #F3EDDF' }}>
-                    <span style={{ fontSize: '0.62rem', color: '#6E6658' }}>Click to view profile & records</span>
-                    <span style={{ fontSize: '0.68rem', color: '#23409A', fontWeight: 600 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 2, paddingTop: 4, borderTop: '1px solid #F1F4F8' }}>
+                    <span style={{ fontSize: '0.62rem', color: '#647386' }}>Click to view profile & records</span>
+                    <span style={{ fontSize: '0.68rem', color: '#0B4DA2', fontWeight: 600 }}>
                       View Member Profile &gt;
                     </span>
                   </div>
@@ -8424,14 +8391,14 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
         {reportTab === 'logs' && (
           <div style={{ padding: '0 16px', display: 'flex', flexDirection: 'column', gap: 8, paddingBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#3A342B' }}>Punch Logs</span>
+              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#334155' }}>Punch Logs</span>
               <button
                 type="button"
                 onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'add' })}
                 style={{
-                  border: '1px solid #23409A',
-                  background: '#EEF2FA',
-                  color: '#23409A',
+                  border: '1px solid #0B4DA2',
+                  background: '#EEF4FC',
+                  color: '#0B4DA2',
                   fontSize: '0.68rem',
                   fontWeight: 600,
                   padding: '3px 9px',
@@ -8455,7 +8422,7 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
             </div>
 
             {filteredLogs.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '24px', color: '#9B9282', fontSize: '0.78rem' }}>
+              <div style={{ textAlign: 'center', padding: '24px', color: '#8A97A8', fontSize: '0.78rem' }}>
                 No punch logs found for this period.
               </div>
             ) : (
@@ -8483,10 +8450,10 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
                         onClick={() => onSelectEmployee && onSelectEmployee({ uid: r.uid, name: r.name, email: r.email })}
                         title="Click to view member profile"
                       >
-                        <p style={{ margin: '0 0 2px 0', fontSize: '0.78rem', fontWeight: 600, color: '#1E1A14' }}>
+                        <p style={{ margin: '0 0 2px 0', fontSize: '0.78rem', fontWeight: 600, color: '#141C28' }}>
                           {r.name || r.email?.split('@')[0] || 'Employee'}
                         </p>
-                        <p style={{ margin: 0, fontSize: '0.66rem', color: '#6E6658' }}>
+                        <p style={{ margin: 0, fontSize: '0.66rem', color: '#647386' }}>
                           {r.date} • In: {r.checkInTime ? formatTime(r.checkInTime) : '--'}
                           {r.checkOutTime ? ` • Out: ${formatTime(r.checkOutTime)}` : ''}
                         </p>
@@ -8510,9 +8477,9 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
                           onClick={() => onOpenAttendanceModal && onOpenAttendanceModal({ mode: 'edit', record: r })}
                           title="Edit Attendance"
                           style={{
-                            border: '1px solid #D3C6AC',
-                            background: '#FAF6EC',
-                            color: '#23409A',
+                            border: '1px solid #CBD3DE',
+                            background: '#F7F9FC',
+                            color: '#0B4DA2',
                             borderRadius: 5,
                             padding: '2px 6px',
                             fontSize: '0.64rem',
@@ -8539,9 +8506,9 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
                           }}
                           title="Delete Record"
                           style={{
-                            border: '1px solid #ECB9B1',
-                            background: '#FBEEEC',
-                            color: '#A82F22',
+                            border: '1px solid #F3B7B7',
+                            background: '#FDEFEF',
+                            color: '#B32F2F',
                             borderRadius: 5,
                             padding: '2px 6px',
                             fontSize: '0.64rem',
@@ -8592,8 +8559,8 @@ function LiveReportsScreen({ onNavigate, onViewSelfie, onSelectEmployee, officeT
           <span>Reports</span>
         </div>
         <div className="swl-nav-item" onClick={onOpenWhatsAppReport} title="WhatsApp Report">
-          <Icons.WhatsApp size={22} color="#23683D" />
-          <span style={{ color: '#23683D', fontWeight: 500 }}>WhatsApp</span>
+          <Icons.WhatsApp size={22} color="#17744B" />
+          <span style={{ color: '#17744B', fontWeight: 500 }}>WhatsApp</span>
         </div>
         <div className="swl-nav-item" onClick={() => onNavigate('adm_profile')}>
           <Icons.Profile active={false} />
@@ -8801,7 +8768,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
         {/* SUBVIEW: PERSONAL INFORMATION */}
         {subView === 'personal_info' && (
           <div style={{ padding: '16px' }}>
-            <div style={{ background: '#FFFFFF', borderRadius: 12, padding: '18px', border: '1px solid #E6DCC8', boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: 12, padding: '18px', border: '1px solid #E3E8EF', boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 18 }}>
                 <div style={{ position: 'relative' }}>
                   <UserAvatar
@@ -8809,7 +8776,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                     photoURL={avatarUrl}
                     size={56}
                     fontSize="1.4rem"
-                    border="1px solid #D3C6AC"
+                    border="1px solid #CBD3DE"
                     title={avatarUrl ? "Admin Photo" : `${name}'s Initial`}
                     onClick={() =>
                       avatarUrl && onViewSelfie &&
@@ -8821,13 +8788,13 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                       })
                     }
                   />
-                  <span style={{ position: 'absolute', bottom: -2, right: -2, background: '#23409A', color: '#FFFFFF', fontSize: '0.55rem', padding: '2px 4px', borderRadius: 6, fontWeight: 500 }}>
+                  <span style={{ position: 'absolute', bottom: -2, right: -2, background: '#0B4DA2', color: '#FFFFFF', fontSize: '0.55rem', padding: '2px 4px', borderRadius: 6, fontWeight: 500 }}>
                     Zoom
                   </span>
                 </div>
                 <div>
-                  <h4 style={{ margin: '0 0 2px 0', fontSize: '0.95rem', fontWeight: 600, color: '#1E1A14' }}>{name}</h4>
-                  <p style={{ margin: '0 0 6px 0', fontSize: '0.72rem', color: '#6E6658' }}>Workspace Administrator</p>
+                  <h4 style={{ margin: '0 0 2px 0', fontSize: '0.95rem', fontWeight: 600, color: '#141C28' }}>{name}</h4>
+                  <p style={{ margin: '0 0 6px 0', fontSize: '0.72rem', color: '#647386' }}>Workspace Administrator</p>
                   <label
                     htmlFor="admin-photo-input-subview"
                     style={{
@@ -8835,12 +8802,12 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                       alignItems: 'center',
                       gap: 4,
                       padding: '4px 10px',
-                      background: '#EEF2FA',
-                      border: '1px solid #C3CFEA',
+                      background: '#EEF4FC',
+                      border: '1px solid #B9D0F0',
                       borderRadius: 6,
                       fontSize: '0.68rem',
                       fontWeight: 500,
-                      color: '#23409A',
+                      color: '#0B4DA2',
                       cursor: 'pointer'
                     }}
                   >
@@ -8859,49 +8826,49 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
 
               <form onSubmit={handleSavePersonalInfo} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 <div>
-                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Admin Full Name</label>
+                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Admin Full Name</label>
                   <input
                     type="text"
                     required
                     value={adminName}
                     onChange={(e) => setAdminName(e.target.value)}
-                    style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1px solid #D3C6AC', fontSize: '0.8rem', marginTop: 4, outline: 'none' }}
+                    style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1px solid #CBD3DE', fontSize: '0.8rem', marginTop: 4, outline: 'none' }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Admin Account Email (Login)</label>
+                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Admin Account Email (Login)</label>
                   <input
                     type="email"
                     disabled
                     value={email}
-                    style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1px solid #E6DCC8', background: '#FAF6EC', fontSize: '0.8rem', marginTop: 4, color: '#6E6658', outline: 'none' }}
+                    style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1px solid #E3E8EF', background: '#F7F9FC', fontSize: '0.8rem', marginTop: 4, color: '#647386', outline: 'none' }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Contact Phone</label>
+                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Contact Phone</label>
                   <input
                     type="tel"
                     placeholder="+91 98765 43210"
                     value={adminPhone}
                     onChange={(e) => setAdminPhone(e.target.value)}
-                    style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1px solid #D3C6AC', fontSize: '0.8rem', marginTop: 4, outline: 'none' }}
+                    style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1px solid #CBD3DE', fontSize: '0.8rem', marginTop: 4, outline: 'none' }}
                   />
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Department / Executive Role</label>
+                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Department / Executive Role</label>
                   <input
                     type="text"
                     value={adminDept}
                     onChange={(e) => setAdminDept(e.target.value)}
-                    style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1px solid #D3C6AC', fontSize: '0.8rem', marginTop: 4, outline: 'none' }}
+                    style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1px solid #CBD3DE', fontSize: '0.8rem', marginTop: 4, outline: 'none' }}
                   />
                 </div>
 
                 {saveMsg && (
-                  <div style={{ fontSize: '0.74rem', fontWeight: 600, color: saveMsg.startsWith('✓') ? '#2F7D4B' : '#BC3B2C' }}>
+                  <div style={{ fontSize: '0.74rem', fontWeight: 600, color: saveMsg.startsWith('✓') ? '#21895A' : '#C93D3D' }}>
                     {saveMsg}
                   </div>
                 )}
@@ -8910,14 +8877,14 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                   <button
                     type="button"
                     onClick={() => setSubView(null)}
-                    style={{ flex: 1, padding: '9px', background: '#F3EDDF', color: '#544D41', border: 'none', borderRadius: 8, fontSize: '0.76rem', fontWeight: 500, cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '9px', background: '#F1F4F8', color: '#4A586B', border: 'none', borderRadius: 8, fontSize: '0.76rem', fontWeight: 500, cursor: 'pointer' }}
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    style={{ flex: 2, padding: '9px', background: '#23409A', color: '#FFFFFF', border: 'none', borderRadius: 8, fontSize: '0.76rem', fontWeight: 500, cursor: 'pointer' }}
+                    style={{ flex: 2, padding: '9px', background: '#0B4DA2', color: '#FFFFFF', border: 'none', borderRadius: 8, fontSize: '0.76rem', fontWeight: 500, cursor: 'pointer' }}
                   >
                     {saving ? 'Saving...' : 'Save Profile Details'}
                   </button>
@@ -8934,34 +8901,34 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
                 <span style={{ fontSize: '1.4rem' }}><Glyph k="shield" /></span>
                 <div>
-                  <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 600, color: '#1E1A14' }}>
+                  <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 600, color: '#141C28' }}>
                     Official Workplace Support Desk
                   </h4>
-                  <p style={{ margin: 0, fontSize: '0.7rem', color: '#6E6658' }}>
+                  <p style={{ margin: 0, fontSize: '0.7rem', color: '#647386' }}>
                     Configured for Softwind Labs Workspace
                   </p>
                 </div>
               </div>
 
-              <div style={{ background: '#FAF6EC', padding: '12px', borderRadius: 10, border: '1px solid #E6DCC8', marginTop: 8 }}>
-                <div style={{ fontSize: '0.68rem', color: '#6E6658', fontWeight: 500 }}>OFFICIAL ADMIN EMAIL</div>
-                <div style={{ fontSize: '0.92rem', color: '#23409A', fontWeight: 600, marginTop: 2 }}>
+              <div style={{ background: '#F7F9FC', padding: '12px', borderRadius: 10, border: '1px solid #E3E8EF', marginTop: 8 }}>
+                <div style={{ fontSize: '0.68rem', color: '#647386', fontWeight: 500 }}>OFFICIAL ADMIN EMAIL</div>
+                <div style={{ fontSize: '0.92rem', color: '#0B4DA2', fontWeight: 600, marginTop: 2 }}>
                   admin@softwindlabs.com
                 </div>
-                <div style={{ fontSize: '0.68rem', color: '#6E6658', marginTop: 8 }}>CURRENT ACTIVE ADMIN</div>
-                <div style={{ fontSize: '0.82rem', color: '#1E1A14', fontWeight: 500, marginTop: 2 }}>
+                <div style={{ fontSize: '0.68rem', color: '#647386', marginTop: 8 }}>CURRENT ACTIVE ADMIN</div>
+                <div style={{ fontSize: '0.82rem', color: '#141C28', fontWeight: 500, marginTop: 2 }}>
                   {name} ({email})
                 </div>
               </div>
 
               <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <p style={{ margin: 0, fontSize: '0.74rem', color: '#3A342B', lineHeight: 1.4 }}>
+                <p style={{ margin: 0, fontSize: '0.74rem', color: '#334155', lineHeight: 1.4 }}>
                   All inquiries sent by employees from their profile panel route directly to this admin address.
                 </p>
                 <a
                   href="mailto:admin@softwindlabs.com?subject=Softwind%20Labs%20Admin%20Desk"
                   className="swl-btn-email-action"
-                  style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 14px', background: '#23409A', color: '#FFFFFF', borderRadius: 8, fontSize: '0.78rem', fontWeight: 500 }}
+                  style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, padding: '9px 14px', background: '#0B4DA2', color: '#FFFFFF', borderRadius: 8, fontSize: '0.78rem', fontWeight: 500 }}
                 >
                   <Icons.Mail />
                   <span>Open Admin Mail Client</span>
@@ -8971,7 +8938,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
 
             <button
               onClick={() => setSubView(null)}
-              style={{ padding: '8px', background: '#F3EDDF', color: '#544D41', border: 'none', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, cursor: 'pointer' }}
+              style={{ padding: '8px', background: '#F1F4F8', color: '#4A586B', border: 'none', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, cursor: 'pointer' }}
             >
               Back to Admin Menu
             </button>
@@ -8981,11 +8948,11 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
         {/* SUBVIEW: CHANGE PASSWORD */}
         {subView === 'password' && (
           <div style={{ padding: '16px' }}>
-            <div style={{ background: '#FFFFFF', borderRadius: 12, padding: '18px', border: '1px solid #E6DCC8', boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)' }}>
-              <h4 style={{ margin: '0 0 4px 0', fontSize: '0.92rem', fontWeight: 600, color: '#1E1A14' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: 12, padding: '18px', border: '1px solid #E3E8EF', boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)' }}>
+              <h4 style={{ margin: '0 0 4px 0', fontSize: '0.92rem', fontWeight: 600, color: '#141C28' }}>
                 Update Admin Password
               </h4>
-              <p style={{ margin: '0 0 14px 0', fontSize: '0.72rem', color: '#6E6658' }}>
+              <p style={{ margin: '0 0 14px 0', fontSize: '0.72rem', color: '#647386' }}>
                 Enter your current and new security password for {email}
               </p>
 
@@ -8993,7 +8960,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                 {/* Current Password Field with Eye Toggle */}
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                    <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Current Password</label>
+                    <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Current Password</label>
                     <button
                       type="button"
                       disabled={resetSending}
@@ -9001,7 +8968,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                       style={{
                         background: 'none',
                         border: 'none',
-                        color: '#23409A',
+                        color: '#0B4DA2',
                         fontSize: '0.68rem',
                         fontWeight: 500,
                         cursor: 'pointer',
@@ -9020,7 +8987,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                       placeholder="Enter current password"
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
-                      style={{ width: '100%', padding: '8px 36px 8px 12px', borderRadius: 8, border: '1px solid #D3C6AC', fontSize: '0.8rem', outline: 'none', boxSizing: 'border-box' }}
+                      style={{ width: '100%', padding: '8px 36px 8px 12px', borderRadius: 8, border: '1px solid #CBD3DE', fontSize: '0.8rem', outline: 'none', boxSizing: 'border-box' }}
                     />
                     <button
                       type="button"
@@ -9038,7 +9005,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: showCurrentPwd ? '#23409A' : '#9B9282'
+                        color: showCurrentPwd ? '#0B4DA2' : '#8A97A8'
                       }}
                     >
                       {showCurrentPwd ? <Icons.EyeOff /> : <Icons.Eye />}
@@ -9048,7 +9015,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
 
                 {/* New Password Field with Eye Toggle */}
                 <div>
-                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>New Password</label>
+                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>New Password</label>
                   <div style={{ position: 'relative', marginTop: 4 }}>
                     <input
                       type={showNewPwd ? 'text' : 'password'}
@@ -9058,7 +9025,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                       placeholder="Min 6 characters"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      style={{ width: '100%', padding: '8px 36px 8px 12px', borderRadius: 8, border: '1px solid #D3C6AC', fontSize: '0.8rem', outline: 'none', boxSizing: 'border-box' }}
+                      style={{ width: '100%', padding: '8px 36px 8px 12px', borderRadius: 8, border: '1px solid #CBD3DE', fontSize: '0.8rem', outline: 'none', boxSizing: 'border-box' }}
                     />
                     <button
                       type="button"
@@ -9076,7 +9043,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: showNewPwd ? '#23409A' : '#9B9282'
+                        color: showNewPwd ? '#0B4DA2' : '#8A97A8'
                       }}
                     >
                       {showNewPwd ? <Icons.EyeOff /> : <Icons.Eye />}
@@ -9086,7 +9053,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
 
                 {/* Confirm New Password Field with Eye Toggle */}
                 <div>
-                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Confirm New Password</label>
+                  <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Confirm New Password</label>
                   <div style={{ position: 'relative', marginTop: 4 }}>
                     <input
                       type={showConfirmPwd ? 'text' : 'password'}
@@ -9096,7 +9063,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                       placeholder="Repeat new password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      style={{ width: '100%', padding: '8px 36px 8px 12px', borderRadius: 8, border: '1px solid #D3C6AC', fontSize: '0.8rem', outline: 'none', boxSizing: 'border-box' }}
+                      style={{ width: '100%', padding: '8px 36px 8px 12px', borderRadius: 8, border: '1px solid #CBD3DE', fontSize: '0.8rem', outline: 'none', boxSizing: 'border-box' }}
                     />
                     <button
                       type="button"
@@ -9114,7 +9081,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        color: showConfirmPwd ? '#23409A' : '#9B9282'
+                        color: showConfirmPwd ? '#0B4DA2' : '#8A97A8'
                       }}
                     >
                       {showConfirmPwd ? <Icons.EyeOff /> : <Icons.Eye />}
@@ -9123,7 +9090,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                 </div>
 
                 {passMsg && (
-                  <div style={{ fontSize: '0.72rem', fontWeight: 600, color: passMsg.startsWith('✓') ? '#2F7D4B' : '#BC3B2C' }}>
+                  <div style={{ fontSize: '0.72rem', fontWeight: 600, color: passMsg.startsWith('✓') ? '#21895A' : '#C93D3D' }}>
                     {passMsg}
                   </div>
                 )}
@@ -9137,14 +9104,14 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                       setNewPassword('')
                       setConfirmPassword('')
                     }}
-                    style={{ flex: 1, padding: '9px', background: '#F3EDDF', color: '#544D41', border: 'none', borderRadius: 8, fontSize: '0.76rem', fontWeight: 500, cursor: 'pointer' }}
+                    style={{ flex: 1, padding: '9px', background: '#F1F4F8', color: '#4A586B', border: 'none', borderRadius: 8, fontSize: '0.76rem', fontWeight: 500, cursor: 'pointer' }}
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={passUpdating}
-                    style={{ flex: 2, padding: '9px', background: '#23409A', color: '#FFFFFF', border: 'none', borderRadius: 8, fontSize: '0.76rem', fontWeight: 500, cursor: 'pointer' }}
+                    style={{ flex: 2, padding: '9px', background: '#0B4DA2', color: '#FFFFFF', border: 'none', borderRadius: 8, fontSize: '0.76rem', fontWeight: 500, cursor: 'pointer' }}
                   >
                     {passUpdating ? 'Updating...' : 'Update Password'}
                   </button>
@@ -9157,11 +9124,11 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
         {/* SUBVIEW: WORKPLACE RULES */}
         {subView === 'rules' && (
           <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div style={{ background: '#FFFFFF', borderRadius: 12, padding: '16px', border: '1px solid #E6DCC8' }}>
-              <h4 style={{ margin: '0 0 10px 0', fontSize: '0.9rem', fontWeight: 600, color: '#1E1A14' }}>
+            <div style={{ background: '#FFFFFF', borderRadius: 12, padding: '16px', border: '1px solid #E3E8EF' }}>
+              <h4 style={{ margin: '0 0 10px 0', fontSize: '0.9rem', fontWeight: 600, color: '#141C28' }}>
                 Softwind Labs Workspace Policies
               </h4>
-              <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.75rem', color: '#544D41', lineHeight: 1.6 }}>
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: '0.75rem', color: '#4A586B', lineHeight: 1.6 }}>
                 <li><strong>Check-In Geofence:</strong> Punches must be recorded within the verified office radius.</li>
                 <li><strong>Selfie Verification:</strong> Live camera capture required for both In and Out punches.</li>
                 <li><strong>Late Arrival:</strong> Shifts started after {(() => {
@@ -9181,7 +9148,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
             </div>
             <button
               onClick={() => setSubView(null)}
-              style={{ padding: '8px', background: '#F3EDDF', color: '#544D41', border: 'none', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, cursor: 'pointer' }}
+              style={{ padding: '8px', background: '#F1F4F8', color: '#4A586B', border: 'none', borderRadius: 8, fontSize: '0.74rem', fontWeight: 500, cursor: 'pointer' }}
             >
               Back to Menu
             </button>
@@ -9199,7 +9166,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                   photoURL={avatarUrl}
                   size={78}
                   fontSize="2rem"
-                  border="1px solid #D3C6AC"
+                  border="1px solid #CBD3DE"
                   title={avatarUrl ? "Click to view full photo" : `${name}'s Profile Initial`}
                   onClick={() => {
                     if (avatarUrl && onViewSelfie) {
@@ -9219,7 +9186,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                     position: 'absolute',
                     bottom: 0,
                     right: 0,
-                    background: '#1E1A14',
+                    background: '#141C28',
                     color: '#FFFFFF',
                     width: 28,
                     height: 28,
@@ -9230,7 +9197,7 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                     fontSize: '0.8rem',
                     cursor: photoUploading ? 'wait' : 'pointer',
                     border: '2px solid #FFFFFF',
-                    boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)'
+                    boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)'
                   }}
                   title="Upload / Change Admin Photo"
                 >
@@ -9254,12 +9221,12 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                     alignItems: 'center',
                     gap: 4,
                     padding: '3px 10px',
-                    background: '#F3EDDF',
-                    border: '1px solid #D3C6AC',
+                    background: '#F1F4F8',
+                    border: '1px solid #CBD3DE',
                     borderRadius: 6,
                     fontSize: '0.66rem',
                     fontWeight: 500,
-                    color: '#3A342B',
+                    color: '#334155',
                     cursor: 'pointer'
                   }}
                 >
@@ -9268,17 +9235,17 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
               </div>
 
               {photoMsg && (
-                <div style={{ fontSize: '0.68rem', color: '#23683D', fontWeight: 500, marginTop: 4 }}>
+                <div style={{ fontSize: '0.68rem', color: '#17744B', fontWeight: 500, marginTop: 4 }}>
                   {photoMsg}
                 </div>
               )}
 
-              <h3 style={{ margin: '8px 0 2px 0', fontSize: '1.1rem', fontWeight: 600, color: '#1E1A14' }}>
+              <h3 style={{ margin: '8px 0 2px 0', fontSize: '1.1rem', fontWeight: 600, color: '#141C28' }}>
                 {name}
               </h3>
               <span style={{
-                background: '#EEF2FA',
-                color: '#23409A',
+                background: '#EEF4FC',
+                color: '#0B4DA2',
                 padding: '3px 12px',
                 borderRadius: 999,
                 fontSize: '0.7rem',
@@ -9288,26 +9255,26 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
               }}>
                 Workspace Administrator
               </span>
-              <p style={{ margin: '4px 0 0 0', fontSize: '0.74rem', color: '#6E6658' }}>{email}</p>
+              <p style={{ margin: '4px 0 0 0', fontSize: '0.74rem', color: '#647386' }}>{email}</p>
             </div>
 
             {/* EXECUTIVE STATS STRIP */}
             <div style={{ margin: '0 16px', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)' }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#6E6658', textTransform: 'uppercase' }}>Access Level</div>
-                <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#23409A', marginTop: 3 }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)' }}>
+                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#647386', textTransform: 'uppercase' }}>Access Level</div>
+                <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#0B4DA2', marginTop: 3 }}>
                   Super Admin
                 </div>
               </div>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)' }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#6E6658', textTransform: 'uppercase' }}>Allowed Radius</div>
-                <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#2F7D4B', marginTop: 3 }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)' }}>
+                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#647386', textTransform: 'uppercase' }}>Allowed Radius</div>
+                <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#21895A', marginTop: 3 }}>
                   {officeConfig?.radiusMeters || 100}m Strict
                 </div>
               </div>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)' }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#6E6658', textTransform: 'uppercase' }}>Database</div>
-                <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#2F7D4B', marginTop: 3 }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, padding: '10px 8px', textAlign: 'center', boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)' }}>
+                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#647386', textTransform: 'uppercase' }}>Database</div>
+                <div style={{ fontSize: '0.76rem', fontWeight: 600, color: '#21895A', marginTop: 3 }}>
                   Live Realtime
                 </div>
               </div>
@@ -9315,27 +9282,27 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
 
             {/* SECTION 1: ADMINISTRATION CONTROLS */}
             <div style={{ margin: '0 16px' }}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#9B9282', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
+              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#8A97A8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
                 Organization Controls
               </div>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, overflow: 'hidden' }}>
-                <div className="swl-menu-item" onClick={onOpenGeofence} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, overflow: 'hidden' }}>
+                <div className="swl-menu-item" onClick={onOpenGeofence} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.LocationPin />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Office Geofence Setup</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#23409A', fontWeight: 600 }}>Manual Radius: {officeConfig?.radiusMeters || 100}m</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Office Geofence Setup</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#0B4DA2', fontWeight: 600 }}>Manual Radius: {officeConfig?.radiusMeters || 100}m</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
                 </div>
 
-                <div className="swl-menu-item" onClick={onOpenTiming} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+                <div className="swl-menu-item" onClick={onOpenTiming} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
-                    <div style={{ width: 22, height: 22, borderRadius: 6, background: '#E9E1F5', color: '#5B3E9E', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem' }}><Glyph k="clock" /></div>
+                    <div style={{ width: 22, height: 22, borderRadius: 6, background: '#FDEBCC', color: '#B0650C', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem' }}><Glyph k="clock" /></div>
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Office Timings & Shift Hours</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#5B3E9E', fontWeight: 600 }}>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Office Timings & Shift Hours</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#B0650C', fontWeight: 600 }}>
                         {formatTime24to12(officeTiming?.startTime || '09:00')} – {formatTime24to12(officeTiming?.endTime || '18:00')} ({officeTiming?.graceMinutes != null ? officeTiming.graceMinutes : 30}m grace)
                       </span>
                     </div>
@@ -9343,12 +9310,12 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                   <Icons.RightChevron />
                 </div>
 
-                <div className="swl-menu-item" onClick={() => onNavigate('adm_employees')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+                <div className="swl-menu-item" onClick={() => onNavigate('adm_employees')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.Employees active={false} />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Manage Employees</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Add, edit, disable, or delete staff</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Manage Employees</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Add, edit, disable, or delete staff</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -9358,8 +9325,8 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                   <div className="swl-menu-left">
                     <Icons.Reports active={false} />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Attendance Reports</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Audit logs, CSV export &amp; selfies</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Attendance Reports</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Audit logs, CSV export &amp; selfies</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -9369,27 +9336,27 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
 
             {/* SECTION 2: SECURITY & POLICIES */}
             <div style={{ margin: '0 16px' }}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#9B9282', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
+              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#8A97A8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
                 Account &amp; Governance
               </div>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, overflow: 'hidden' }}>
-                <div className="swl-menu-item" onClick={() => setSubView('personal_info')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, overflow: 'hidden' }}>
+                <div className="swl-menu-item" onClick={() => setSubView('personal_info')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.Profile active={false} />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Admin Personal Info</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Executive name &amp; phone details</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Admin Personal Info</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Executive name &amp; phone details</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
                 </div>
 
-                <div className="swl-menu-item" onClick={() => setSubView('password')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+                <div className="swl-menu-item" onClick={() => setSubView('password')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.Lock />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Change Admin Password</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Update master credentials</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Change Admin Password</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Update master credentials</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -9399,8 +9366,8 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                   <div className="swl-menu-left">
                     <Icons.Document />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Workplace Policies</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#6E6658' }}>Geofence, late grace time &amp; rules</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Workplace Policies</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#647386' }}>Geofence, late grace time &amp; rules</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -9410,16 +9377,16 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
 
             {/* SECTION 3: CHANNELS & EXIT */}
             <div style={{ margin: '0 16px' }}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#9B9282', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
+              <div style={{ fontSize: '0.68rem', fontWeight: 600, color: '#8A97A8', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 6, paddingLeft: 4 }}>
                 Communication &amp; Session
               </div>
-              <div style={{ background: '#FFFFFF', border: '1px solid #E6DCC8', borderRadius: 12, overflow: 'hidden' }}>
-                <div className="swl-menu-item" onClick={() => setSubView('contact_desk')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F3EDDF' }}>
+              <div style={{ background: '#FFFFFF', border: '1px solid #E3E8EF', borderRadius: 12, overflow: 'hidden' }}>
+                <div className="swl-menu-item" onClick={() => setSubView('contact_desk')} style={{ cursor: 'pointer', padding: '12px 14px', borderBottom: '1px solid #F1F4F8' }}>
                   <div className="swl-menu-left">
                     <Icons.Mail />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#1E1A14' }}>Official Admin Desk</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#23409A', fontWeight: 600 }}>admin@softwindlabs.com</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#141C28' }}>Official Admin Desk</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#0B4DA2', fontWeight: 600 }}>admin@softwindlabs.com</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -9429,8 +9396,8 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
                   <div className="swl-menu-left">
                     <Icons.Logout />
                     <div>
-                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#BC3B2C' }}>Admin Logout</span>
-                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#9B9282' }}>Sign out administrative session</span>
+                      <span style={{ fontWeight: 500, fontSize: '0.82rem', color: '#C93D3D' }}>Admin Logout</span>
+                      <span style={{ display: 'block', fontSize: '0.64rem', color: '#8A97A8' }}>Sign out administrative session</span>
                     </div>
                   </div>
                   <Icons.RightChevron />
@@ -9439,12 +9406,12 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
             </div>
 
             {/* ADMIN SYSTEM HEALTH FOOTER */}
-            <div style={{ margin: '4px 16px 8px 16px', background: '#FAF6EC', border: '1px dashed #D3C6AC', borderRadius: 12, padding: '12px 14px', textAlign: 'center' }}>
+            <div style={{ margin: '4px 16px 8px 16px', background: '#F7F9FC', border: '1px dashed #CBD3DE', borderRadius: 12, padding: '12px 14px', textAlign: 'center' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                 <span style={{ fontSize: '0.82rem' }}><Glyph k="shield" /></span>
-                <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#1E1A14' }}>Softwind Labs Administration Console</span>
+                <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#141C28' }}>Softwind Labs Administration Console</span>
               </div>
-              <p style={{ margin: '4px 0 8px 0', fontSize: '0.64rem', color: '#6E6658', lineHeight: 1.4 }}>
+              <p style={{ margin: '4px 0 8px 0', fontSize: '0.64rem', color: '#647386', lineHeight: 1.4 }}>
                 Real-time Firebase Cloud • Strict GPS Enforced • Softwind Labs Portal v2.4
               </p>
               <AppUpdateSyncButton />
@@ -9472,8 +9439,8 @@ function LiveAdminProfileScreen({ onNavigate, onLogout, onOpenGeofence, onOpenTi
           <span>Reports</span>
         </div>
         <div className="swl-nav-item" onClick={onOpenWhatsAppReport} title="WhatsApp Report">
-          <Icons.WhatsApp size={22} color="#23683D" />
-          <span style={{ color: '#23683D', fontWeight: 500 }}>WhatsApp</span>
+          <Icons.WhatsApp size={22} color="#17744B" />
+          <span style={{ color: '#17744B', fontWeight: 500 }}>WhatsApp</span>
         </div>
         <div className="swl-nav-item active" onClick={() => onNavigate('adm_profile')}>
           <Icons.Profile active={true} />
@@ -9548,7 +9515,7 @@ function LiveAddEmployeeModal({ onClose }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(30, 26, 20, 0.7)',
+        background: 'rgba(20, 28, 40, 0.7)',
         backdropFilter: 'blur(4px)',
         zIndex: 9999,
         display: 'flex',
@@ -9565,30 +9532,30 @@ function LiveAddEmployeeModal({ onClose }) {
           padding: '20px 22px',
           maxWidth: 360,
           width: '100%',
-          boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)'
+          boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)'
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 style={{ margin: '0 0 12px 0', fontSize: '1rem', color: '#1E1A14', fontWeight: 600 }}>
+        <h3 style={{ margin: '0 0 12px 0', fontSize: '1rem', color: '#141C28', fontWeight: 600 }}>
           {successInfo ? '✓ Member Created!' : 'Add New Member'}
         </h3>
 
         {errMsg && (
-          <div style={{ background: '#F6DCD8', color: '#8C261B', padding: '6px 8px', borderRadius: 8, fontSize: '0.72rem', marginBottom: 10 }}>
+          <div style={{ background: '#FADCDC', color: '#932626', padding: '6px 8px', borderRadius: 8, fontSize: '0.72rem', marginBottom: 10 }}>
             {errMsg}
           </div>
         )}
 
         {successInfo ? (
           <div>
-            <div style={{ background: '#FAF6EC', padding: 12, borderRadius: 12, border: '1px solid #E6DCC8', fontSize: '0.75rem', lineHeight: 1.6 }}>
+            <div style={{ background: '#F7F9FC', padding: 12, borderRadius: 12, border: '1px solid #E3E8EF', fontSize: '0.75rem', lineHeight: 1.6 }}>
               <div><strong>Name:</strong> {successInfo.name}</div>
               <div><strong>Email:</strong> {successInfo.email}</div>
-              <div><strong>Password:</strong> <code style={{ background: '#EEF2FA', color: '#23409A', padding: '1px 5px', borderRadius: 4 }}>{successInfo.password}</code></div>
+              <div><strong>Password:</strong> <code style={{ background: '#EEF4FC', color: '#0B4DA2', padding: '1px 5px', borderRadius: 4 }}>{successInfo.password}</code></div>
               <div><strong>Role:</strong> {successInfo.role}</div>
             </div>
             <button
-              style={{ marginTop: 14, width: '100%', padding: '9px', background: '#2F7D4B', color: '#FFFFFF', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
+              style={{ marginTop: 14, width: '100%', padding: '9px', background: '#21895A', color: '#FFFFFF', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
               onClick={onClose}
             >
               Done &amp; Close
@@ -9597,37 +9564,37 @@ function LiveAddEmployeeModal({ onClose }) {
         ) : (
           <form onSubmit={handleCreate}>
             <div style={{ marginBottom: 10 }}>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Full Name</label>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Full Name</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Rahul Sharma"
-                style={{ width: '100%', padding: '8px 10px', borderRadius: 10, border: '1px solid #E6DCC8', outline: 'none', fontSize: '0.8rem', marginTop: 3 }}
+                style={{ width: '100%', padding: '8px 10px', borderRadius: 10, border: '1px solid #E3E8EF', outline: 'none', fontSize: '0.8rem', marginTop: 3 }}
               />
             </div>
 
             <div style={{ marginBottom: 10 }}>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Email Address</label>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Email Address</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. rahul@company.com"
-                style={{ width: '100%', padding: '8px 10px', borderRadius: 10, border: '1px solid #E6DCC8', outline: 'none', fontSize: '0.8rem', marginTop: 3 }}
+                style={{ width: '100%', padding: '8px 10px', borderRadius: 10, border: '1px solid #E3E8EF', outline: 'none', fontSize: '0.8rem', marginTop: 3 }}
               />
             </div>
 
             <div style={{ marginBottom: 10 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Password</label>
+                <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Password</label>
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    style={{ border: 'none', background: 'transparent', color: '#6E6658', fontSize: '0.68rem', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}
+                    style={{ border: 'none', background: 'transparent', color: '#647386', fontSize: '0.68rem', fontWeight: 500, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 3 }}
                   >
                     {showPassword ? <Icons.EyeOff /> : <Icons.Eye />}
                     <span>{showPassword ? 'Hide' : 'Show'}</span>
@@ -9635,7 +9602,7 @@ function LiveAddEmployeeModal({ onClose }) {
                   <button
                     type="button"
                     onClick={generatePassword}
-                    style={{ border: 'none', background: 'transparent', color: '#23409A', fontSize: '0.68rem', fontWeight: 500, cursor: 'pointer' }}
+                    style={{ border: 'none', background: 'transparent', color: '#0B4DA2', fontSize: '0.68rem', fontWeight: 500, cursor: 'pointer' }}
                   >
                     Generate
                   </button>
@@ -9648,7 +9615,7 @@ function LiveAddEmployeeModal({ onClose }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  style={{ width: '100%', padding: '8px 36px 8px 10px', borderRadius: 10, border: '1px solid #E6DCC8', outline: 'none', fontSize: '0.8rem', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '8px 36px 8px 10px', borderRadius: 10, border: '1px solid #E3E8EF', outline: 'none', fontSize: '0.8rem', boxSizing: 'border-box' }}
                 />
                 <button
                   type="button"
@@ -9666,7 +9633,7 @@ function LiveAddEmployeeModal({ onClose }) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: showPassword ? '#1E1A14' : '#9B9282'
+                    color: showPassword ? '#141C28' : '#8A97A8'
                   }}
                 >
                   {showPassword ? <Icons.EyeOff /> : <Icons.Eye />}
@@ -9675,11 +9642,11 @@ function LiveAddEmployeeModal({ onClose }) {
             </div>
 
             <div style={{ marginBottom: 14 }}>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Role</label>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Role</label>
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                style={{ width: '100%', padding: '8px 10px', borderRadius: 10, border: '1px solid #E6DCC8', outline: 'none', fontSize: '0.8rem', marginTop: 3 }}
+                style={{ width: '100%', padding: '8px 10px', borderRadius: 10, border: '1px solid #E3E8EF', outline: 'none', fontSize: '0.8rem', marginTop: 3 }}
               >
                 <option value="employee">Employee</option>
                 <option value="admin">Admin</option>
@@ -9690,14 +9657,14 @@ function LiveAddEmployeeModal({ onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                style={{ flex: 1, padding: '9px', background: '#F3EDDF', color: '#544D41', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
+                style={{ flex: 1, padding: '9px', background: '#F1F4F8', color: '#4A586B', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                style={{ flex: 1, padding: '9px', background: '#23409A', color: '#FFFFFF', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
+                style={{ flex: 1, padding: '9px', background: '#0B4DA2', color: '#FFFFFF', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
               >
                 {submitting ? 'Creating…' : 'Create'}
               </button>
@@ -9761,7 +9728,7 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(30, 26, 20, 0.7)',
+        background: 'rgba(20, 28, 40, 0.7)',
         backdropFilter: 'blur(4px)',
         zIndex: 9999,
         display: 'flex',
@@ -9778,26 +9745,26 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
           padding: '20px 22px',
           maxWidth: 360,
           width: '100%',
-          boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)'
+          boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)'
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 style={{ margin: '0 0 10px 0', fontSize: '1rem', color: '#1E1A14', fontWeight: 600 }}>
+        <h3 style={{ margin: '0 0 10px 0', fontSize: '1rem', color: '#141C28', fontWeight: 600 }}>
           Office Geofence Setup
         </h3>
-        <p style={{ margin: '0 0 14px 0', fontSize: '0.72rem', color: '#6E6658' }}>
+        <p style={{ margin: '0 0 14px 0', fontSize: '0.72rem', color: '#647386' }}>
           Define the GPS coordinates and allowed distance radius for office punches.
         </p>
 
         <form onSubmit={handleSave}>
           <div style={{ marginBottom: 10 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Coordinates</label>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Coordinates</label>
               <button
                 type="button"
                 onClick={handleLockGps}
                 disabled={acquiring}
-                style={{ border: 'none', background: 'transparent', color: '#23409A', fontSize: '0.68rem', fontWeight: 500, cursor: 'pointer' }}
+                style={{ border: 'none', background: 'transparent', color: '#0B4DA2', fontSize: '0.68rem', fontWeight: 500, cursor: 'pointer' }}
               >
                 {acquiring ? 'Locking…' : 'Use Current GPS'}
               </button>
@@ -9809,7 +9776,7 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
                 value={latitude}
                 onChange={(e) => setLatitude(e.target.value)}
                 placeholder="Latitude"
-                style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '7px 8px', borderRadius: 8, border: '1px solid #E6DCC8', outline: 'none', fontSize: '0.75rem' }}
+                style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '7px 8px', borderRadius: 8, border: '1px solid #E3E8EF', outline: 'none', fontSize: '0.75rem' }}
               />
               <input
                 type="text"
@@ -9817,17 +9784,17 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
                 value={longitude}
                 onChange={(e) => setLongitude(e.target.value)}
                 placeholder="Longitude"
-                style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '7px 8px', borderRadius: 8, border: '1px solid #E6DCC8', outline: 'none', fontSize: '0.75rem' }}
+                style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '7px 8px', borderRadius: 8, border: '1px solid #E3E8EF', outline: 'none', fontSize: '0.75rem' }}
               />
             </div>
           </div>
 
           <div style={{ marginBottom: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-              <label style={{ fontSize: '0.74rem', fontWeight: 500, color: '#3A342B' }}>
+              <label style={{ fontSize: '0.74rem', fontWeight: 500, color: '#334155' }}>
                 Allowed Geofence Radius
               </label>
-              <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#23409A', background: '#EEF2FA', padding: '2px 8px', borderRadius: 999 }}>
+              <span style={{ fontSize: '0.72rem', fontWeight: 600, color: '#0B4DA2', background: '#EEF4FC', padding: '2px 8px', borderRadius: 999 }}>
                 {radiusMeters}m Exact
               </span>
             </div>
@@ -9849,15 +9816,15 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
                   boxSizing: 'border-box',
                   padding: '8px 55px 8px 10px',
                   borderRadius: 10,
-                  border: '1.5px solid #D3C6AC',
+                  border: '1.5px solid #CBD3DE',
                   fontSize: '0.85rem',
                   fontWeight: 500,
-                  color: '#1E1A14',
+                  color: '#141C28',
                   outline: 'none',
-                  background: '#FAF6EC'
+                  background: '#F7F9FC'
                 }}
               />
-              <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', fontSize: '0.72rem', fontWeight: 600, color: '#6E6658' }}>
+              <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', fontSize: '0.72rem', fontWeight: 600, color: '#647386' }}>
                 Meters
               </span>
             </div>
@@ -9874,9 +9841,9 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
                     borderRadius: 6,
                     fontSize: '0.68rem',
                     fontWeight: 500,
-                    border: radiusMeters === m ? '1.5px solid #23409A' : '1px solid #E6DCC8',
-                    background: radiusMeters === m ? '#EEF2FA' : '#FFFFFF',
-                    color: radiusMeters === m ? '#23409A' : '#544D41',
+                    border: radiusMeters === m ? '1.5px solid #0B4DA2' : '1px solid #E3E8EF',
+                    background: radiusMeters === m ? '#EEF4FC' : '#FFFFFF',
+                    color: radiusMeters === m ? '#0B4DA2' : '#4A586B',
                     cursor: 'pointer'
                   }}
                 >
@@ -9895,19 +9862,19 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
               onChange={(e) => setRadiusMeters(Number(e.target.value))}
               style={{ width: '100%', marginTop: 8 }}
             />
-            <span style={{ fontSize: '0.66rem', color: '#6E6658', display: 'block', marginTop: 3 }}>
+            <span style={{ fontSize: '0.66rem', color: '#647386', display: 'block', marginTop: 3 }}>
               Employees punching outside exactly <strong>{radiusMeters}m</strong> will be strictly blocked.
             </span>
           </div>
 
           <div style={{ marginBottom: 14 }}>
-            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>Office Name / Premise</label>
+            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>Office Name / Premise</label>
             <input
               type="text"
               value={officeAddress}
               onChange={(e) => setOfficeAddress(e.target.value)}
               placeholder="e.g. Softwind Labs HQ"
-              style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '7px 10px', borderRadius: 8, border: '1px solid #E6DCC8', outline: 'none', fontSize: '0.78rem', marginTop: 4 }}
+              style={{ width: '100%', minWidth: 0, boxSizing: 'border-box', padding: '7px 10px', borderRadius: 8, border: '1px solid #E3E8EF', outline: 'none', fontSize: '0.78rem', marginTop: 4 }}
             />
           </div>
 
@@ -9915,7 +9882,7 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
             <button
               type="button"
               onClick={onClose}
-              style={{ flex: 1, padding: '9px', background: '#F3EDDF', color: '#544D41', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
+              style={{ flex: 1, padding: '9px', background: '#F1F4F8', color: '#4A586B', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
             >
               Cancel
             </button>
@@ -9925,7 +9892,7 @@ function LiveGeofenceModal({ officeConfig, onClose, adminName }) {
               style={{
                 flex: 1,
                 padding: '9px',
-                background: savedSuccess ? '#2F7D4B' : '#23409A',
+                background: savedSuccess ? '#21895A' : '#0B4DA2',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 10,
@@ -10004,7 +9971,7 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(30, 26, 20, 0.7)',
+        background: 'rgba(20, 28, 40, 0.7)',
         backdropFilter: 'blur(4px)',
         zIndex: 9999,
         display: 'flex',
@@ -10021,16 +9988,16 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
           padding: '20px 22px',
           maxWidth: 360,
           width: '100%',
-          boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)'
+          boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)'
         }}
         onClick={(e) => e.stopPropagation()}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
           <div>
-            <h3 style={{ margin: '0 0 3px 0', fontSize: '1rem', color: '#1E1A14', fontWeight: 600 }}>
+            <h3 style={{ margin: '0 0 3px 0', fontSize: '1rem', color: '#141C28', fontWeight: 600 }}>
               Office Timings & Shifts
             </h3>
-            <p style={{ margin: 0, fontSize: '0.72rem', color: '#6E6658' }}>
+            <p style={{ margin: 0, fontSize: '0.72rem', color: '#647386' }}>
               Define work shift hours and late check-in grace period.
             </p>
           </div>
@@ -10039,8 +10006,8 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
             onClick={onClose}
             style={{
               border: 'none',
-              background: '#F3EDDF',
-              color: '#6E6658',
+              background: '#F1F4F8',
+              color: '#647386',
               borderRadius: '50%',
               width: 28,
               height: 28,
@@ -10059,7 +10026,7 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
           {/* Shift Start & End */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 12 }}>
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B', display: 'block', marginBottom: 4 }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155', display: 'block', marginBottom: 4 }}>
                 Shift Start
               </label>
               <input
@@ -10071,20 +10038,20 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
                   width: '100%',
                   padding: '8px 10px',
                   borderRadius: 8,
-                  border: '1.5px solid #D3C6AC',
+                  border: '1.5px solid #CBD3DE',
                   fontSize: '0.82rem',
                   fontWeight: 500,
                   boxSizing: 'border-box',
-                  background: '#FAF6EC'
+                  background: '#F7F9FC'
                 }}
               />
-              <span style={{ fontSize: '0.64rem', color: '#23409A', fontWeight: 600, marginTop: 3, display: 'block' }}>
+              <span style={{ fontSize: '0.64rem', color: '#0B4DA2', fontWeight: 600, marginTop: 3, display: 'block' }}>
                 {formatTime24to12(startTime)}
               </span>
             </div>
 
             <div>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B', display: 'block', marginBottom: 4 }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155', display: 'block', marginBottom: 4 }}>
                 Shift End (Auto Punch-Out)
               </label>
               <input
@@ -10096,14 +10063,14 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
                   width: '100%',
                   padding: '8px 10px',
                   borderRadius: 8,
-                  border: '1.5px solid #D3C6AC',
+                  border: '1.5px solid #CBD3DE',
                   fontSize: '0.82rem',
                   fontWeight: 500,
                   boxSizing: 'border-box',
-                  background: '#FAF6EC'
+                  background: '#F7F9FC'
                 }}
               />
-              <span style={{ fontSize: '0.64rem', color: '#2F7D4B', fontWeight: 600, marginTop: 3, display: 'block' }}>
+              <span style={{ fontSize: '0.64rem', color: '#21895A', fontWeight: 600, marginTop: 3, display: 'block' }}>
                 {formatTime24to12(endTime)} • Auto Punch-Out
               </span>
             </div>
@@ -10112,10 +10079,10 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
           {/* Grace Period */}
           <div style={{ marginBottom: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>
                 Grace Period
               </label>
-              <span style={{ fontSize: '0.66rem', color: '#5B3E9E', fontWeight: 600 }}>
+              <span style={{ fontSize: '0.66rem', color: '#B0650C', fontWeight: 600 }}>
                 Late After: {cutoffDisplay}
               </span>
             </div>
@@ -10132,14 +10099,14 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
                   width: '100%',
                   padding: '8px 55px 8px 10px',
                   borderRadius: 8,
-                  border: '1.5px solid #D3C6AC',
+                  border: '1.5px solid #CBD3DE',
                   fontSize: '0.82rem',
                   fontWeight: 500,
                   boxSizing: 'border-box',
-                  background: '#FAF6EC'
+                  background: '#F7F9FC'
                 }}
               />
-              <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', fontSize: '0.7rem', fontWeight: 600, color: '#6E6658' }}>
+              <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', fontSize: '0.7rem', fontWeight: 600, color: '#647386' }}>
                 Minutes
               </span>
             </div>
@@ -10156,9 +10123,9 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
                     borderRadius: 6,
                     fontSize: '0.66rem',
                     fontWeight: 500,
-                    border: Number(graceMinutes) === mins ? '1.5px solid #5B3E9E' : '1px solid #E6DCC8',
-                    background: Number(graceMinutes) === mins ? '#E9E1F5' : '#FFFFFF',
-                    color: Number(graceMinutes) === mins ? '#3B2867' : '#6E6658',
+                    border: Number(graceMinutes) === mins ? '1.5px solid #B0650C' : '1px solid #E3E8EF',
+                    background: Number(graceMinutes) === mins ? '#FDEBCC' : '#FFFFFF',
+                    color: Number(graceMinutes) === mins ? '#713F0B' : '#647386',
                     cursor: 'pointer'
                   }}
                 >
@@ -10167,14 +10134,14 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
               ))}
             </div>
 
-            <div style={{ background: '#E9E1F5', borderRadius: 8, padding: '6px 10px', marginTop: 8, fontSize: '0.65rem', color: '#3B2867', fontWeight: 600 }}>
+            <div style={{ background: '#FDEBCC', borderRadius: 8, padding: '6px 10px', marginTop: 8, fontSize: '0.65rem', color: '#713F0B', fontWeight: 600 }}>
               Check-ins after <strong>{cutoffDisplay}</strong> will automatically be recorded as <strong>Late</strong>.
             </div>
           </div>
 
           {/* Working Days */}
           <div style={{ marginBottom: 16 }}>
-            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B', display: 'block', marginBottom: 5 }}>
+            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155', display: 'block', marginBottom: 5 }}>
               Working Schedule Days
             </label>
             <div style={{ display: 'flex', gap: 6 }}>
@@ -10190,9 +10157,9 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
                     fontSize: '0.68rem',
                     fontWeight: 500,
                     cursor: 'pointer',
-                    border: workDays === d ? '1.5px solid #23409A' : '1px solid #E6DCC8',
-                    background: workDays === d ? '#EEF2FA' : '#FFFFFF',
-                    color: workDays === d ? '#23409A' : '#6E6658'
+                    border: workDays === d ? '1.5px solid #0B4DA2' : '1px solid #E3E8EF',
+                    background: workDays === d ? '#EEF4FC' : '#FFFFFF',
+                    color: workDays === d ? '#0B4DA2' : '#647386'
                   }}
                 >
                   {d}
@@ -10206,7 +10173,7 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
             <button
               type="button"
               onClick={onClose}
-              style={{ flex: 1, padding: '9px', background: '#F3EDDF', color: '#544D41', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
+              style={{ flex: 1, padding: '9px', background: '#F1F4F8', color: '#4A586B', border: 'none', borderRadius: 10, fontWeight: 500, cursor: 'pointer' }}
             >
               Cancel
             </button>
@@ -10216,7 +10183,7 @@ function LiveOfficeTimingModal({ officeTiming, onClose, adminName, onSave }) {
               style={{
                 flex: 1.4,
                 padding: '9px',
-                background: savedSuccess ? '#2F7D4B' : '#23409A',
+                background: savedSuccess ? '#21895A' : '#0B4DA2',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 10,
@@ -11078,20 +11045,20 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
       const late = recs.filter(r => getAttendanceLateInfo(r, officeTiming).isLate).length
       const lvs = (leaves || []).filter(l => l.status === 'approved' && l.startDate <= todayStr && l.endDate >= todayStr).length
       return [
-        { label: 'Staff', val: users.length, color: '#3D5AAE' },
-        { label: 'Present', val: recs.length, color: '#2F7D4B' },
-        { label: 'Late', val: late, color: '#6E4BAE' },
-        { label: 'Leave', val: lvs, color: '#3D5AAE' }
+        { label: 'Staff', val: users.length, color: '#1F63BB' },
+        { label: 'Present', val: recs.length, color: '#21895A' },
+        { label: 'Late', val: late, color: '#CC7A12' },
+        { label: 'Leave', val: lvs, color: '#1F63BB' }
       ]
     }
     if (activeFilter === 'yesterday') {
       const recs = workerRecords.filter(r => r.date === yesterdayStr)
       const late = recs.filter(r => getAttendanceLateInfo(r, officeTiming).isLate).length
       return [
-        { label: 'Staff', val: users.length, color: '#3D5AAE' },
-        { label: 'Present', val: recs.length, color: '#2F7D4B' },
-        { label: 'Late', val: late, color: '#6E4BAE' },
-        { label: 'Absent', val: Math.max(0, users.length - recs.length), color: '#BC3B2C' }
+        { label: 'Staff', val: users.length, color: '#1F63BB' },
+        { label: 'Present', val: recs.length, color: '#21895A' },
+        { label: 'Late', val: late, color: '#CC7A12' },
+        { label: 'Absent', val: Math.max(0, users.length - recs.length), color: '#C93D3D' }
       ]
     }
     if (activeFilter === 'weekly') {
@@ -11102,10 +11069,10 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
       const recs = workerRecords.filter(r => last7Keys.includes(r.date))
       const late = recs.filter(r => getAttendanceLateInfo(r, officeTiming).isLate).length
       return [
-        { label: 'Period', val: '7 Days', color: '#3D5AAE' },
-        { label: 'Punches', val: recs.length, color: '#2F7D4B' },
-        { label: 'Late', val: late, color: '#6E4BAE' },
-        { label: 'Staff', val: users.length, color: '#3D5AAE' }
+        { label: 'Period', val: '7 Days', color: '#1F63BB' },
+        { label: 'Punches', val: recs.length, color: '#21895A' },
+        { label: 'Late', val: late, color: '#CC7A12' },
+        { label: 'Staff', val: users.length, color: '#1F63BB' }
       ]
     }
     if (activeFilter === 'monthly') {
@@ -11113,10 +11080,10 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
       const late = recs.filter(r => getAttendanceLateInfo(r, officeTiming).isLate).length
       const mWorkingDays = Math.max(1, getMonthWorkingDays(selectedMonth).length)
       return [
-        { label: 'Work Days', val: mWorkingDays, color: '#3D5AAE' },
-        { label: 'Punches', val: recs.length, color: '#2F7D4B' },
-        { label: 'Late', val: late, color: '#6E4BAE' },
-        { label: 'Staff', val: users.length, color: '#3D5AAE' }
+        { label: 'Work Days', val: mWorkingDays, color: '#1F63BB' },
+        { label: 'Punches', val: recs.length, color: '#21895A' },
+        { label: 'Late', val: late, color: '#CC7A12' },
+        { label: 'Staff', val: users.length, color: '#1F63BB' }
       ]
     }
     if (activeFilter === 'custom') {
@@ -11126,10 +11093,10 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
       const recs = workerRecords.filter(r => r.date && r.date >= sDate && r.date <= eDate)
       const late = recs.filter(r => getAttendanceLateInfo(r, officeTiming).isLate).length
       return [
-        { label: 'Work Days', val: daysCount, color: '#3D5AAE' },
-        { label: 'Punches', val: recs.length, color: '#2F7D4B' },
-        { label: 'Late', val: late, color: '#6E4BAE' },
-        { label: 'Staff', val: users.length, color: '#3D5AAE' }
+        { label: 'Work Days', val: daysCount, color: '#1F63BB' },
+        { label: 'Punches', val: recs.length, color: '#21895A' },
+        { label: 'Late', val: late, color: '#CC7A12' },
+        { label: 'Staff', val: users.length, color: '#1F63BB' }
       ]
     }
     return []
@@ -11261,7 +11228,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
         position: 'fixed',
         inset: 0,
         zIndex: 9999,
-        background: 'rgba(30, 26, 20, 0.72)',
+        background: 'rgba(20, 28, 40, 0.72)',
         backdropFilter: 'blur(5px)',
         display: 'flex',
         alignItems: 'center',
@@ -11279,7 +11246,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
           maxHeight: '92vh',
           background: '#FFFFFF',
           borderRadius: 12,
-          boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)',
+          boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)',
           overflow: 'hidden',
           display: 'flex',
           flexDirection: 'column',
@@ -11290,8 +11257,8 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
         <div
           style={{
             background: '#FFFFFF',
-            color: '#1E1A14',
-            borderBottom: '1px solid #E6DCC8',
+            color: '#141C28',
+            borderBottom: '1px solid #E3E8EF',
             padding: '14px 18px',
             display: 'flex',
             alignItems: 'center',
@@ -11316,7 +11283,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
               <div style={{ fontSize: '0.96rem', fontWeight: 600, letterSpacing: '-0.01em' }}>
                 Attendance Report & PDF Share
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#6E6658' }}>
+              <div style={{ fontSize: '0.72rem', color: '#647386' }}>
                 Share formatted message or PDF document to WhatsApp
               </div>
             </div>
@@ -11328,8 +11295,8 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
               height: 30,
               borderRadius: 7,
               background: '#FFFFFF',
-              border: '1px solid #D3C6AC',
-              color: '#3A342B',
+              border: '1px solid #CBD3DE',
+              color: '#334155',
               fontSize: '1rem',
               fontWeight: 500,
               cursor: 'pointer',
@@ -11343,12 +11310,12 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
         </div>
 
         {/* Filter Selection Tabs */}
-        <div style={{ padding: '14px 18px 8px 18px', background: '#FAF6EC', borderBottom: '1px solid #E6DCC8' }}>
+        <div style={{ padding: '14px 18px 8px 18px', background: '#F7F9FC', borderBottom: '1px solid #E3E8EF' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <div style={{ fontSize: '0.72rem', fontWeight: 600, color: '#544D41', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 600, color: '#4A586B', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               Report Timeframe:
             </div>
-            <div style={{ fontSize: '0.66rem', color: '#2F7D4B', fontWeight: 500, background: '#DCEBE0', padding: '2px 7px', borderRadius: 6 }}>
+            <div style={{ fontSize: '0.66rem', color: '#21895A', fontWeight: 500, background: '#D7EFE2', padding: '2px 7px', borderRadius: 6 }}>
               ✓ Sorted by % High to Low
             </div>
           </div>
@@ -11369,9 +11336,9 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                   style={{
                     padding: '8px 2px',
                     borderRadius: 10,
-                    border: active ? '2px solid #128C7E' : '1px solid #D3C6AC',
-                    background: active ? '#EDF5EF' : '#FFFFFF',
-                    color: active ? '#164428' : '#544D41',
+                    border: active ? '2px solid #128C7E' : '1px solid #CBD3DE',
+                    background: active ? '#ECF7F1' : '#FFFFFF',
+                    color: active ? '#0E4A30' : '#4A586B',
                     fontWeight: active ? 800 : 600,
                     fontSize: '0.72rem',
                     cursor: 'pointer',
@@ -11392,7 +11359,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
 
           {/* Month Selector for Monthly Filter */}
           {activeFilter === 'monthly' && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, padding: '6px 10px', background: '#FFFFFF', borderRadius: 8, border: '1px solid #D3C6AC' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, padding: '6px 10px', background: '#FFFFFF', borderRadius: 8, border: '1px solid #CBD3DE' }}>
               <button
                 type="button"
                 onClick={() => {
@@ -11401,12 +11368,12 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                   const pKey = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`
                   if (pKey >= '2026-08') setSelectedMonth(pKey)
                 }}
-                style={{ background: '#F3EDDF', border: 'none', borderRadius: 6, padding: '4px 8px', fontWeight: 600, cursor: 'pointer' }}
+                style={{ background: '#F1F4F8', border: 'none', borderRadius: 6, padding: '4px 8px', fontWeight: 600, cursor: 'pointer' }}
               >
                 ‹
               </button>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#1E1A14' }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#141C28' }}>
                   {formatMonthLabel(selectedMonth)}
                 </span>
                 <input
@@ -11419,8 +11386,8 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                     fontSize: '0.72rem',
                     padding: '2px 4px',
                     borderRadius: 6,
-                    border: '1px solid #D3C6AC',
-                    color: '#1E1A14',
+                    border: '1px solid #CBD3DE',
+                    color: '#141C28',
                     fontWeight: 600,
                     cursor: 'pointer'
                   }}
@@ -11436,13 +11403,13 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                 }}
                 disabled={selectedMonth >= monthKey(new Date())}
                 style={{
-                  background: selectedMonth >= monthKey(new Date()) ? '#FAF6EC' : '#F3EDDF',
+                  background: selectedMonth >= monthKey(new Date()) ? '#F7F9FC' : '#F1F4F8',
                   border: 'none',
                   borderRadius: 6,
                   padding: '4px 8px',
                   fontWeight: 600,
                   cursor: selectedMonth >= monthKey(new Date()) ? 'not-allowed' : 'pointer',
-                  color: selectedMonth >= monthKey(new Date()) ? '#D3C6AC' : '#1E1A14'
+                  color: selectedMonth >= monthKey(new Date()) ? '#CBD3DE' : '#141C28'
                 }}
               >
                 ›
@@ -11452,9 +11419,9 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
 
           {/* Custom Date Range Picker */}
           {activeFilter === 'custom' && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8, padding: '8px 10px', background: '#FFFFFF', borderRadius: 8, border: '1px solid #D3C6AC', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8, padding: '8px 10px', background: '#FFFFFF', borderRadius: 8, border: '1px solid #CBD3DE', flexWrap: 'wrap' }}>
               <div style={{ flex: 1, minWidth: 120 }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#6E6658', marginBottom: 2 }}>FROM DATE</div>
+                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#647386', marginBottom: 2 }}>FROM DATE</div>
                 <input
                   type="date"
                   value={customStart}
@@ -11466,14 +11433,14 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                     fontSize: '0.72rem',
                     padding: '4px 6px',
                     borderRadius: 6,
-                    border: '1px solid #D3C6AC',
-                    color: '#1E1A14',
+                    border: '1px solid #CBD3DE',
+                    color: '#141C28',
                     fontWeight: 600
                   }}
                 />
               </div>
               <div style={{ flex: 1, minWidth: 120 }}>
-                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#6E6658', marginBottom: 2 }}>TO DATE</div>
+                <div style={{ fontSize: '0.62rem', fontWeight: 500, color: '#647386', marginBottom: 2 }}>TO DATE</div>
                 <input
                   type="date"
                   value={customEnd}
@@ -11485,8 +11452,8 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                     fontSize: '0.72rem',
                     padding: '4px 6px',
                     borderRadius: 6,
-                    border: '1px solid #D3C6AC',
-                    color: '#1E1A14',
+                    border: '1px solid #CBD3DE',
+                    color: '#141C28',
                     fontWeight: 600
                   }}
                 />
@@ -11503,12 +11470,12 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                   flex: 1,
                   background: '#FFFFFF',
                   borderRadius: 8,
-                  border: '1px solid #E6DCC8',
+                  border: '1px solid #E3E8EF',
                   padding: '5px 4px',
                   textAlign: 'center'
                 }}
               >
-                <div style={{ fontSize: '0.62rem', color: '#6E6658', fontWeight: 600 }}>{b.label}</div>
+                <div style={{ fontSize: '0.62rem', color: '#647386', fontWeight: 600 }}>{b.label}</div>
                 <div style={{ fontSize: '0.86rem', fontWeight: 600, color: b.color, marginTop: 1 }}>{b.val}</div>
               </div>
             ))}
@@ -11543,14 +11510,14 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
               background: '#FFFFFF',
               borderRadius: '8px 8px 8px 2px',
               padding: '12px 14px',
-              boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)',
+              boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)',
               position: 'relative',
               maxWidth: '100%',
               border: '1px solid #E2D9C8'
             }}
           >
             {loading ? (
-              <div style={{ textAlign: 'center', padding: '24px 0', color: '#6E6658', fontSize: '0.78rem' }}>
+              <div style={{ textAlign: 'center', padding: '24px 0', color: '#647386', fontSize: '0.78rem' }}>
                 Fetching attendance records…
               </div>
             ) : (
@@ -11591,7 +11558,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
           style={{
             padding: '12px 18px',
             background: '#FFFFFF',
-            borderTop: '1px solid #E6DCC8',
+            borderTop: '1px solid #E3E8EF',
             display: 'flex',
             flexDirection: 'column',
             gap: 8
@@ -11615,7 +11582,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                 fontSize: '0.82rem',
                 fontWeight: 600,
                 cursor: 'pointer',
-                boxShadow: '0 1px 2px rgba(30, 26, 20, 0.06)',
+                boxShadow: '0 1px 2px rgba(20, 28, 40, 0.06)',
                 transition: 'transform 0.15s ease'
               }}
               title="Send report directly to WhatsApp Group as Plain Text"
@@ -11634,9 +11601,9 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                 gap: 5,
                 padding: '11px 12px',
                 borderRadius: 10,
-                background: copied ? '#EDF5EF' : '#F3EDDF',
-                border: copied ? '1.5px solid #2F7D4B' : '1px solid #D3C6AC',
-                color: copied ? '#23683D' : '#3A342B',
+                background: copied ? '#ECF7F1' : '#F1F4F8',
+                border: copied ? '1.5px solid #21895A' : '1px solid #CBD3DE',
+                color: copied ? '#17744B' : '#334155',
                 fontSize: '0.78rem',
                 fontWeight: 500,
                 cursor: 'pointer',
@@ -11650,7 +11617,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
 
           {/* Row 2: Secondary / Backup PDF Options */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 2 }}>
-            <span style={{ fontSize: '0.66rem', color: '#6E6658' }}>
+            <span style={{ fontSize: '0.66rem', color: '#647386' }}>
               ✓ Plain text message • Ranked highest to lowest att. %
             </span>
             <div style={{ display: 'flex', gap: 6 }}>
@@ -11660,7 +11627,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#6E6658',
+                  color: '#647386',
                   fontSize: '0.68rem',
                   fontWeight: 600,
                   textDecoration: 'underline',
@@ -11671,7 +11638,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
               >
                 Download PDF
               </button>
-              <span style={{ color: '#D3C6AC', fontSize: '0.68rem' }}>•</span>
+              <span style={{ color: '#CBD3DE', fontSize: '0.68rem' }}>•</span>
               <button
                 type="button"
                 onClick={handleSharePDF}
@@ -11679,7 +11646,7 @@ function LiveWhatsAppReportModal({ officeTiming, adminName, onClose }) {
                 style={{
                   background: 'none',
                   border: 'none',
-                  color: '#6E6658',
+                  color: '#647386',
                   fontSize: '0.68rem',
                   fontWeight: 600,
                   textDecoration: 'underline',
@@ -11953,7 +11920,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
       style={{
         position: 'fixed',
         inset: 0,
-        background: 'rgba(30, 26, 20, 0.75)',
+        background: 'rgba(20, 28, 40, 0.75)',
         backdropFilter: 'blur(4px)',
         zIndex: 9999,
         display: 'flex',
@@ -11975,16 +11942,16 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
           overflowY: 'auto',
           scrollbarWidth: 'none',
           msOverflowStyle: 'none',
-          boxShadow: '0 8px 24px rgba(30, 26, 20, 0.12)'
+          boxShadow: '0 8px 24px rgba(20, 28, 40, 0.12)'
         }}
         onClick={(e) => e.stopPropagation()}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 }}>
           <div>
-            <h3 style={{ margin: '0 0 3px 0', fontSize: '1rem', color: '#1E1A14', fontWeight: 600 }}>
+            <h3 style={{ margin: '0 0 3px 0', fontSize: '1rem', color: '#141C28', fontWeight: 600 }}>
               {isEdit ? 'Edit Attendance Punch' : 'Manual Attendance Punch'}
             </h3>
-            <p style={{ margin: 0, fontSize: '0.72rem', color: '#6E6658' }}>
+            <p style={{ margin: 0, fontSize: '0.72rem', color: '#647386' }}>
               {isEdit
                 ? 'Update check-in / check-out times, status, or remove accidental punch.'
                 : 'Add missing attendance punch for employee who forgot to clock in.'}
@@ -11995,8 +11962,8 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
             onClick={onClose}
             style={{
               border: 'none',
-              background: '#F3EDDF',
-              color: '#6E6658',
+              background: '#F1F4F8',
+              color: '#647386',
               borderRadius: '50%',
               width: 28,
               height: 28,
@@ -12012,7 +11979,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
         </div>
 
         {savedNotice && (
-          <div style={{ background: '#EDF5EF', color: '#164428', padding: '8px 12px', borderRadius: 8, fontSize: '0.75rem', fontWeight: 500, marginBottom: 12, textAlign: 'center' }}>
+          <div style={{ background: '#ECF7F1', color: '#0E4A30', padding: '8px 12px', borderRadius: 8, fontSize: '0.75rem', fontWeight: 500, marginBottom: 12, textAlign: 'center' }}>
             {savedNotice}
           </div>
         )}
@@ -12020,17 +11987,17 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
         <form onSubmit={handleSave}>
           {/* Employee Selection */}
           <div style={{ marginBottom: 12 }}>
-            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B', display: 'block', marginBottom: 4 }}>
+            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155', display: 'block', marginBottom: 4 }}>
               Employee
             </label>
             {isEdit ? (
-              <div style={{ background: '#FAF6EC', border: '1px solid #E6DCC8', borderRadius: 8, padding: '8px 10px', display: 'flex', alignItems: 'center', gap: 10 }}>
+              <div style={{ background: '#F7F9FC', border: '1px solid #E3E8EF', borderRadius: 8, padding: '8px 10px', display: 'flex', alignItems: 'center', gap: 10 }}>
                 <UserAvatar name={record?.name || 'Employee'} photoURL={selectedUser?.photoURL} size={32} />
                 <div>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#1E1A14' }}>
+                  <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#141C28' }}>
                     {record?.name || 'Employee'}
                   </div>
-                  <div style={{ fontSize: '0.65rem', color: '#6E6658' }}>
+                  <div style={{ fontSize: '0.65rem', color: '#647386' }}>
                     {record?.email || selectedUser?.email}
                   </div>
                 </div>
@@ -12044,11 +12011,11 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                   width: '100%',
                   padding: '8px 10px',
                   borderRadius: 8,
-                  border: '1.5px solid #D3C6AC',
+                  border: '1.5px solid #CBD3DE',
                   fontSize: '0.8rem',
                   fontWeight: 600,
                   boxSizing: 'border-box',
-                  background: '#FAF6EC',
+                  background: '#F7F9FC',
                   outline: 'none'
                 }}
               >
@@ -12064,7 +12031,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
 
           {/* Date Picker */}
           <div style={{ marginBottom: 12 }}>
-            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B', display: 'block', marginBottom: 4 }}>
+            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155', display: 'block', marginBottom: 4 }}>
               Date
             </label>
             <input
@@ -12076,11 +12043,11 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                 width: '100%',
                 padding: '8px 10px',
                 borderRadius: 8,
-                border: '1.5px solid #D3C6AC',
+                border: '1.5px solid #CBD3DE',
                 fontSize: '0.82rem',
                 fontWeight: 500,
                 boxSizing: 'border-box',
-                background: '#FAF6EC'
+                background: '#F7F9FC'
               }}
             />
           </div>
@@ -12088,7 +12055,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
           {/* Check-In Time & Late Preview */}
           <div style={{ marginBottom: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>
                 Check-In Time
               </label>
               <span
@@ -12097,8 +12064,8 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                   fontWeight: 600,
                   padding: '1px 6px',
                   borderRadius: 4,
-                  background: punchLatePreview.isLate ? '#E9E1F5' : '#EDF5EF',
-                  color: punchLatePreview.isLate ? '#4A3282' : '#1C5532'
+                  background: punchLatePreview.isLate ? '#FDEBCC' : '#ECF7F1',
+                  color: punchLatePreview.isLate ? '#8F510B' : '#125E3D'
                 }}
               >
                 {punchLatePreview.isLate ? `Late (+${punchLatePreview.lateMinutes}m)` : 'On-Time'}
@@ -12113,14 +12080,14 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                 width: '100%',
                 padding: '8px 10px',
                 borderRadius: 8,
-                border: '1.5px solid #D3C6AC',
+                border: '1.5px solid #CBD3DE',
                 fontSize: '0.82rem',
                 fontWeight: 500,
                 boxSizing: 'border-box',
-                background: '#FAF6EC'
+                background: '#F7F9FC'
               }}
             />
-            <span style={{ fontSize: '0.64rem', color: '#6E6658', marginTop: 3, display: 'block' }}>
+            <span style={{ fontSize: '0.64rem', color: '#647386', marginTop: 3, display: 'block' }}>
               Shift Cutoff: <strong>{formatTime24to12(officeTiming?.startTime || '09:00')}</strong> (+{officeTiming?.graceMinutes != null ? officeTiming.graceMinutes : 30}m grace)
             </span>
           </div>
@@ -12128,7 +12095,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
           {/* Check-Out Time */}
           <div style={{ marginBottom: 12 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B' }}>
+              <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155' }}>
                 Check-Out Time (Optional)
               </label>
               {checkOutTimeStr && (
@@ -12137,8 +12104,8 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                   onClick={() => setCheckOutTimeStr('')}
                   style={{
                     border: 'none',
-                    background: '#FBEEEC',
-                    color: '#A82F22',
+                    background: '#FDEFEF',
+                    color: '#B32F2F',
                     fontSize: '0.62rem',
                     fontWeight: 500,
                     padding: '2px 6px',
@@ -12160,14 +12127,14 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                 width: '100%',
                 padding: '8px 10px',
                 borderRadius: 8,
-                border: '1.5px solid #D3C6AC',
+                border: '1.5px solid #CBD3DE',
                 fontSize: '0.82rem',
                 fontWeight: 500,
                 boxSizing: 'border-box',
-                background: '#FAF6EC'
+                background: '#F7F9FC'
               }}
             />
-            <span style={{ fontSize: '0.64rem', color: '#6E6658', marginTop: 3, display: 'block' }}>
+            <span style={{ fontSize: '0.64rem', color: '#647386', marginTop: 3, display: 'block' }}>
               {checkOutTimeStr
                 ? `Punch will be recorded as completed at ${formatTime24to12(checkOutTimeStr)}.`
                 : 'Leave blank if employee is currently working (Active Shift).'}
@@ -12176,7 +12143,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
 
           {/* Status Override */}
           <div style={{ marginBottom: 12 }}>
-            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B', display: 'block', marginBottom: 4 }}>
+            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155', display: 'block', marginBottom: 4 }}>
               Status
             </label>
             <select
@@ -12186,11 +12153,11 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                 width: '100%',
                 padding: '8px 10px',
                 borderRadius: 8,
-                border: '1.5px solid #D3C6AC',
+                border: '1.5px solid #CBD3DE',
                 fontSize: '0.8rem',
                 fontWeight: 600,
                 boxSizing: 'border-box',
-                background: '#FAF6EC'
+                background: '#F7F9FC'
               }}
             >
               <option value="auto">Auto (Calculate based on office timings)</option>
@@ -12202,7 +12169,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
 
           {/* Admin Note */}
           <div style={{ marginBottom: 16 }}>
-            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#3A342B', display: 'block', marginBottom: 4 }}>
+            <label style={{ fontSize: '0.72rem', fontWeight: 500, color: '#334155', display: 'block', marginBottom: 4 }}>
               Admin Adjustment Note (Optional)
             </label>
             <input
@@ -12214,10 +12181,10 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                 width: '100%',
                 padding: '8px 10px',
                 borderRadius: 8,
-                border: '1.5px solid #D3C6AC',
+                border: '1.5px solid #CBD3DE',
                 fontSize: '0.78rem',
                 boxSizing: 'border-box',
-                background: '#FAF6EC'
+                background: '#F7F9FC'
               }}
             />
           </div>
@@ -12230,8 +12197,8 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
               style={{
                 flex: 1,
                 padding: '9px',
-                background: '#F3EDDF',
-                color: '#544D41',
+                background: '#F1F4F8',
+                color: '#4A586B',
                 border: 'none',
                 borderRadius: 10,
                 fontWeight: 500,
@@ -12246,7 +12213,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
               style={{
                 flex: 1.4,
                 padding: '9px',
-                background: savedNotice ? '#2F7D4B' : '#23409A',
+                background: savedNotice ? '#21895A' : '#0B4DA2',
                 color: '#FFFFFF',
                 border: 'none',
                 borderRadius: 10,
@@ -12260,7 +12227,7 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
 
           {/* Danger Zone: Delete Punch in Edit Mode */}
           {isEdit && (
-            <div style={{ paddingTop: 10, borderTop: '1px solid #F3EDDF' }}>
+            <div style={{ paddingTop: 10, borderTop: '1px solid #F1F4F8' }}>
               <button
                 type="button"
                 disabled={saving}
@@ -12268,9 +12235,9 @@ function LiveAdminAttendanceModal({ config, officeTiming, officeConfig, adminNam
                 style={{
                   width: '100%',
                   padding: '8px',
-                  background: '#FBEEEC',
-                  color: '#A82F22',
-                  border: '1px solid #ECB9B1',
+                  background: '#FDEFEF',
+                  color: '#B32F2F',
+                  border: '1px solid #F3B7B7',
                   borderRadius: 10,
                   fontSize: '0.75rem',
                   fontWeight: 500,

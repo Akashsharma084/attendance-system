@@ -3,41 +3,41 @@
    ========================================================================= */
 
 :root {
-  --swl-primary: #23683D;
-  --swl-primary-hover: #1C5532;
-  --swl-primary-dark: #164428;
-  --swl-primary-light: #DCEBE0;
-  --swl-primary-subtle: #EDF5EF;
-  --swl-primary-gradient: #23683D;
-  --swl-theme-primary: #23683D;
-  --swl-theme-gradient: #23683D;
-  --swl-theme-bg: #EDF5EF;
+  --swl-primary: #17744B;
+  --swl-primary-hover: #125E3D;
+  --swl-primary-dark: #0E4A30;
+  --swl-primary-light: #D7EFE2;
+  --swl-primary-subtle: #ECF7F1;
+  --swl-primary-gradient: #17744B;
+  --swl-theme-primary: #17744B;
+  --swl-theme-gradient: #17744B;
+  --swl-theme-bg: #ECF7F1;
   --swl-theme-card: #FFFFFF;
-  --swl-theme-text-primary: #11351F;
-  --swl-theme-text-secondary: #544D41;
-  --swl-theme-border: rgba(35, 104, 61, 0.12);
-  --swl-theme-pill-bg: #DCEBE0;
-  --swl-theme-pill-color: #164428;
-  --swl-success: #2F7D4B;
-  --swl-success-light: #EDF5EF;
-  --swl-warning: #6E4BAE;
-  --swl-warning-light: #E9E1F5;
-  --swl-danger: #BC3B2C;
-  --swl-danger-light: #F6DCD8;
-  --swl-bg: #EDF5EF;
+  --swl-theme-text-primary: #0A3924;
+  --swl-theme-text-secondary: #4A586B;
+  --swl-theme-border: rgba(23, 116, 75, 0.12);
+  --swl-theme-pill-bg: #D7EFE2;
+  --swl-theme-pill-color: #0E4A30;
+  --swl-success: #21895A;
+  --swl-success-light: #ECF7F1;
+  --swl-warning: #CC7A12;
+  --swl-warning-light: #FDEBCC;
+  --swl-danger: #C93D3D;
+  --swl-danger-light: #FADCDC;
+  --swl-bg: #ECF7F1;
   --swl-card-bg: #FFFFFF;
-  --swl-text-primary: #11351F;
-  --swl-text-secondary: #544D41;
-  --swl-text-muted: #9B9282;
-  --swl-border: rgba(35, 104, 61, 0.15);
-  --swl-font: 'Public Sans', -apple-system, sans-serif;
+  --swl-text-primary: #0A3924;
+  --swl-text-secondary: #4A586B;
+  --swl-text-muted: #8A97A8;
+  --swl-border: rgba(23, 116, 75, 0.15);
+  --swl-font: 'IBM Plex Sans', -apple-system, sans-serif;
 }
 
 /* Page Frame: Mobile-First Responsive Shell */
 .swl-app-shell {
   min-height: 100vh;
   background-color: var(--swl-bg);
-  background-image: radial-gradient(circle at 50% 0%, rgba(35, 64, 154, 0.03) 0%, transparent 60%);
+  background-image: radial-gradient(circle at 50% 0%, rgba(11, 77, 162, 0.03) 0%, transparent 60%);
   font-family: var(--swl-font);
   color: var(--swl-text-primary);
   display: flex;
@@ -53,7 +53,7 @@
   max-width: 500px;
   min-height: 100vh;
   background: #FFFFFF;
-  box-shadow: 0 8px 24px rgba(30, 26, 20, 0.12);
+  box-shadow: 0 8px 24px rgba(20, 28, 40, 0.12);
   display: flex;
   flex-direction: column;
   position: relative;
@@ -159,7 +159,7 @@
   justify-content: space-around;
   padding: 0 8px;
   z-index: 60;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06);
 }
 
 @media (min-width: 900px) {
@@ -239,7 +239,7 @@
   border: 1px solid var(--swl-border);
   border-radius: 12px;
   padding: 16px;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06);
 }
 
 .swl-hero-status-top {
@@ -308,7 +308,7 @@
 .swl-action-punch-card:hover {
   border-color: var(--swl-primary);
   transform: translateY(-2px);
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06);
 }
 
 .swl-punch-icon-box {
@@ -435,7 +435,7 @@
 }
 
 .swl-legend-dot.blue {
-  background: #2F7D4B;
+  background: #21895A;
 }
 
 .swl-link-action {
@@ -453,10 +453,10 @@
 .swl-camera-view-box {
   height: 240px;
   border-radius: 12px;
-  background: #1E1A14;
+  background: #141C28;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06);
   margin-bottom: 12px;
 }
 
@@ -480,7 +480,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06);
 }
 
 .swl-location-card-live {
@@ -532,7 +532,7 @@
   font-size: 0.95rem;
   font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06);
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06);
   transition: all 0.2s ease;
 }
 
@@ -588,7 +588,7 @@
   font-weight: 500;
   border: none;
   cursor: pointer;
-  background: #F3EDDF;
+  background: #F1F4F8;
   color: var(--swl-text-primary);
 }
 
@@ -608,7 +608,7 @@
 }
 
 .swl-cal-cell-btn.leave {
-  background: #2F7D4B;
+  background: #21895A;
   color: white;
 }
 
@@ -625,7 +625,7 @@
 /* ================= LEAVES & APPROVALS ================= */
 .swl-pill-tabs-header {
   display: flex;
-  background: #F3EDDF;
+  background: #F1F4F8;
   border-radius: 12px;
   padding: 4px;
   margin-bottom: 14px;
@@ -769,19 +769,19 @@
   padding: 16px 14px !important;
   min-height: 98px !important;
   border-radius: 12px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
 }
 
 .swl-status-hero-card {
   padding: 18px 16px !important;
   border-radius: 12px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
 }
 
 .swl-summary-card {
   padding: 18px 16px !important;
   border-radius: 12px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
 }
 
 .swl-donut-container {
@@ -792,14 +792,14 @@
 /* Real Native Android Material 3 Design System */
 .swl-live-chassis-wrap,
 .swl-phone-viewport {
-  background: #F3EDDF !important;
+  background: #F1F4F8 !important;
 }
 
 /* Screen Top App Bar */
 .swl-screen-top-nav {
   background: #FFFFFF !important;
-  border-bottom: 1px solid rgba(230, 220, 200, 0.7) !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  border-bottom: 1px solid rgba(227, 232, 239, 0.7) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   height: 56px !important;
   padding: 0 16px !important;
   display: flex !important;
@@ -810,7 +810,7 @@
 .swl-screen-top-nav span {
   font-size: 1.08rem !important;
   font-weight: 600 !important;
-  color: #1E1A14 !important;
+  color: #141C28 !important;
   letter-spacing: -0.02em !important;
 }
 
@@ -818,11 +818,11 @@
   width: 38px !important;
   height: 38px !important;
   border-radius: 50% !important;
-  background: #F3EDDF !important;
+  background: #F1F4F8 !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  color: #1E1A14 !important;
+  color: #141C28 !important;
   border: none !important;
   cursor: pointer !important;
   transition: transform 0.1s ease, background 0.15s ease !important;
@@ -830,15 +830,15 @@
 
 .swl-nav-back-btn:active {
   transform: scale(0.92) !important;
-  background: #E6DCC8 !important;
+  background: #E3E8EF !important;
 }
 
 .swl-user-header {
   background: #FFFFFF !important;
   border-radius: 12px !important;
   padding: 16px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
-  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
+  border: 1px solid rgba(20, 28, 40, 0.04) !important;
 }
 
 /* Home Screen Breathing Spacing */
@@ -855,11 +855,11 @@
 
 .swl-punch-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border: 1px solid rgba(20, 28, 40, 0.04) !important;
   border-radius: 12px !important;
   padding: 16px 14px !important;
   min-height: 104px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -884,11 +884,11 @@
 
 .swl-status-hero-card {
   background: #FFFFFF !important;
-  color: #1E1A14 !important;
-  border: 1px solid rgba(30, 26, 20, 0.06) !important;
+  color: #141C28 !important;
+  border: 1px solid rgba(20, 28, 40, 0.06) !important;
   border-radius: 12px !important;
   padding: 16px 16px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   position: relative !important;
   overflow: visible !important;
   box-sizing: border-box !important;
@@ -897,33 +897,33 @@
 }
 
 .swl-status-hero-card .swl-status-hero-top {
-  color: #6E6658 !important;
+  color: #647386 !important;
   font-weight: 600 !important;
 }
 
 .swl-status-hero-card .swl-hero-status-text {
-  color: #1E1A14 !important;
+  color: #141C28 !important;
   font-weight: 600 !important;
 }
 
 .swl-status-hero-card .swl-hero-hours {
-  color: #544D41 !important;
+  color: #4A586B !important;
   margin-left: 0 !important;
   word-break: break-word !important;
 }
 
 .swl-summary-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border: 1px solid rgba(20, 28, 40, 0.04) !important;
   border-radius: 12px !important;
   padding: 18px 20px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
 }
 
 .swl-summary-title {
   font-size: 0.92rem !important;
   font-weight: 600 !important;
-  color: #1E1A14 !important;
+  color: #141C28 !important;
   letter-spacing: -0.01em !important;
   margin-bottom: 12px !important;
 }
@@ -943,11 +943,11 @@
 
 .swl-admin-stat-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border: 1px solid rgba(20, 28, 40, 0.04) !important;
   border-radius: 12px !important;
   padding: 14px 16px !important;
   min-height: 84px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   display: flex !important;
   align-items: center !important;
   gap: 12px !important;
@@ -970,23 +970,23 @@
 }
 
 .swl-admin-stat-icon.blue {
-  background: #EEF2FA !important;
-  color: #23409A !important;
+  background: #EEF4FC !important;
+  color: #0B4DA2 !important;
 }
 
 .swl-admin-stat-icon.green {
-  background: #EDF5EF !important;
-  color: #23683D !important;
+  background: #ECF7F1 !important;
+  color: #17744B !important;
 }
 
 .swl-admin-stat-icon.red {
-  background: #FBEEEC !important;
-  color: #A82F22 !important;
+  background: #FDEFEF !important;
+  color: #B32F2F !important;
 }
 
 .swl-admin-stat-icon.orange {
-  background: #F4F0FA !important;
-  color: #5B3E9E !important;
+  background: #FFF6E8 !important;
+  color: #B0650C !important;
 }
 
 /* Quick Actions Grid (Android Native Action Tiles) */
@@ -1000,11 +1000,11 @@
 
 .swl-action-btn-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border: 1px solid rgba(20, 28, 40, 0.04) !important;
   border-radius: 12px !important;
   padding: 14px 6px !important;
   min-height: 86px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -1020,7 +1020,7 @@
 
 .swl-action-btn-card:active {
   transform: scale(0.93) !important;
-  background: #FAF6EC !important;
+  background: #F7F9FC !important;
 }
 
 .swl-action-icon-wrap {
@@ -1037,7 +1037,7 @@
 .swl-action-btn-card span {
   font-size: 0.72rem !important;
   font-weight: 500 !important;
-  color: #29241D !important;
+  color: #1F2A3A !important;
   text-align: center !important;
   line-height: 1.2 !important;
 }
@@ -1045,10 +1045,10 @@
 /* Punches Feed List Cards */
 .swl-punch-feed-card {
   background: #FFFFFF !important;
-  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border: 1px solid rgba(20, 28, 40, 0.04) !important;
   border-radius: 12px !important;
   padding: 12px 14px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -1079,8 +1079,8 @@
   height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
   padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   background: #FFFFFF !important;
-  border-top: 1px solid rgba(230, 220, 200, 0.8) !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  border-top: 1px solid rgba(227, 232, 239, 0.8) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-around !important;
@@ -1119,18 +1119,18 @@
   box-sizing: content-box !important;
   border-radius: 12px !important;
   transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, transform 0.15s ease !important;
-  color: #6E6658 !important;
+  color: #647386 !important;
 }
 
 .swl-nav-item.active svg {
-  background-color: var(--swl-theme-pill-bg, #DCEBE0) !important;
-  color: var(--swl-theme-pill-color, #164428) !important;
+  background-color: var(--swl-theme-pill-bg, #D7EFE2) !important;
+  color: var(--swl-theme-pill-color, #0E4A30) !important;
 }
 
 .swl-nav-item span {
   font-size: 11px !important;
   font-weight: 600 !important;
-  color: #6E6658 !important;
+  color: #647386 !important;
   line-height: 1.15 !important;
   white-space: nowrap !important;
   text-overflow: ellipsis !important;
@@ -1140,7 +1140,7 @@
 }
 
 .swl-nav-item.active span {
-  color: var(--swl-theme-pill-color, #164428) !important;
+  color: var(--swl-theme-pill-color, #0E4A30) !important;
   font-weight: 600 !important;
 }
 
@@ -1181,13 +1181,13 @@
   opacity: 1 !important;
   flex-shrink: 0 !important;
   border-radius: 9999px !important;
-  background: #172A66 !important;
+  background: #08336C !important;
   color: #FFFFFF !important;
   border: none !important;
   font-size: 0.9rem !important;
   font-weight: 500 !important;
   letter-spacing: 0.25px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   gap: 8px !important;
   cursor: pointer !important;
   transition: transform 0.1s ease, filter 0.1s ease !important;
@@ -1204,15 +1204,15 @@
   border-radius: 9999px !important;
   min-height: 48px !important;
   background: #FFFFFF !important;
-  border: 1px solid rgba(30, 26, 20, 0.1) !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  border: 1px solid rgba(20, 28, 40, 0.1) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   font-weight: 500 !important;
   transition: transform 0.1s ease !important;
 }
 
 .swl-btn-google:active {
   transform: scale(0.97) !important;
-  background: #FAF6EC !important;
+  background: #F7F9FC !important;
 }
 
 .swl-checkin-btn-wrap {
@@ -1229,31 +1229,31 @@
 /* Android Form Inputs (Material You Outlined Style) */
 .swl-input-box {
   background: #FFFFFF !important;
-  border: 1.5px solid #D3C6AC !important;
+  border: 1.5px solid #CBD3DE !important;
   border-radius: 12px !important;
   padding: 12px 16px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .swl-input-box:focus-within {
-  border-color: #172A66 !important;
-  box-shadow: 0 0 0 3px rgba(23, 42, 102, 0.15) !important;
+  border-color: #08336C !important;
+  box-shadow: 0 0 0 3px rgba(8, 51, 108, 0.15) !important;
 }
 
 /* Location and Checklist Cards (Native Android Elevated Style) */
 .swl-location-card,
 .swl-checklist {
   background: #FFFFFF !important;
-  border: 1px solid rgba(30, 26, 20, 0.04) !important;
+  border: 1px solid rgba(20, 28, 40, 0.04) !important;
   border-radius: 12px !important;
   padding: 14px 16px !important;
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
 }
 
 /* Camera Shutter & Punch Viewfinder (Real Native Camera Controls) */
 .swl-camera-frame {
-  box-shadow: 0 1px 2px rgba(30, 26, 20, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(20, 28, 40, 0.06) !important;
 }
 
 .swl-cam-shutter-btn:active {
@@ -1279,21 +1279,21 @@ button:active {
 .swl-live-chassis-wrap,
 .swl-live-chassis-wrap.theme-emerald,
 [data-theme="theme-emerald"] {
-  --swl-theme-primary: #23683D;
-  --swl-theme-gradient: #23683D;
-  --swl-theme-bg: #EDF5EF;
+  --swl-theme-primary: #17744B;
+  --swl-theme-gradient: #17744B;
+  --swl-theme-bg: #ECF7F1;
   --swl-theme-card: #FFFFFF;
-  --swl-theme-text-primary: #11351F;
-  --swl-theme-text-secondary: #544D41;
-  --swl-theme-border: rgba(35, 104, 61, 0.12);
-  --swl-theme-pill-bg: #DCEBE0;
-  --swl-theme-pill-color: #164428;
+  --swl-theme-text-primary: #0A3924;
+  --swl-theme-text-secondary: #4A586B;
+  --swl-theme-border: rgba(23, 116, 75, 0.12);
+  --swl-theme-pill-bg: #D7EFE2;
+  --swl-theme-pill-color: #0E4A30;
 }
 
 /* Apply CSS Variables Across Chassis & Components */
 .swl-live-chassis-wrap,
 .swl-phone-viewport {
-  background: var(--swl-theme-bg, #F3EDDF) !important;
+  background: var(--swl-theme-bg, #F1F4F8) !important;
   transition: background 0.25s ease;
 }
 
@@ -1306,30 +1306,30 @@ button:active {
 .swl-punch-feed-card,
 .swl-quick-action-tile {
   background: var(--swl-theme-card, #FFFFFF) !important;
-  border-color: var(--swl-theme-border, rgba(30, 26, 20, 0.06)) !important;
+  border-color: var(--swl-theme-border, rgba(20, 28, 40, 0.06)) !important;
   transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 .swl-screen-top-nav,
 .swl-mobile-nav {
   background: var(--swl-theme-card, #FFFFFF) !important;
-  border-color: var(--swl-theme-border, rgba(30, 26, 20, 0.06)) !important;
+  border-color: var(--swl-theme-border, rgba(20, 28, 40, 0.06)) !important;
   transition: background 0.25s ease;
 }
 
 .swl-nav-item.active svg {
-  background-color: var(--swl-theme-pill-bg, #DFE6F4) !important;
-  color: var(--swl-theme-pill-color, #172A66) !important;
+  background-color: var(--swl-theme-pill-bg, #DCE8F8) !important;
+  color: var(--swl-theme-pill-color, #08336C) !important;
 }
 
 .swl-nav-item.active span {
-  color: var(--swl-theme-pill-color, #172A66) !important;
+  color: var(--swl-theme-pill-color, #08336C) !important;
 }
 
 .swl-btn-login,
 .sw-submit-btn,
 .btn-primary {
-  background: var(--swl-theme-gradient, #23409A) !important;
+  background: var(--swl-theme-gradient, #0B4DA2) !important;
 }
 
 /* Dark Mode Typography Adjustments */
@@ -1344,7 +1344,7 @@ button:active {
 .swl-live-chassis-wrap.theme-midnight h2,
 .swl-live-chassis-wrap.theme-midnight h3,
 .swl-live-chassis-wrap.theme-midnight strong {
-  color: #FAF6EC !important;
+  color: #F7F9FC !important;
 }
 
 .swl-live-chassis-wrap.theme-midnight .swl-user-info-greeting,
@@ -1354,20 +1354,20 @@ button:active {
 .swl-live-chassis-wrap.theme-midnight .swl-stat-label,
 .swl-live-chassis-wrap.theme-midnight p,
 .swl-live-chassis-wrap.theme-midnight span:not(.swl-badge-pill):not([style*="color"]) {
-  color: #9B9282;
+  color: #8A97A8;
 }
 
 .swl-live-chassis-wrap.theme-midnight .swl-input-box {
-  background: #1E1A14 !important;
+  background: #141C28 !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
 .swl-live-chassis-wrap.theme-midnight .swl-input-box input {
-  color: #FAF6EC !important;
+  color: #F7F9FC !important;
 }
 
 /* Splash Screen Theme Support */
 .swl-live-chassis-wrap.theme-emerald .swl-splash-screen,
 [data-theme="theme-emerald"] .swl-splash-screen {
-  background: #164428 !important;
+  background: #0E4A30 !important;
 }
